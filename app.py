@@ -2,16 +2,19 @@
 
 Run with:  streamlit run app.py
 
-This file runs before every page: it applies the theme once, defines the
-sidebar navigation and resets a page's flow when the user leaves it. To add a
-page, create the file in views/ and add an st.Page(...) line below.
+This file runs before every page: it applies the theme once, registers the
+pages and resets a page's flow when the user leaves it. To add a page, create
+the file in views/, add an st.Page(...) line below and a card on Home.
+
+There is no sidebar: Home is the hub (four cards) and every sub-page has
+"Back to Home" and a breadcrumb, so a menu would only duplicate them.
 
 Page files live in views/, deliberately not pages/: Streamlit auto-runs files
 in a folder named pages/ on a cold start, bypassing this router (no theme,
-raw sidebar).
+raw page menu).
 
-Navigation rules: nothing moves the user to another page except the sidebar,
-the four Home cards and labelled buttons ("Back to Home", "Open Careers").
+Navigation rules: nothing moves the user to another page except the four Home
+cards and labelled buttons ("Back to Home", "Open Careers").
 """
 
 import os
@@ -25,8 +28,9 @@ from core.theme import section_title, setup_page
 load_dotenv(Path(__file__).parent / ".env")  # local settings; never overrides a real env var
 setup_page()
 
-# Developer pages (Design System) show only on a developer's machine. Render sets RENDER=true
-# on hosted services, so visitors never see them. PATHFINDER_DEV=1 / 0 overrides either way.
+# Developer pages (Design System, at /design_system) exist only on a developer's machine. Render
+# sets RENDER=true on hosted services, so there the URL doesn't exist. PATHFINDER_DEV=1 / 0
+# overrides either way.
 _dev_flag = os.environ.get("PATHFINDER_DEV")
 SHOW_DEV_PAGES = _dev_flag == "1" if _dev_flag in ("0", "1") else os.environ.get("RENDER") != "true"
 
@@ -58,9 +62,9 @@ pages = {
 }
 if SHOW_DEV_PAGES:
     pages["Developer"] = [st.Page("views/design_system.py", title="Design System", icon=":material/palette:")]
-nav = st.navigation(pages)
+nav = st.navigation(pages, position="hidden")  # no sidebar menu; Home is the hub
 
-# Page changed (sidebar, Home card or Back to Home): reset every page flow and the URL.
+# Page changed (Home card, Back to Home or a typed URL): reset every page flow and the URL.
 if st.session_state.get("_pf_page") != nav.url_path:
     if "_pf_page" in st.session_state:
         for k in [k for k in st.session_state if str(k).startswith(PAGE_STATE_PREFIXES)]:
