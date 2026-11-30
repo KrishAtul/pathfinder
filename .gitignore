@@ -248,3 +248,6 @@ data/chroma/
 .idea/
 .DS_Store
 Thumbs.db
+
+# Temporary file used while rebuilding the database
+*.db.building

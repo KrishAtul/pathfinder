@@ -18,9 +18,12 @@ programs       Higher-studies programmes: university, country, fees,
 career_paths   Routes into each field, marked ``job`` or ``higher_studies``.
 
 Every row in fields, programs and career_paths has a required ``source_id``
-pointing at ``sources``. A source with ``verified = 0`` means its figures are
-estimates that still need checking against the publisher; the UI should
-label them so students know.
+pointing at ``sources``. ``verified = 1`` means the key figures (for a
+programme: fee and deadline) were confirmed on the publisher's own page on
+``recorded_on``; the source's ``notes`` say exactly what was checked and
+what wasn't. ``verified = 0`` means some figures are still estimates; the UI
+should label them so students know. Fees also carry ``fee_year``, because
+the confirmed fee is often for an earlier year than the next intake.
 
 Units
 -----
@@ -64,7 +67,7 @@ SEED_DIR = DATA_DIR                     # where the seed CSVs live
 SQLITE_PATH = DATA_DIR / "pathfinder.db"
 CHROMA_DIR = DATA_DIR / "chroma"
 
-SCHEMA_VERSION = 1
+SCHEMA_VERSION = 2  # v2: programs.fee_year
 
 # ---------------------------------------------------------------------------
 # Schema
@@ -112,6 +115,7 @@ CREATE TABLE IF NOT EXISTS programs (
     fee_amount        REAL CHECK (fee_amount >= 0),
     fee_currency      TEXT CHECK (length(fee_currency) = 3),   -- ISO 4217
     fee_period        TEXT CHECK (fee_period IN ('year', 'semester', 'total')),
+    fee_year          TEXT,                         -- academic year the fee applies to, e.g. '2027-28'
     eligibility       TEXT NOT NULL,
     deadline_typical  TEXT NOT NULL,                -- free text: dates shift yearly
     intake            TEXT,
@@ -252,7 +256,7 @@ _CSV_SPECS: dict[str, dict[str, Callable[[str], Any]]] = {
         "slug": _text, "field_slug": _text, "university": _text, "program": _text,
         "degree": _text, "country": _text, "duration_months": _opt_int,
         "fee_amount": _opt_float, "fee_currency": _opt_text,
-        "fee_period": _choice("year", "semester", "total"),
+        "fee_period": _choice("year", "semester", "total"), "fee_year": _opt_text,
         "eligibility": _text, "deadline_typical": _text, "intake": _opt_text,
         "source_id": _text,
     },
@@ -361,10 +365,10 @@ def seed_from_csv(conn: sqlite3.Connection, seed_dir: Path | str = SEED_DIR) -> 
 
             conn.executemany(
                 "INSERT INTO programs (slug, field_id, university, program, degree, country, "
-                "duration_months, fee_amount, fee_currency, fee_period, eligibility, "
+                "duration_months, fee_amount, fee_currency, fee_period, fee_year, eligibility, "
                 "deadline_typical, intake, source_id) VALUES (:slug, :field_id, :university, "
                 ":program, :degree, :country, :duration_months, :fee_amount, :fee_currency, "
-                ":fee_period, :eligibility, :deadline_typical, :intake, :source_id)",
+                ":fee_period, :fee_year, :eligibility, :deadline_typical, :intake, :source_id)",
                 with_field_id(programs, "programs.csv"),
             )
             conn.executemany(
@@ -388,10 +392,22 @@ def seed_from_csv(conn: sqlite3.Connection, seed_dir: Path | str = SEED_DIR) -> 
 def build_database(path: Path | str = SQLITE_PATH, seed_dir: Path | str = SEED_DIR) -> dict[str, int]:
     """Create (or rebuild) the database at ``path`` from the seed CSVs.
 
+    Builds into a temporary file next to ``path`` and swaps it in only when
+    seeding succeeds, so a bad CSV never leaves a half-built or empty
+    database, and schema changes (new columns) apply cleanly.
+
     Returns row counts per table. Use this after editing any CSV.
     """
-    with connection(path) as conn:
-        return seed_from_csv(conn, seed_dir)
+    path = Path(path)
+    tmp = path.with_name(path.name + ".building")
+    tmp.unlink(missing_ok=True)
+    try:
+        with connection(tmp) as conn:
+            counts = seed_from_csv(conn, seed_dir)
+        tmp.replace(path)  # atomic on the same filesystem
+    finally:
+        tmp.unlink(missing_ok=True)
+    return counts
 
 
 def ensure_database(path: Path | str = SQLITE_PATH, seed_dir: Path | str = SEED_DIR) -> Path:
@@ -471,13 +487,13 @@ def load_programs(
 
     Columns: id, slug, field_slug, field_name, university, program, degree,
     country, duration_months, fee_amount, fee_currency, fee_period,
-    eligibility, deadline_typical, intake, source_id, source_name,
+    fee_year, eligibility, deadline_typical, intake, source_id, source_name,
     source_url, source_verified. Sorted by field, then country, then university.
     """
     sql = (
         "SELECT p.id, p.slug, f.slug AS field_slug, f.name AS field_name, p.university, "
         "p.program, p.degree, p.country, p.duration_months, p.fee_amount, p.fee_currency, "
-        "p.fee_period, p.eligibility, p.deadline_typical, p.intake, p.source_id, "
+        "p.fee_period, p.fee_year, p.eligibility, p.deadline_typical, p.intake, p.source_id, "
         f"{_SOURCE_COLS} FROM programs p "
         "JOIN fields f ON f.id = p.field_id JOIN sources s ON s.id = p.source_id "
         "WHERE (:field IS NULL OR f.slug = :field) AND (:country IS NULL OR p.country = :country) "
