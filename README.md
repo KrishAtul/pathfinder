@@ -36,7 +36,9 @@ after a quiet spell takes about a minute to wake up).
 - **Honest data.** Unknown values are left empty and shown as "Not verified" or
   "Check official site". Nothing is estimated to fill a gap.
 - **Black-and-white design system** that works on phones, with line icons and no
-  colour.
+  colour, set entirely in Roboto Mono.
+- **Dark mode.** The whole app, charts and dialogs included, switches to a dark
+  version when the visitor's device or browser is set to dark.
 - **Design System page** listing every component, at `/design_system`. It exists
   only when running locally; the live site doesn't have it.
 
@@ -47,6 +49,14 @@ after a quiet spell takes about a minute to wake up).
 | **Home** ![Home](docs/screenshots/home.png) | **Explore** ![Explore](docs/screenshots/explore.png) |
 | **A field: India first** ![Field detail](docs/screenshots/field.png) | **Careers: roles you could land** ![Careers](docs/screenshots/careers.png) |
 | **Programmes: AI/ML in Germany** ![Programmes](docs/screenshots/programmes.png) | **Ask** ![Ask](docs/screenshots/ask.png) |
+
+In dark mode:
+
+| | |
+|---|---|
+| **Home** ![Home, dark](docs/screenshots/home-dark.png) | **Explore** ![Explore, dark](docs/screenshots/explore-dark.png) |
+| **A field** ![Field detail, dark](docs/screenshots/field-dark.png) | **Careers** ![Careers, dark](docs/screenshots/careers-dark.png) |
+| **Programmes** ![Programmes, dark](docs/screenshots/programmes-dark.png) | **Ask** ![Ask, dark](docs/screenshots/ask-dark.png) |
 
 On a phone (390×844):
 
@@ -61,7 +71,7 @@ app running:
 
 ```powershell
 pip install -r requirements-dev.txt
-python scripts/take_screenshots.py --mobile --channel msedge   # uses Edge, built into Windows: no download
+python scripts/take_screenshots.py --mobile --dark --channel msedge   # uses Edge, built into Windows: no download
 # or: python -m playwright install chromium  (about 150 MB), then run without --channel
 # options: --only careers ask, --base-url http://localhost:8600
 ```
@@ -82,10 +92,11 @@ key is never used.
 | Data handling | pandas | Loading and filtering tables between the database and pages |
 | Structured data | SQLite (Python's `sqlite3`) | Fields, career paths, demand and sources, built from the CSVs |
 | Content files | JSON (`programmes.json`, `careers.json`, `field_india.json`) | Universities, roles, India pay and outlook, with validation |
-| Vector search | ChromaDB, all-MiniLM-L6-v2 embeddings | Finds the records most relevant to an Ask question |
+| Retrieval | ChromaDB (all-MiniLM-L6-v2 embeddings) + BM25 keyword ranking (`core/search.py`) | Finds the records most relevant to an Ask question |
 | LLM | Google Gemini via `google-genai` | Writes the advisor's answers, streamed |
 | Config | python-dotenv | Reads `GEMINI_API_KEY` from a git-ignored `.env` locally |
-| Fonts and icons | Instrument Serif, Inter, JetBrains Mono; Lucide SVG | Headings, body, numbers; line icons inlined as SVG |
+| Fonts and icons | Roboto Mono; Lucide SVG | One monospace family for headings, body and numbers; line icons inlined as SVG |
+| Light and dark | `[theme.light]` / `[theme.dark]` in `.streamlit/config.toml`, matching CSS tokens | Follows the visitor's device setting |
 | Hosting | Render (`render.yaml` Blueprint) | Runs the Streamlit server; redeploys on every push to `main` |
 | Screenshots (dev only) | Playwright, with Edge, Chrome or Chromium (`requirements-dev.txt`) | Retakes the README screenshots, desktop and phone; not installed on Render |
 
@@ -165,7 +176,7 @@ core/
   queries.py      Cached loaders and display formatting for pages
   agent.py        RAG advisor: index, retrieval, prompt, LLM call, citations
   theme.py        Design system: tokens, CSS, components, icons, chart template
-.streamlit/config.toml  Streamlit theme (colours, fonts, radius) and server settings
+.streamlit/config.toml  Streamlit theme: shared fonts and shape, light and dark colours, server settings
 .env.example            Template for .env (API key, optional PATHFINDER_DEV)
 ```
 </details>
@@ -203,9 +214,11 @@ core/
 **How an Ask question is answered**
 
 ```
-question + profile ─► embed ─► ChromaDB: 8 closest records
-                                (+ missing records from the field asked about)
-                     ─► prompt: numbered records [1]..[8], profile, question
+question + profile ─► rank all records: embeddings (ChromaDB) merged with keywords (BM25)
+                     ─► 8 records: the top ranked, with the asked-about field's overview, and
+                        off-topic records swapped for programmes in the right field and country
+                        (a question comparing programmes gets the field's whole list, up to 16)
+                     ─► prompt: numbered records [1]..[n], profile, question
                      ─► Gemini (thinking: medium), streamed back
                      ─► [n] markers in the answer ─► source list with links + verified badges
 ```
@@ -413,7 +426,13 @@ Each field cites its closest O*NET occupation in `sources.csv`. The Explore page
 ## Design system
 
 - **Look:** strictly black, white and greys; generous whitespace; 1px borders; no shadows; subtle rounded corners.
-- **Fonts:** Instrument Serif for headings, Inter for body text, JetBrains Mono for numbers only. A stat whose value is a word, like "Rising", uses the serif.
+- **Font:** Roboto Mono for everything (headings at weight 600, body at 400), the same family Major League Hacking uses: precise, even letter widths, numbers that line up.
+- **Dark mode:**
+  - Streamlit chooses `[theme.light]` or `[theme.dark]` from `.streamlit/config.toml` to match the visitor's device.
+  - The app's own CSS switches to `COLORS_DARK` with a `prefers-color-scheme: dark` media query.
+  - Charts use the `pathfinder-dark` Plotly template when Streamlit reports a dark theme.
+  - The dark palette is the light greys inverted: page `#0E0E0E`, text `#EDEDED`, borders `#2A2A2A`.
+  - There's no in-app switch: change the device or browser setting to see it.
 - **Interaction:** only things that do something react to hover: click cards, buttons and links. Stats, chips, badges and info cards stay still.
 - **Components** (import from `core.theme`):
   - **Layout:**
@@ -455,52 +474,73 @@ Settings are constants at the top of `core/agent.py`:
 ## Evaluation
 
 How well does the advisor find the right records? `tests/eval/questions.json` has
-40 questions in six kinds, each with the records that should come back. Where
+41 questions in six kinds, each with the records that should come back. Where
 possible those are chosen by rule from the data, e.g. "every cybersecurity programme
-in Germany". `scripts/eval_retrieval.py` scores five ways of finding records on the
-same 8 slots the app uses. No LLM and no API key are involved: this measures only
-what reaches the prompt. The full report, with every question, is in
-[docs/eval/retrieval.md](docs/eval/retrieval.md).
+in Germany". `scripts/eval_retrieval.py` scores several ways of finding records,
+each on the records it actually sends. No LLM and no API key are involved: this
+measures only what reaches the prompt. Full reports, with every question:
+[docs/eval/retrieval.md](docs/eval/retrieval.md) and [docs/eval/holdout.md](docs/eval/holdout.md).
 
-| System | Hit@8 | Recall@8 | MRR |
-|---|---|---|---|
-| Embeddings (all-MiniLM-L6-v2) | 100% | 84% | 0.82 |
-| **Embeddings + field fill (what the app does)** | 100% | **87%** | 0.82 |
-| Keyword (BM25) | 100% | 81% | 0.79 |
-| Hybrid (BM25 + embeddings, rank fusion) | 100% | 85% | **0.88** |
-| Rule filter (field, country and university names) | 82% | 78% | 0.66 |
+### Before and after
 
-*Hit@8: at least one right record in the 8 sent. Recall@8: share of the right records
-sent. MRR: how high the first right one ranks (1.0 = first).*
+The first evaluation found four weaknesses in the app's retrieval. The fix in
+`core/agent.py` addresses each one:
 
-Recall by question type:
+| Weakness found | Fix |
+|---|---|
+| Comparisons ("cheapest", "earliest deadline") need a field's whole list, which didn't fit in 8 slots | A question that compares programmes gets that field's programmes, up to 16, filtered by any country named |
+| The fill step ignored the country, swapping in programmes from elsewhere | Fill only adds programmes from the named country; each programme now knows all its fields, not just its main one |
+| Embedding search missed exact names ("KTH") | Hybrid ranking: embeddings merged with a keyword (BM25) ranking at half weight |
+| A field named in a "compare two fields" question could drop out | Fields named in the question become the focus, and their overview is always sent |
 
-| Question type | App | Keyword | Hybrid | Rule filter |
+| System (41 questions) | Hit | Recall | MRR | Records sent |
 |---|---|---|---|---|
-| Field overview, job vs study (12) | 100% | 100% | 100% | 100% |
-| Field + country (10) | 84% | 85% | 96% | 96% |
-| Named university (6) | 92% | 100% | 100% | 100% |
-| Paraphrase, no field named (7) | **81%** | 48% | 50% | 0% |
-| Comparison: cheapest, earliest... (5) | 68% | 52% | 60% | 70% |
+| Embeddings only | 100% | 85% | 0.81 | 8 |
+| **App before** (embeddings + field fill) | 100% | 88% | 0.81 | 8 |
+| Keyword (BM25) only | 100% | 82% | 0.78 | 8 |
+| Hybrid only | 100% | 86% | 0.87 | 8 |
+| Rule filter (field, country and university names) | 83% | 78% | 0.67 | 5.7 |
+| **App now** | 100% | **97%** | **0.91** | 8.5 |
 
-**What this shows:**
-- **On this small dataset, plain keyword search is nearly as good overall** (81% vs 87%) and takes 0.1 ms instead of about 0.2 s per question.
-- **Embeddings earn their place on paraphrases.** "I like protecting networks from hackers" never names a field: the app finds 81% of the right records, keyword search 48%, and the rule filter nothing.
-- **Exact names favour keyword search.** Universities like "KTH" and country-plus-field questions score 96–100% with keyword-based methods.
+*Hit: at least one right record sent. Recall: share of the right records sent, out of
+min(records sent, records relevant). MRR: how high the first right one ranks (1.0 = first).*
 
-**Where the app falls short** (14 of 40 questions below full recall):
-1. **Comparisons don't fit in 8 slots.** "Which cybersecurity master's has the earliest deadline?" needs every cybersecurity programme, but a field has more than 8, and 3 slots go to the field overview and career paths. A comparison should filter by field first and send all matching programmes in a compact form.
-2. **The fill step ignores the country.** It swaps in same-field programmes from other countries and pushes out the right ones, so on field-plus-country questions the app (84%) does worse than plain embeddings (90%).
-3. **Embeddings miss exact names.** "What master's programmes does KTH offer?" finds 2 of 4.
-4. **Vocabulary gaps.** "Robots and smart devices" pulls in AI records instead of embedded systems.
+| Question type | Before | Now |
+|---|---|---|
+| Field overview (7), job vs study (6) | 100% | 100% |
+| Field + country (10) | 84% | 98% |
+| Named university (6) | 92% | 100% |
+| Paraphrase, no field named (7) | 81% | 85% |
+| Comparison (5) | 68% | 100% |
 
-**Likely next step:** hybrid search, which ranks best overall, with a country-aware fill and a "send the whole field" path for comparisons. Measure it with the same script before switching.
+**Held-out check.** The keyword weight and the word lists for fields, countries and
+universities were chosen while looking at the 41 questions above, so those numbers
+flatter the fix. Ten new questions (`tests/eval/holdout.json`) were written after the
+tuning and run once, with no changes afterwards:
 
-Not yet measured: whether the answers stay faithful to the records they cite (needs the Gemini API), and the cost and latency of whole answers.
+| System (10 held-out questions) | Recall | MRR |
+|---|---|---|
+| App before | 86% | 0.79 |
+| **App now** | **97%** | **0.82** |
+
+That's only 10 questions, so treat it as a sanity check, not a precise figure.
+
+**What helped and what didn't:**
+- **The structural fixes did most of the work.** Sending a whole field for comparisons and respecting the country took those question types from 68% and 84% to 100% and 98%.
+- **Hybrid search alone helps ranking (MRR 0.87 vs 0.81) but not recall** (86% vs 85%). Keyword matching on its own hurt paraphrases (48%), which is why it gets half weight.
+- **Embeddings earn their place on paraphrases.** "I like protecting networks from hackers" never names a field: keyword search finds 48% of the right records, the rule filter nothing.
+- **On this small dataset, plain keyword search is close behind** (82%) and takes 0.1 ms instead of 0.2–0.5 s per question. With 74 records, most of the work is knowing which field, country and university is meant.
+
+**Still failing** (4 of 41, plus 1 of the 10 held-out):
+- **Vocabulary gaps.** "Robots and smart devices" pulls AI records ahead of embedded systems (38%). "Keep companies safe from **data** breaches" pulls in data-science paths.
+- **Paraphrases without field words.** "Build apps and websites" misses one software career path, and "protecting networks from hackers" lets one cloud record in ahead of a cybersecurity programme (88%).
+- **Records with several fields.** "Computer science M.Tech at the IITs" misses one of five IIT programmes, which loses its slot to IIT programmes in other fields.
+
+**Not yet measured:** whether answers stay faithful to the records they cite (needs the Gemini API), and the cost and latency of whole answers.
 
 ```powershell
-python scripts/eval_retrieval.py           # print the results
-python scripts/eval_retrieval.py --write   # also update docs/eval/retrieval.md and .json
+python scripts/eval_retrieval.py --write                                              # main set -> docs/eval/retrieval.md
+python scripts/eval_retrieval.py --questions tests/eval/holdout.json --name holdout --write   # held-out -> docs/eval/holdout.md
 ```
 
 ## What could break at scale
@@ -522,8 +562,9 @@ likelihood.
 **Data and search**
 
 5. **Local files don't share across servers.** SQLite and ChromaDB live on one machine's disk. With several servers, each builds its own copy, and the copies can drift apart.
-6. **Retrieval assumes a tiny dataset.** Sending 8 of 74 records works now.
-   - With hundreds of programmes per field, retrieval would need metadata filters (field, country, fee) and ranking.
+6. **Retrieval assumes a tiny dataset.** Sending 8 of 74 records, or a whole field's list for comparisons (up to 16), works now.
+   - With hundreds of programmes per field, comparisons would need real filters (fee, deadline) before ranking, instead of sending the whole field.
+   - The field, country and university word lists in `core/agent.py` are hand-written and need updating when data is added.
    - Records are embedded whole, with no chunking, and the embedding model is English-only.
 7. **The first Ask request downloads the 80 MB embedding model.** That's slow on a fresh deploy, and it fails without internet access.
 8. **The data goes stale.** Fees, deadlines and pay change every year and are updated by hand. `python -m core.india` flags stale India figures; the rest has no automatic reminder.
