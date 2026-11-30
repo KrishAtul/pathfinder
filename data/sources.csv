@@ -1,0 +1,12 @@
+id,name,publisher,url,recorded_on,verified,notes
+seed-estimate,Pathfinder seed estimate,Pathfinder (drafted with Claude),,2026-11-30,0,"Approximate figures for development only. Verify against official or published sources before showing to students."
+cmu,Carnegie Mellon University - official site,Carnegie Mellon University,https://www.cmu.edu,2026-11-30,0,"Programme figures recorded from general knowledge; not yet checked against this site."
+edinburgh,University of Edinburgh - official site,University of Edinburgh,https://www.ed.ac.uk,2026-11-30,0,"Programme figures recorded from general knowledge; not yet checked against this site."
+tum,Technical University of Munich - official site,Technical University of Munich,https://www.tum.de,2026-11-30,0,"Programme figures recorded from general knowledge; not yet checked against this site."
+iith,IIT Hyderabad - official site,Indian Institute of Technology Hyderabad,https://www.iith.ac.in,2026-11-30,0,"Programme figures recorded from general knowledge; not yet checked against this site."
+gatech,Georgia Tech - official site,Georgia Institute of Technology,https://www.gatech.edu,2026-11-30,0,"Programme figures recorded from general knowledge; not yet checked against this site."
+rhul,Royal Holloway - official site,"Royal Holloway, University of London",https://www.royalholloway.ac.uk,2026-11-30,0,"Programme figures recorded from general knowledge; not yet checked against this site."
+nus,National University of Singapore - official site,National University of Singapore,https://www.nus.edu.sg,2026-11-30,0,"Programme figures recorded from general knowledge; not yet checked against this site."
+waterloo,University of Waterloo - official site,University of Waterloo,https://uwaterloo.ca,2026-11-30,0,"Programme figures recorded from general knowledge; not yet checked against this site."
+tudelft,TU Delft - official site,Delft University of Technology,https://www.tudelft.nl,2026-11-30,0,"Programme figures recorded from general knowledge; not yet checked against this site."
+iiith,IIIT Hyderabad - official site,International Institute of Information Technology Hyderabad,https://www.iiit.ac.in,2026-11-30,0,"Programme figures recorded from general knowledge; not yet checked against this site."
