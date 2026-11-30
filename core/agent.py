@@ -7,11 +7,14 @@ How a question is answered
    embedded with Chroma's default local model (all-MiniLM-L6-v2, downloaded
    once on first use). The index rebuilds itself whenever the data changes.
 2. **Retrieve.** The question, plus the student's interests, is embedded and
-   the ``TOP_K`` closest documents are fetched.
+   the ``TOP_K`` (8) closest documents are picked. Programmes and career paths
+   from the field being asked about that just missed the cut are swapped in
+   for unrelated documents, so comparisons see the whole set.
 3. **Answer.** The documents are numbered [1]..[k] in the prompt, next to the
-   student's profile and the question. The system prompt tells the model to
-   answer only from those documents and to cite them by number. The numbers
-   in the answer are mapped back to the documents and shown as sources.
+   student's profile and the question. The model (with ``THINKING_LEVEL``
+   reasoning) answers only from those documents, compares job and higher
+   studies when relevant, gives a recommendation with reasons, and cites
+   documents by number. The numbers are mapped back and shown as sources.
 
 LLM provider
 ------------
@@ -63,9 +66,14 @@ load_dotenv(ROOT / ".env")  # makes GEMINI_API_KEY available; does not override 
 # ---------------------------------------------------------------------------
 
 MODEL = "gemini-3.5-flash-lite"  # stable, fast, on the Gemini API free tier (checked 2026-11-30)
+# How much the model reasons before answering. For gemini-3.5-flash-lite the
+# docs list "minimal" (its default), "low", "medium" and "high". Other models
+# support different levels (e.g. Gemini 4 adds "xhigh" and drops "minimal").
+THINKING_LEVEL = "medium"
 API_KEY_ENV = "GEMINI_API_KEY"
-MAX_OUTPUT_TOKENS = 4096
-TOP_K = 5                 # documents retrieved per question
+MAX_OUTPUT_TOKENS = 8192  # includes thinking tokens, so leave room above the answer itself
+TOP_K = 8                 # documents sent per question
+FOCUS_FROM_TOP = 3        # the top results whose fields count as "the field being asked about"
 HISTORY_TURNS = 6         # earlier question/answer pairs sent for context
 COLLECTION = "pathfinder"
 
@@ -73,15 +81,22 @@ SYSTEM_PROMPT = """You are Pathfinder, an advisor that helps students in India c
 
 Each question arrives with numbered search results from Pathfinder's database (career fields, master's programmes, career paths) and the student's profile.
 
-Answer only from those search results. If they don't contain what the student asks for, say that Pathfinder doesn't have that information yet and suggest what they could look up, rather than answering from general knowledge. Earlier turns are context for what the student means; facts must come from the current search results.
+How to answer:
+- Work only from the search results. Reason from them: compare figures, check the student's CGPA against stated eligibility, and work out what follows for this student. Don't fill gaps from general knowledge. If the results don't cover what was asked, say that Pathfinder doesn't have that information yet and suggest what to look up.
+- Earlier turns tell you what the student means; facts must come from the current search results.
+- Cite every fact with the number of the result it came from, in square brackets right after the sentence or bullet, like [2] or [1][3]. Use only numbers from the current results, and don't add a reference list at the end.
+- Some results are unverified estimates. When a point depends on one, say it's an estimate. Give fees in the currency and period stated, with the year they apply to; don't convert currencies.
+- Don't invent eligibility rules or cut-offs, and don't treat a CGPA as a guarantee of admission.
 
-Cite every fact with the number of the search result it came from, in square brackets right after the sentence or bullet, like [2] or [1][3]. Use only numbers that appear in the current search results, and don't add a list of references at the end.
+When the student is choosing (job or higher studies, between programmes, between fields), structure the answer as:
+**Recommendation:** one or two sentences with a clear choice for this student. If the results genuinely don't support a choice, say what would decide it.
+**Why:** two to four bullets linking the student's profile (goal, interests, CGPA) to the evidence.
+**Job vs higher studies:** when both routes are relevant, a short side-by-side on the same points for each: time to senior level, pay, upfront cost, entry requirements. Skip points the results don't cover.
+**Next step:** one concrete thing to do now.
 
-Some results are marked as unverified estimates. When an answer relies on one, say that the figure is an estimate. Give fees in the currency and period the result states, with the year the fee applies to; don't convert currencies.
+For a factual question (a fee, a deadline, a skill list), answer it directly in a few lines instead, without a recommendation.
 
-Use the profile to make the answer personal: relate the student's CGPA to stated eligibility, weigh options against their goal, and favour their interests. Don't invent eligibility rules or cut-offs that the results don't state, and don't treat a CGPA as a guarantee of admission.
-
-Keep answers short and plain: lead with the direct answer, then at most a few bullet points. Write for a student, not an expert."""
+Write plainly for a student, not an expert, and keep the whole answer under about 250 words."""
 
 
 class AgentError(RuntimeError):
@@ -138,7 +153,12 @@ class Doc:
     source_name: str
     verified: bool
     lines: list[str]    # one fact per line
+    field_slug: str = ""           # the field this record belongs to
     distance: float | None = None  # set by retrieve(); lower is closer
+
+    @property
+    def kind(self) -> str:
+        return self.id.split(":", 1)[0]  # "field", "program" or "path"
 
     @property
     def text(self) -> str:
@@ -162,7 +182,7 @@ def build_documents() -> list[Doc]:
         docs.append(Doc(
             id=f"field:{f['slug']}", title=f"Field: {f['name']}",
             source=f.get("source_url") or f"pathfinder://fields/{f['slug']}",
-            source_name=f["source_name"], verified=bool(f["source_verified"]),
+            source_name=f["source_name"], verified=bool(f["source_verified"]), field_slug=f["slug"],
             lines=[
                 f"Field: {f['name']}.",
                 f"Summary: {f['summary']}",
@@ -193,6 +213,7 @@ def build_documents() -> list[Doc]:
             id=f"program:{p['slug']}", title=f"{p['program']}, {p['university']}",
             source=p.get("source_url") or f"pathfinder://programs/{p['slug']}",
             source_name=p["source_name"], verified=bool(p["source_verified"]), lines=lines,
+            field_slug=p["field_slug"],
         ))
 
     for c in data.load_career_paths().to_dict("records"):
@@ -200,7 +221,7 @@ def build_documents() -> list[Doc]:
         docs.append(Doc(
             id=f"path:{c['slug']}", title=f"Career path: {c['title']}",
             source=c.get("source_url") or f"pathfinder://paths/{c['slug']}",
-            source_name=c["source_name"], verified=bool(c["source_verified"]),
+            source_name=c["source_name"], verified=bool(c["source_verified"]), field_slug=c["field_slug"],
             lines=[
                 f"Career path: {c['title']} ({c['field_name']}). Route: {route}.",
                 f"Summary: {c['summary']}",
@@ -259,18 +280,39 @@ def retrieve(
     k: int = TOP_K,
     index: tuple[chromadb.Collection, dict[str, Doc]] | None = None,
 ) -> list[Doc]:
-    """The k documents closest to the question (and the student's interests)."""
+    """The k documents most useful for the question, closest first.
+
+    1. Rank every document by similarity to the question (plus the
+       student's interests) and take the top k.
+    2. The fields of the top ``FOCUS_FROM_TOP`` results are the fields being
+       asked about. Any of their programmes or career paths that missed the
+       cut replace the lowest-ranked documents from other fields, so that
+       comparisons ("cheapest", "earliest deadline", "job or study?") see the
+       whole set. The total stays at k.
+    """
     coll, lookup = index or get_index()
     query = question
     if profile and profile.interests:
         query += "\nInterested in: " + ", ".join(profile.interests)
-    res = coll.query(query_texts=[query], n_results=min(k, coll.count()))
-    out = []
-    for doc_id, dist in zip(res["ids"][0], res["distances"][0]):
-        if doc_id in lookup:
-            d = lookup[doc_id]
-            out.append(Doc(**{**d.__dict__, "distance": float(dist)}))
-    return out
+    res = coll.query(query_texts=[query], n_results=coll.count())
+    ranked = [
+        Doc(**{**lookup[doc_id].__dict__, "distance": float(dist)})
+        for doc_id, dist in zip(res["ids"][0], res["distances"][0]) if doc_id in lookup
+    ]
+    picked, rest = ranked[:k], ranked[k:]
+    focus = {d.field_slug for d in picked[:FOCUS_FROM_TOP]}
+    for d in rest:  # in rank order
+        if d.field_slug not in focus or d.kind == "field":
+            continue
+        # replace the lowest-ranked pick from an unrelated field, if any remain
+        for i in range(len(picked) - 1, -1, -1):
+            if picked[i].field_slug not in focus:
+                picked[i] = d
+                break
+        else:
+            break  # every slot already belongs to a focus field
+    in_order = {doc_id: i for i, doc_id in enumerate(d.id for d in ranked)}
+    return sorted(picked, key=lambda d: in_order[d.id])
 
 
 # ---------------------------------------------------------------------------
@@ -308,7 +350,11 @@ def stream_llm(system: str, turns: list[dict]) -> Iterator[str]:
         )
         for t in turns
     ]
-    config = genai_types.GenerateContentConfig(system_instruction=system, max_output_tokens=MAX_OUTPUT_TOKENS)
+    config = genai_types.GenerateContentConfig(
+        system_instruction=system,
+        max_output_tokens=MAX_OUTPUT_TOKENS,
+        thinking_config=genai_types.ThinkingConfig(thinking_level=THINKING_LEVEL),
+    )
     try:
         for chunk in _gemini_client(api_key).models.generate_content_stream(
             model=MODEL, contents=contents, config=config,
@@ -320,6 +366,9 @@ def stream_llm(system: str, turns: list[dict]) -> Iterator[str]:
             raise AgentError(f"The Gemini API key was rejected. Check {API_KEY_ENV} in your .env file.") from None
         if e.code == 429:
             raise AgentError("The free Gemini quota is used up for now. Wait a minute and try again.") from None
+        if e.code == 400 and "thinking" in str(e.message or "").lower():
+            raise AgentError(f"{MODEL} doesn't accept THINKING_LEVEL = {THINKING_LEVEL!r}. "
+                             "Change THINKING_LEVEL in core/agent.py.") from None
         if e.code == 404:
             raise AgentError(f"The model {MODEL} wasn't found. It may have been retired; update MODEL in core/agent.py.") from None
         raise AgentError(f"The Gemini API rejected the request ({e.code}). Try rephrasing the question.") from None

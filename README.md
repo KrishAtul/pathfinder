@@ -75,12 +75,22 @@ How it works (`core/agent.py`):
 - **Index.** Every field, programme and career path is embedded into ChromaDB
   (`data/chroma/`, rebuilt automatically when the data changes). The first
   run downloads Chroma's small embedding model (about 80 MB) to your user cache.
-- **Retrieve.** Each question, plus the student's interests, fetches the 5
-  closest records.
-- **Answer.** The records are numbered [1]–[5] in the prompt, next to the
-  student's quiz answers (interests, CGPA, goal). The system prompt limits the
-  answer to those records and asks for a [n] citation after each fact; the
-  page lists the cited records as sources.
+- **Retrieve.** Each question, plus the student's interests, picks the 8
+  closest records (`TOP_K`). Programmes and career paths from the field being
+  asked about that just missed the cut replace unrelated records, so questions
+  like "cheapest" or "job or master's?" see the whole set.
+- **Answer.** The records are numbered [1]–[8] in the prompt, next to the
+  student's quiz answers (interests, CGPA, goal). The model reasons at
+  `THINKING_LEVEL` (default `"medium"`), answers only from those records, and
+  cites them with [n]; the page lists the cited records as sources. For a
+  decision it gives a recommendation, the reasons, a job-vs-higher-studies
+  comparison when relevant, and a next step.
+
+Both `THINKING_LEVEL` and `MODEL` are constants at the top of
+`core/agent.py`. Allowed thinking levels depend on the model: for
+`gemini-3.5-flash-lite` they are `minimal`, `low`, `medium` and `high`.
+Higher levels give more careful answers but are slower, and thinking tokens
+count toward the output limit and, on a paid key, the bill.
 - **Swapping the LLM.** All provider code is in one function, `stream_llm()`.
   To use another provider, rewrite that function (same inputs and output);
   retrieval, prompting and citations don't change.
