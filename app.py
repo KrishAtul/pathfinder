@@ -1,18 +1,26 @@
-"""Pathfinder: entry point for the Streamlit app.
+"""Pathfinder: entry point and router.
 
 Run with:  streamlit run app.py
+
+This file runs before every page: it applies the theme once and defines the
+sidebar navigation. Page content lives in pages/. To add a page, create the
+file there and add an st.Page(...) line below.
 """
 
 import streamlit as st
 
-from core.theme import section_title, setup_page
+from core.theme import setup_page
 
-setup_page("Home")
+setup_page()
 
-section_title(
-    "Pathfinder",
-    eyebrow="Higher studies or a job",
-    icon_name="compass",
-    subtitle="Helping students choose between higher studies and jobs.",
+nav = st.navigation(
+    {
+        "": [
+            st.Page("pages/home.py", title="Home", icon=":material/home:", default=True),
+        ],
+        "Developer": [
+            st.Page("pages/design_system.py", title="Design System", icon=":material/palette:"),
+        ],
+    }
 )
-st.caption("Project scaffold is in place. Features coming soon.")
+nav.run()

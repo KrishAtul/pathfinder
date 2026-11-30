@@ -6,11 +6,11 @@ Generous whitespace, 1px borders, no shadows, subtle radius, smooth hovers.
 Fonts:  Instrument Serif (headings), Inter (body), JetBrains Mono (numbers).
 Icons:  Lucide line icons, inlined as SVG from assets/icons/.
 
-Usage on every page:
+app.py calls setup_page() once; it runs before every page, so pages
+just import components:
 
-    from core.theme import setup_page, section_title, card, stat, icon
+    from core.theme import section_title, card, stat, icon, plotly_chart
 
-    setup_page("Dashboard")          # replaces st.set_page_config + apply_theme
     section_title("Fields", subtitle="Explore where each path leads.")
     stat("Median salary", "₹8.4L", delta="+12%")
 
@@ -22,6 +22,7 @@ chrome, hover transitions, and a matching Plotly template.
 from __future__ import annotations
 
 import html
+import logging
 import re
 from functools import lru_cache
 from pathlib import Path
@@ -309,9 +310,19 @@ def apply_theme() -> None:
     st.html(_css())
 
 
-def setup_page(title: str, icon_emoji: str = "🧭", layout: Literal["wide", "centered"] = "wide") -> None:
-    """Page config + theme in one call. Must be the first Streamlit call on a page."""
-    st.set_page_config(page_title=f"{title} · Pathfinder", page_icon=icon_emoji, layout=layout)
+def setup_page(
+    title: str | None = None,
+    icon_emoji: str = "🧭",
+    layout: Literal["wide", "centered"] = "wide",
+) -> None:
+    """Page config + theme in one call. Called once, in app.py.
+
+    Leave `title` unset there so each st.Page's own title names the browser tab.
+    """
+    config = {"page_icon": icon_emoji, "layout": layout}
+    if title:
+        config["page_title"] = title
+    st.set_page_config(**config)
     apply_theme()
 
 
@@ -492,12 +503,83 @@ pio.templates["pathfinder"] = _plotly_template()
 pio.templates.default = "pathfinder"
 
 
-def plotly_chart(fig: go.Figure, height: int | None = 360, **kwargs) -> None:
+MAX_SERIES = len(SERIES)
+_log = logging.getLogger("pathfinder.theme")
+
+
+def _series_traces(fig: go.Figure) -> list:
+    return [t for t in fig.data if t.name and t.showlegend is not False]
+
+
+def _apply_highlight(fig: go.Figure, name: str) -> None:
+    """One series in full ink; every other series recedes to pale grey."""
+    names = [t.name for t in _series_traces(fig)]
+    if name not in names:
+        raise ValueError(f"highlight={name!r} is not a series in this chart: {names}")
+    for t in fig.data:
+        focus = t.name == name
+        color = COLORS["ink"] if focus else COLORS["border_strong"]
+        if t.type == "scatter":
+            t.update(line=dict(color=color, width=2.5 if focus else 1.5, dash="solid"),
+                     marker=dict(color=color, symbol="circle", size=8 if focus else 6))
+        elif t.type == "bar":
+            t.update(marker_color=color)
+    # draw the highlighted series on top
+    fig.data = [t for t in fig.data if t.name != name] + [t for t in fig.data if t.name == name]
+
+
+def _add_end_labels(fig: go.Figure, highlight: str | None) -> None:
+    """Name each line at its last point, so identity never relies on shade."""
+    longest = 0
+    for t in _series_traces(fig):
+        if t.type != "scatter" or "lines" not in (t.mode or "lines") or t.x is None or t.y is None:
+            continue
+        points = [(x, y) for x, y in zip(t.x, t.y) if y is not None]
+        if not points:
+            continue
+        x, y = points[-1]
+        muted = highlight is not None and t.name != highlight
+        fig.add_annotation(
+            x=x, y=y, text=html.escape(str(t.name)), showarrow=False, xanchor="left", xshift=10,
+            font=dict(size=12, color=COLORS["muted"] if muted else COLORS["ink_2"]),
+        )
+        longest = max(longest, len(str(t.name)))
+    if longest:
+        fig.update_layout(margin_r=max(fig.layout.margin.r or 0, 7 * longest + 24))
+
+
+def plotly_chart(
+    fig: go.Figure,
+    height: int | None = 360,
+    highlight: str | None = None,
+    end_labels: bool = True,
+    **kwargs,
+) -> None:
     """Render a Plotly figure in the Pathfinder style.
 
     Use this instead of st.plotly_chart: Streamlit's own chart theme would
     otherwise override the template.
+
+    Greys are harder to tell apart than colours, so:
+    - `end_labels` (default on) names each line at its last point.
+    - Up to 4 series get distinct grey + dash + marker from the template.
+    - For more than 4, pass `highlight="Series name"`: that series is drawn
+      in black and the rest recede to pale grey. Without it, a warning is
+      logged, because 5+ grey series can't be told apart reliably.
     """
+    n = len(_series_traces(fig))
+    if highlight:
+        _apply_highlight(fig, highlight)
+        if n > MAX_SERIES:
+            fig.update_layout(showlegend=False)  # pale greys in a legend are noise; end labels carry names
+    elif n > MAX_SERIES:
+        _log.warning(
+            "Chart has %d series but the monochrome palette distinguishes %d. "
+            "Pass highlight=<name>, fold the rest into 'Other', or split into small multiples.",
+            n, MAX_SERIES,
+        )
+    if end_labels:
+        _add_end_labels(fig, highlight)
     if height:
         fig.update_layout(height=height)
     st.plotly_chart(

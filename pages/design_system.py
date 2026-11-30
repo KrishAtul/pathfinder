@@ -5,11 +5,8 @@ import plotly.graph_objects as go
 import streamlit as st
 
 from core.theme import (
-    COLORS, FONTS, SERIES, available_icons, card, icon, plotly_chart,
-    section_title, setup_page, stat,
+    COLORS, FONTS, available_icons, card, icon, plotly_chart, section_title, stat,
 )
-
-setup_page("Design System")
 
 # ---- Hero --------------------------------------------------------------
 section_title(
@@ -102,8 +99,8 @@ with s4:
     stat("Fields tracked", "48", icon_name="layers")
 
 # ---- Charts ------------------------------------------------------------
-section_title("Charts", eyebrow="Plotly", subtitle="Template 'pathfinder': grey series, each with its own dash and marker. "
-              "Render with plotly_chart(fig).", divider=True)
+section_title("Charts", eyebrow="Plotly", subtitle="Template 'pathfinder': up to 4 grey series, each with its own dash "
+              "and marker, named at the line end automatically. Render with plotly_chart(fig).", divider=True)
 years = list(range(2020, 2027))
 demand = {
     "Data science": [62, 70, 78, 85, 91, 96, 100],
@@ -113,11 +110,23 @@ demand = {
 line = go.Figure()
 for name, ys in demand.items():
     line.add_scatter(x=years, y=ys, name=name, mode="lines+markers")
-    line.add_annotation(x=years[-1], y=ys[-1], text=name, showarrow=False, xanchor="left", xshift=10,
-                        font=dict(size=12, color=COLORS["ink_2"]))
-line.update_layout(title="Demand index by field", yaxis_title="Index (2026 = 100)",
-                   margin=dict(r=110))
+line.update_layout(title="Demand index by field", yaxis_title="Index (2026 = 100)")
 plotly_chart(line)
+
+st.caption("More than 4 series: plotly_chart(fig, highlight=\"Data science\") draws one in black, the rest pale grey.")
+many = {
+    "Data science": [62, 70, 78, 85, 91, 96, 100],
+    "Software": [80, 84, 83, 86, 88, 90, 92],
+    "Finance": [70, 72, 71, 74, 76, 75, 78],
+    "Design": [50, 55, 58, 60, 63, 66, 68],
+    "Civil": [58, 57, 59, 60, 61, 61, 62],
+    "Mechanical": [55, 54, 56, 57, 56, 58, 59],
+}
+crowded = go.Figure()
+for name, ys in many.items():
+    crowded.add_scatter(x=years, y=ys, name=name, mode="lines")
+crowded.update_layout(title="Six fields, one in focus", yaxis_title="Index (2026 = 100)")
+plotly_chart(crowded, highlight="Data science")
 
 bar = go.Figure(go.Bar(x=["MSc", "MBA", "MTech", "PhD"], y=[2.1, 3.4, 2.6, 1.2],
                        text=["2.1", "3.4", "2.6", "1.2"], textposition="outside",
