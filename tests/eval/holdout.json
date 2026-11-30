@@ -1,0 +1,15 @@
+{
+  "about": "Held-out retrieval questions. Written after the retrieval was tuned on questions.json and run once, with no changes made afterwards, so they estimate how the advisor does on questions it wasn't tuned for. Same format as questions.json. Run: python scripts/eval_retrieval.py --questions tests/eval/holdout.json --name holdout",
+  "questions": [
+    {"id": "h1", "category": "field + country", "question": "Which universities in Sweden teach cybersecurity?", "relevant": {"select": [{"kind": "program", "field": "cybersecurity", "country": "Sweden"}]}},
+    {"id": "h2", "category": "field + country", "question": "Lowest tuition for a data science master's in Germany", "relevant": {"select": [{"kind": "program", "field": "data-science", "country": "Germany"}]}},
+    {"id": "h3", "category": "field + country", "question": "Deadlines for machine learning master's in Sweden", "relevant": {"select": [{"kind": "program", "field": "ai-ml", "country": "Sweden"}]}},
+    {"id": "h4", "category": "named university", "question": "What does Trinity College Dublin offer?", "relevant": {"select": [{"kind": "program", "university": "trinity-college-dublin"}]}},
+    {"id": "h5", "category": "named university", "question": "Which programmes at Lund University might suit me?", "relevant": {"select": [{"kind": "program", "university": "lund-university"}]}},
+    {"id": "h6", "category": "job vs study", "question": "What's the route into becoming a security engineer?", "relevant": {"select": [{"kind": "path", "field": "cybersecurity"}]}},
+    {"id": "h7", "category": "field overview", "question": "Is data science a good career choice?", "relevant": {"ids": ["field:data-science"]}},
+    {"id": "h8", "category": "paraphrase", "question": "I want to keep companies safe from data breaches.", "relevant": {"ids": ["field:cybersecurity"], "select": [{"kind": "path", "field": "cybersecurity"}]}},
+    {"id": "h9", "category": "comparison", "question": "Which DevOps or cloud master's programmes are there, and which is cheapest?", "relevant": {"select": [{"kind": "program", "field": "cloud-devops"}]}},
+    {"id": "h10", "category": "paraphrase", "question": "I like tinkering with Arduino and sensors. What path fits me?", "relevant": {"ids": ["field:iot-embedded"], "select": [{"kind": "path", "field": "iot-embedded"}]}}
+  ]
+}

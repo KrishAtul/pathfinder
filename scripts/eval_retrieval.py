@@ -36,6 +36,7 @@ ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT))
 
 from core import agent, programmes  # noqa: E402
+from core.search import BM25, rrf  # noqa: E402
 
 QUESTIONS = ROOT / "tests" / "eval" / "questions.json"
 OUT_DIR = ROOT / "docs" / "eval"
@@ -78,50 +79,34 @@ def relevant_ids(q: dict, facts: dict[str, dict]) -> set[str]:
 # ---------------------------------------------------------------------------
 
 TOKEN = re.compile(r"[a-z0-9]+")
-STOP = set("a an and are as at be by can could do does for from how i in is it me my of on or should "
-           "that the there these this to what which with you your into about than then also".split())
 
 
-def tokens(text: str) -> list[str]:
-    return [t for t in TOKEN.findall(text.lower()) if t not in STOP]
-
-
-class BM25:
-    """Okapi BM25 over each record's title + text (k1=1.5, b=0.75)."""
-
-    def __init__(self, docs: list[agent.Doc], k1: float = 1.5, b: float = 0.75):
-        self.ids = [d.id for d in docs]
-        self.tf = [Counter(tokens(d.title + "\n" + d.text)) for d in docs]
-        self.len = [sum(c.values()) for c in self.tf]
-        self.avg = sum(self.len) / len(self.len)
-        df = Counter(t for c in self.tf for t in c)
-        n = len(docs)
-        self.idf = {t: math.log(1 + (n - m + 0.5) / (m + 0.5)) for t, m in df.items()}
-        self.k1, self.b = k1, b
-
-    def rank(self, query: str) -> list[str]:
-        q = tokens(query)
-        scores = []
-        for i, c in enumerate(self.tf):
-            s = 0.0
-            for t in q:
-                if t in c:
-                    f = c[t]
-                    s += self.idf[t] * f * (self.k1 + 1) / (f + self.k1 * (1 - self.b + self.b * self.len[i] / self.avg))
-            scores.append(s)
-        return [self.ids[i] for i in sorted(range(len(scores)), key=lambda i: -scores[i])]
+def bm25_for(docs: list[agent.Doc]) -> BM25:
+    return BM25([d.id for d in docs], [d.title + "\n" + d.text for d in docs])
 
 
 def embed_rank(coll, query: str) -> list[str]:
     return coll.query(query_texts=[query], n_results=coll.count())["ids"][0]
 
 
-def rrf(*rankings: list[str], c: int = 60) -> list[str]:
-    score = defaultdict(float)
-    for r in rankings:
-        for i, rid in enumerate(r):
-            score[rid] += 1 / (c + i + 1)
-    return sorted(score, key=lambda rid: -score[rid])
+def previous_app(coll, lookup: dict[str, agent.Doc], question: str, k: int = K) -> list[str]:
+    """The app's retrieval before the fix (commit b5d1f34): embeddings only, field fill by
+    each record's main field, country ignored, always k records. Kept for comparison."""
+    res = coll.query(query_texts=[question], n_results=coll.count())
+    ranked = [lookup[i] for i in res["ids"][0] if i in lookup]
+    picked, rest = ranked[:k], ranked[k:]
+    focus = {d.field_slug for d in picked[:agent.FOCUS_FROM_TOP]}
+    for d in rest:
+        if d.field_slug not in focus or d.kind == "field":
+            continue
+        for i in range(len(picked) - 1, -1, -1):
+            if picked[i].field_slug not in focus:
+                picked[i] = d
+                break
+        else:
+            break
+    pos = {d.id: i for i, d in enumerate(ranked)}
+    return [d.id for d in sorted(picked, key=lambda d: pos[d.id])]
 
 
 # Rule filter vocabulary: field names and their common short forms only.
@@ -162,27 +147,33 @@ def rule_filter(question: str, facts: dict[str, dict], uni_names: dict[str, list
 # Scoring
 # ---------------------------------------------------------------------------
 
-def score(ranked: list[str], rel: set[str]) -> dict[str, float]:
-    top = ranked[:K]
-    found = [r for r in top if r in rel]
-    first = next((i + 1 for i, r in enumerate(top) if r in rel), None)
-    return {"hit": float(bool(found)), "recall": len(found) / min(K, len(rel)), "mrr": 1 / first if first else 0.0}
+def score(sent: list[str], rel: set[str]) -> dict[str, float]:
+    """Score the records a system actually sends (K for most; more for the app's comparisons)."""
+    found = [r for r in sent if r in rel]
+    first = next((i + 1 for i, r in enumerate(sent) if r in rel), None)
+    cap = min(len(sent), len(rel)) or 1
+    return {"hit": float(bool(found)), "recall": len(found) / cap, "mrr": 1 / first if first else 0.0,
+            "sent": float(len(sent))}
 
 
 def table(rows: list[tuple[str, dict]], cols=("hit", "recall", "mrr")) -> str:
-    head = "| System | Hit@{k} | Recall@{k} | MRR | ms / question |\n|---|---|---|---|---|".format(k=K)
+    head = "| System | Hit | Recall | MRR | Records sent (avg) | ms / question |\n|---|---|---|---|---|---|"
     lines = [head]
     for name, m in rows:
-        lines.append(f"| {name} | {m['hit']:.0%} | {m['recall']:.0%} | {m['mrr']:.2f} | {m['ms']:.1f} |")
+        lines.append(f"| {name} | {m['hit']:.0%} | {m['recall']:.0%} | {m['mrr']:.2f} | {m['sent']:.1f} | "
+                     f"{m['ms']:.1f} |")
     return "\n".join(lines)
 
 
 def main() -> int:
     ap = argparse.ArgumentParser(description=__doc__.split("\n\n")[0])
-    ap.add_argument("--write", action="store_true", help="write docs/eval/retrieval.md and retrieval.json")
+    ap.add_argument("--write", action="store_true", help="write the report to docs/eval/<name>.md and .json")
+    ap.add_argument("--questions", default=str(QUESTIONS), help="question file (default tests/eval/questions.json)")
+    ap.add_argument("--name", default="retrieval", help="report name under docs/eval/ (default retrieval)")
     args = ap.parse_args()
 
-    qs = json.loads(QUESTIONS.read_text(encoding="utf-8"))["questions"]
+    qpath = Path(args.questions).resolve()
+    qs = json.loads(qpath.read_text(encoding="utf-8"))["questions"]
     coll, lookup = agent.get_index()
     docs = list(lookup.values())
     facts = record_facts(lookup)
@@ -193,15 +184,17 @@ def main() -> int:
                  "trinity", "darmstadt", "aachen"}
         uni_names[u["id"]] = [name] + [w for w in name.split() if w in short] + \
             [w for w in u["id"].split("-") if w in short]
-    bm25 = BM25(docs)
+    bm25 = bm25_for(docs)
     embed_rank(coll, "warm up")  # load the embedding model before timing
 
     systems = {
-        "embeddings": lambda q: embed_rank(coll, q),
-        "embeddings + fill (app)": lambda q: [d.id for d in agent.retrieve(q, index=(coll, lookup))],
-        "keyword (BM25)": bm25.rank,
-        "hybrid (BM25 + embeddings)": lambda q: rrf(bm25.rank(q), embed_rank(coll, q)),
-        "rule filter": lambda q: rule_filter(q, facts, uni_names),
+        "embeddings": lambda q: embed_rank(coll, q)[:K],
+        "previous app (embeddings + fill)": lambda q: previous_app(coll, lookup, q),
+        "keyword (BM25)": lambda q: bm25.rank(q)[:K],
+        "hybrid (BM25 + embeddings)": lambda q: rrf(embed_rank(coll, q), bm25.rank(q))[:K],
+        "rule filter": lambda q: rule_filter(q, facts, uni_names)[:K],
+        "app now (hybrid + country-aware fill + comparisons)":
+            lambda q: [d.id for d in agent.retrieve(q, index=(coll, lookup))],
     }
 
     per_q = {name: [] for name in systems}
@@ -213,12 +206,12 @@ def main() -> int:
             ms = (time.perf_counter() - t0) * 1000
             s = score(ranked, rel)
             per_q[name].append({**s, "ms": ms, "id": q["id"], "category": q["category"],
-                                "question": q["question"], "relevant": sorted(rel), "top": ranked[:K]})
+                                "question": q["question"], "relevant": sorted(rel), "top": ranked})
 
     def mean(rows, key):
         return sum(r[key] for r in rows) / len(rows)
 
-    overall = [(n, {k: mean(r, k) for k in ("hit", "recall", "mrr", "ms")}) for n, r in per_q.items()]
+    overall = [(n, {k: mean(r, k) for k in ("hit", "recall", "mrr", "sent", "ms")}) for n, r in per_q.items()]
     cats = list(dict.fromkeys(q["category"] for q in qs))
     by_cat = "| Category (questions) | " + " | ".join(per_q) + " |\n|---|" + "---|" * len(per_q) + "\n"
     for c in cats:
@@ -226,7 +219,7 @@ def main() -> int:
         by_cat += f"| {c} ({n}) | " + " | ".join(
             f"{mean([r for r in per_q[s] if r['category'] == c], 'recall'):.0%}" for s in per_q) + " |\n"
 
-    app = "embeddings + fill (app)"
+    app = "app now (hybrid + country-aware fill + comparisons)"
     misses = [r for r in per_q[app] if r["recall"] < 1]
     miss_lines = []
     for r in sorted(misses, key=lambda r: r["recall"]):
@@ -238,22 +231,25 @@ def main() -> int:
                           f"{', '.join(wrong) or '-'} |")
 
     report = (f"# Retrieval evaluation\n\nRun {date.today().isoformat()} on {len(qs)} questions "
-              f"(`tests/eval/questions.json`) against {len(docs)} records; top {K} per question, as in the app. "
+              f"(`{qpath.relative_to(ROOT).as_posix()}`) against {len(docs)} records. Each system is scored on the records "
+              f"it sends: {K} per question, except that the current app sends a field's whole programme list "
+              f"(up to {agent.MAX_COMPARE_K}) for questions that compare programmes. Recall is out of "
+              "min(records sent, relevant records). "
               "No LLM is involved: this measures only which records reach the prompt. "
               "Regenerate with `python scripts/eval_retrieval.py --write`.\n\n"
               "## Overall\n\n" + table(overall) +
               "\n\n## Recall by question type\n\n" + by_cat +
-              f"\n## Where the app's retrieval falls short ({len(misses)} of {len(qs)} questions below 100% recall)\n\n"
+              f"\n## Where the current app still falls short ({len(misses)} of {len(qs)} questions below 100% recall)\n\n"
               "| Q | Question | Recall | Relevant records not retrieved | Retrieved instead (first 3) |\n"
               "|---|---|---|---|---|\n" + "\n".join(miss_lines) + "\n")
     print(report)
     if args.write:
         OUT_DIR.mkdir(parents=True, exist_ok=True)
-        (OUT_DIR / "retrieval.md").write_text(report, encoding="utf-8")
-        (OUT_DIR / "retrieval.json").write_text(json.dumps(
+        (OUT_DIR / f"{args.name}.md").write_text(report, encoding="utf-8")
+        (OUT_DIR / f"{args.name}.json").write_text(json.dumps(
             {"date": date.today().isoformat(), "k": K, "overall": dict(overall), "per_question": per_q},
             indent=1), encoding="utf-8")
-        print(f"wrote {OUT_DIR.relative_to(ROOT)}/retrieval.md and retrieval.json")
+        print(f"wrote {OUT_DIR.relative_to(ROOT)}/{args.name}.md and {args.name}.json")
     return 0
 
 

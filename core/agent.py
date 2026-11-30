@@ -6,10 +6,14 @@ How a question is answered
    becomes one text document in a ChromaDB collection (``data/chroma``),
    embedded with Chroma's default local model (all-MiniLM-L6-v2, downloaded
    once on first use). The index rebuilds itself whenever the data changes.
-2. **Retrieve.** The question, plus the student's interests, is embedded and
-   the ``TOP_K`` (8) closest documents are picked. Programmes and career paths
-   from the field being asked about that just missed the cut are swapped in
-   for unrelated documents, so comparisons see the whole set.
+2. **Retrieve.** Documents are ranked by hybrid search: the embedding ranking
+   (question plus the student's interests) merged with a keyword (BM25) ranking,
+   which catches exact names like "KTH". The top ``TOP_K`` (8) are picked, then
+   programmes and career paths from the field being asked about that just missed
+   the cut are swapped in for unrelated ones, keeping to the country if one is
+   named. A question that compares programmes ("cheapest", "earliest deadline")
+   gets that field's programmes instead, up to ``MAX_COMPARE_K``, so the
+   comparison sees the whole set. Measured in docs/eval/retrieval.md.
 3. **Answer.** The documents are numbered [1]..[k] in the prompt, next to the
    student's profile and the question. The model (with ``THINKING_LEVEL``
    reasoning) answers only from those documents, compares job and higher
@@ -56,6 +60,7 @@ from google.genai import errors as genai_errors
 from google.genai import types as genai_types
 
 from core import data, india, programmes
+from core.search import BM25, rrf
 from core.queries import format_lpa_range, format_tuition, job_zone_label, trend_label
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -74,6 +79,7 @@ API_KEY_ENV = "GEMINI_API_KEY"
 MAX_OUTPUT_TOKENS = 8192  # includes thinking tokens, so leave room above the answer itself
 TOP_K = 8                 # documents sent per question
 FOCUS_FROM_TOP = 3        # the top results whose fields count as "the field being asked about"
+MAX_COMPARE_K = 16        # documents sent when a question compares programmes (a whole field's list)
 HISTORY_TURNS = 6         # earlier question/answer pairs sent for context
 COLLECTION = "pathfinder"
 
@@ -153,8 +159,11 @@ class Doc:
     source_name: str
     verified: bool
     lines: list[str]    # one fact per line
-    field_slug: str = ""           # the field this record belongs to
-    distance: float | None = None  # set by retrieve(); lower is closer
+    field_slug: str = ""           # the record's main field
+    fields: tuple[str, ...] = ()   # every field it belongs to (a programme can have several)
+    country: str = ""              # programmes only
+    university: str = ""           # programmes only: "<id> <name>", for spotting a named university
+    distance: float | None = None  # set by retrieve(); embedding distance, lower is closer
 
     @property
     def kind(self) -> str:
@@ -195,6 +204,7 @@ def build_documents() -> list[Doc]:
             id=f"field:{f['slug']}", title=f"Field: {f['name']}",
             source=f.get("source_url") or f"pathfinder://fields/{f['slug']}",
             source_name=f["source_name"], verified=bool(f["source_verified"]), field_slug=f["slug"],
+            fields=(f["slug"],),
             lines=[
                 f"Field: {f['name']}.",
                 f"Summary: {f['summary']}",
@@ -244,6 +254,7 @@ def build_documents() -> list[Doc]:
                 id=f"program:{p['id']}", title=f"{p['name']}, {u['name']}",
                 source=p["programme_url"], source_name=f"{u['name']} (official site)",
                 verified=programmes.is_verified(p), lines=lines, field_slug=p["fields"][0],
+                fields=tuple(p["fields"]), country=u["country"], university=f"{u['id']} {u['name']}",
             ))
 
     for c in data.load_career_paths().to_dict("records"):
@@ -252,6 +263,7 @@ def build_documents() -> list[Doc]:
             id=f"path:{c['slug']}", title=f"Career path: {c['title']}",
             source=c.get("source_url") or f"pathfinder://paths/{c['slug']}",
             source_name=c["source_name"], verified=bool(c["source_verified"]), field_slug=c["field_slug"],
+            fields=(c["field_slug"],),
             lines=[
                 f"Career path: {c['title']} ({c['field_name']}). Route: {route}.",
                 f"Summary: {c['summary']}",
@@ -304,45 +316,153 @@ def get_index(chroma_dir: Path | str = data.CHROMA_DIR) -> tuple[chromadb.Collec
     return coll, {d.id: d for d in docs}
 
 
+# Words that name a country in a question (programmes are in these four countries).
+COUNTRY_WORDS = {
+    "India": ("india", "indian", "iit", "iits", "iiit", "iiits"),
+    "Germany": ("germany", "german"),
+    "Ireland": ("ireland", "irish", "dublin"),
+    "Sweden": ("sweden", "swedish"),
+}
+# Words that name a field. A named field becomes the focus and its overview is always sent.
+FIELD_WORDS = {
+    "ai-ml": ("ai", "artificial intelligence", "machine learning", "ml"),
+    "data-science": ("data science", "data scientist", "data scientists", "data analyst", "analytics"),
+    "cybersecurity": ("cybersecurity", "cyber security", "cyber"),
+    "cloud-devops": ("cloud", "devops"),
+    "iot-embedded": ("iot", "embedded", "internet of things"),
+    "software-engineering": ("software engineering", "software engineer", "software engineers", "software"),
+}
+# Words in university names that don't identify one university.
+_GENERIC_UNI_WORDS = {"university", "universit", "universitat", "of", "technology", "institute", "technical",
+                      "technische", "college", "the", "royal", "indian", "international", "information",
+                      "city", "iit", "iiit", "tu"}
+# Keyword matches count for half as much as embedding similarity when the two rankings
+# are merged: enough to lift exact names, without drowning out meaning in paraphrases.
+KEYWORD_WEIGHT = 0.5
+# A question compares programmes when it has a comparison word and a programme word.
+_COMPARE = re.compile(r"\b(cheapest|cheaper|lowest|most affordable|earliest|soonest|shortest|longest|"
+                      r"compare|comparing|comparison|versus|vs|accept|accepts)\b", re.I)
+_PROGRAMME = re.compile(r"\b(master|masters|master's|programmes?|programs?|msc|m\.?tech|mtech|degrees?|"
+                        r"courses?|universit(y|ies)|tuition|fees?|deadlines?|ielts|toefl)\b", re.I)
+_BM25_CACHE: dict[str, BM25] = {}
+
+
+def countries_in(question: str) -> set[str]:
+    """Countries a question names, e.g. 'M.Tech at the IITs' -> {'India'}."""
+    words = set(re.findall(r"[a-z]+", question.lower()))
+    return {c for c, names in COUNTRY_WORDS.items() if words & set(names)}
+
+
+def _phrase_in(phrase: str, text: str) -> bool:
+    return re.search(r"\b" + re.escape(phrase) + r"\b", text) is not None
+
+
+def fields_in(question: str) -> set[str]:
+    """Fields a question names, e.g. 'cybersecurity compared with cloud' -> {cybersecurity, cloud-devops}."""
+    q = question.lower()
+    return {f for f, phrases in FIELD_WORDS.items() if any(_phrase_in(p, q) for p in phrases)}
+
+
+def universities_in(question: str, lookup: dict[str, Doc]) -> set[str]:
+    """Universities a question names, by distinctive words in their id or name ('KTH', 'Galway')."""
+    country_words = {w for names in COUNTRY_WORDS.values() for w in names}
+    words = set(re.findall(r"[a-z]+", question.lower()))
+    named = set()
+    for uni in {d.university for d in lookup.values() if d.university}:
+        distinctive = set(re.findall(r"[a-z]+", uni.lower())) - _GENERIC_UNI_WORDS - country_words
+        if words & {w for w in distinctive if len(w) >= 3}:
+            named.add(uni)
+    return named
+
+
+def compares_programmes(question: str) -> bool:
+    """True for 'Which cybersecurity master's is cheapest?', not for comparing two fields."""
+    return bool(_COMPARE.search(question) and _PROGRAMME.search(question))
+
+
+def _bm25(lookup: dict[str, Doc]) -> BM25:
+    key = _content_hash(list(lookup.values()))
+    if key not in _BM25_CACHE:
+        docs = list(lookup.values())
+        _BM25_CACHE.clear()
+        _BM25_CACHE[key] = BM25([d.id for d in docs], [d.title + "\n" + d.text for d in docs])
+    return _BM25_CACHE[key]
+
+
 def retrieve(
     question: str,
     profile: Profile | None = None,
     k: int = TOP_K,
     index: tuple[chromadb.Collection, dict[str, Doc]] | None = None,
 ) -> list[Doc]:
-    """The k documents most useful for the question, closest first.
+    """The documents most useful for the question, best first (usually k; more for comparisons).
 
-    1. Rank every document by similarity to the question (plus the
-       student's interests) and take the top k.
-    2. The fields of the top ``FOCUS_FROM_TOP`` results are the fields being
-       asked about. Any of their programmes or career paths that missed the
-       cut replace the lowest-ranked documents from other fields, so that
-       comparisons ("cheapest", "earliest deadline", "job or study?") see the
-       whole set. The total stays at k.
+    1. Rank every document by hybrid search: the embedding ranking (question plus
+       the student's interests) fused with a BM25 keyword ranking weighted
+       ``KEYWORD_WEIGHT``.
+    2. The fields being asked about are the fields the question names, or else
+       the fields of the top ``FOCUS_FROM_TOP`` results. Countries named in the
+       question narrow programmes; a named university's programmes all count.
+    3. If the question compares programmes, return the focus fields' programmes
+       (in the named countries, if any), up to ``MAX_COMPARE_K``.
+    4. Otherwise take the top k, make sure each named field's overview is in,
+       then swap on-topic programmes and career paths that missed the cut in for
+       the lowest-ranked off-topic documents.
     """
     coll, lookup = index or get_index()
     query = question
     if profile and profile.interests:
         query += "\nInterested in: " + ", ".join(profile.interests)
     res = coll.query(query_texts=[query], n_results=coll.count())
-    ranked = [
-        Doc(**{**lookup[doc_id].__dict__, "distance": float(dist)})
-        for doc_id, dist in zip(res["ids"][0], res["distances"][0]) if doc_id in lookup
-    ]
+    distance = {doc_id: float(d) for doc_id, d in zip(res["ids"][0], res["distances"][0])}
+    order = rrf([i for i in res["ids"][0] if i in lookup], _bm25(lookup).rank(query),
+                weights=(1.0, KEYWORD_WEIGHT))
+    ranked = [Doc(**{**lookup[i].__dict__, "distance": distance.get(i)}) for i in order if i in lookup]
+
+    named_fields = fields_in(question)
+    focus = named_fields or {d.field_slug for d in ranked[:FOCUS_FROM_TOP]}
+    places = countries_in(question)
+    unis = universities_in(question, lookup)
+
+    def on_topic(d: Doc) -> bool:
+        if d.kind == "program" and d.university in unis:
+            return True
+        if not set(d.fields or (d.field_slug,)) & focus:
+            return False
+        return not (places and d.kind == "program" and d.country not in places)
+
+    if compares_programmes(question):
+        progs = [d for d in ranked if d.kind == "program" and on_topic(d)]
+        if len(progs) >= 2:
+            return progs[:MAX_COMPARE_K]
+
     picked, rest = ranked[:k], ranked[k:]
-    focus = {d.field_slug for d in picked[:FOCUS_FROM_TOP]}
-    for d in rest:  # in rank order
-        if d.field_slug not in focus or d.kind == "field":
-            continue
-        # replace the lowest-ranked pick from an unrelated field, if any remain
+
+    def swap_in(d: Doc, allow_on_topic: bool) -> bool:
+        """Replace the lowest-ranked off-topic pick (or, if allowed, the lowest non-overview pick)."""
         for i in range(len(picked) - 1, -1, -1):
-            if picked[i].field_slug not in focus:
+            if not on_topic(picked[i]):
                 picked[i] = d
-                break
-        else:
-            break  # every slot already belongs to a focus field
-    in_order = {doc_id: i for i, doc_id in enumerate(d.id for d in ranked)}
-    return sorted(picked, key=lambda d: in_order[d.id])
+                return True
+        if allow_on_topic:
+            for i in range(len(picked) - 1, -1, -1):
+                if picked[i].kind != "field":
+                    picked[i] = d
+                    return True
+        return False
+
+    # 1. A field the question names always gets its overview.
+    for d in rest:
+        if d.kind == "field" and d.field_slug in named_fields:
+            swap_in(d, allow_on_topic=True)
+    # 2. On-topic programmes and career paths that just missed the cut replace off-topic picks.
+    for d in rest:  # in rank order
+        if d in picked or d.kind == "field" or not on_topic(d):
+            continue
+        if not swap_in(d, allow_on_topic=False):
+            break  # every slot is already on topic
+    position = {doc_id: i for i, doc_id in enumerate(d.id for d in ranked)}
+    return sorted(picked, key=lambda d: position[d.id])
 
 
 # ---------------------------------------------------------------------------
