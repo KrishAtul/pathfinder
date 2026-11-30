@@ -190,16 +190,17 @@ hr {{ border: 0; border-top: 1px solid var(--pf-border); margin: 2.5rem 0; }}
 
 /* ---- Buttons ---- */
 .stButton > button, .stDownloadButton > button, .stFormSubmitButton > button,
-[data-testid="stBaseButton-secondary"], [data-testid="stBaseButton-primary"] {{
+[data-testid="stBaseButton-secondary"], [data-testid="stBaseButton-primary"],
+[data-testid="stBaseButton-secondaryFormSubmit"], [data-testid="stBaseButton-primaryFormSubmit"] {{
   border: 1px solid var(--pf-ink) !important; border-radius: var(--pf-radius) !important;
   background: var(--pf-surface); color: var(--pf-ink); font-weight: 500;
   padding: .5rem 1.1rem; transition: background var(--pf-ease), color var(--pf-ease), border-color var(--pf-ease);
 }}
-.stButton > button:hover, [data-testid="stBaseButton-secondary"]:hover {{
+.stButton > button:hover, [data-testid="stBaseButton-secondary"]:hover, [data-testid="stBaseButton-secondaryFormSubmit"]:hover {{
   background: var(--pf-ink) !important; color: var(--pf-surface) !important;
 }}
-[data-testid="stBaseButton-primary"] {{ background: var(--pf-ink) !important; color: var(--pf-surface) !important; }}
-[data-testid="stBaseButton-primary"]:hover {{ background: var(--pf-ink-2) !important; border-color: var(--pf-ink-2) !important; }}
+[data-testid="stBaseButton-primary"], [data-testid="stBaseButton-primaryFormSubmit"] {{ background: var(--pf-ink) !important; color: var(--pf-surface) !important; }}
+[data-testid="stBaseButton-primary"]:hover, [data-testid="stBaseButton-primaryFormSubmit"]:hover {{ background: var(--pf-ink-2) !important; border-color: var(--pf-ink-2) !important; }}
 button p {{ color: inherit !important; }}
 button:focus-visible {{ outline: 2px solid var(--pf-ink) !important; outline-offset: 2px; }}
 
@@ -345,6 +346,30 @@ a.pf-card:hover {{ opacity: 1; transform: translateY(-1px); }}
 .pf-back:hover .pf-icon {{ transform: translateX(-3px); }}
 
 .pf-note {{ font-size: .82rem; color: var(--pf-muted); line-height: 1.6; }}
+
+/* ---- Chat ---- */
+[data-testid="stChatMessage"] {{ background: transparent !important; padding: 1rem 0; gap: 1rem; }}
+[data-testid="stChatMessageAvatarUser"], [data-testid="stChatMessageAvatarAssistant"],
+[data-testid="stChatMessageAvatarCustom"] {{
+  background: var(--pf-surface) !important; color: var(--pf-ink) !important;
+  border: 1px solid var(--pf-border); border-radius: 999px;
+}}
+[data-testid="stBottom"] > div, [data-testid="stBottomBlockContainer"] {{ background: var(--pf-surface) !important; }}
+[data-testid="stChatInput"] {{
+  border: 1px solid var(--pf-border) !important; border-radius: var(--pf-radius-lg) !important;
+  background: var(--pf-surface) !important; transition: border-color var(--pf-ease);
+}}
+[data-testid="stChatInput"] > div {{ background: var(--pf-surface) !important; border: 0 !important; }}
+[data-testid="stChatInput"]:hover {{ border-color: var(--pf-border-strong) !important; }}
+[data-testid="stChatInput"]:focus-within {{ border-color: var(--pf-ink) !important; }}
+[data-testid="stChatInputSubmitButton"] {{ color: var(--pf-ink) !important; }}
+
+.pf-sources {{ margin-top: 1rem; padding-top: .9rem; border-top: 1px solid var(--pf-border); }}
+.pf-sources-title {{ font: 500 .7rem/1 var(--pf-body); letter-spacing: .14em; text-transform: uppercase;
+  color: var(--pf-muted); margin-bottom: .6rem; }}
+.pf-source {{ display: flex; align-items: center; flex-wrap: wrap; gap: .5rem; padding: .3rem 0; font-size: .88rem; }}
+.pf-source a {{ color: var(--pf-ink); }}
+.pf-source-num {{ font: 500 .72rem/1 var(--pf-mono); color: var(--pf-muted); min-width: 1.2rem; }}
 </style>
 """
 

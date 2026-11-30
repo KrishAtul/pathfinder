@@ -21,6 +21,11 @@ def _db_version() -> float:
     return data.SQLITE_PATH.stat().st_mtime
 
 
+def db_version() -> float:
+    """Changes whenever the database is rebuilt. Use as a cache key."""
+    return _db_version()
+
+
 @st.cache_data(show_spinner=False)
 def _fields(version: float) -> pd.DataFrame:
     return data.load_fields()

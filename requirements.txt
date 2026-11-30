@@ -1,4 +1,6 @@
-﻿streamlit>=1.67,<2
+streamlit>=1.67,<2
 plotly>=7.2,<8
 pandas>=3.1,<4
 chromadb>=1.5,<2
+anthropic>=2.14,<3
+python-dotenv>=1.0,<2

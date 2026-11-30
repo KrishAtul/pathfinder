@@ -24,6 +24,7 @@ nav = st.navigation(
             st.Page("views/explore.py", title="Explore", icon=":material/explore:"),
             st.Page("views/compare.py", title="Compare", icon=":material/compare_arrows:"),
             st.Page("views/programs.py", title="Programmes", icon=":material/school:", url_path="programs"),
+            st.Page("views/ask.py", title="Ask", icon=":material/chat_bubble:"),
         ],
         "Developer": [
             st.Page("views/design_system.py", title="Design System", icon=":material/palette:"),

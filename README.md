@@ -54,3 +54,20 @@ Import components from `core.theme`: `section_title`, `card`, `stat`, `icon`,
 Charts are monochrome, so keep to **4 series or fewer**. For more, use
 `plotly_chart(fig, highlight="Name")` to draw one series in black and the rest
 in pale grey.
+
+## AI advisor (Ask page)
+
+The Ask page answers questions with Claude, using only Pathfinder's data, and
+cites its sources.
+
+1. Copy `.env.example` to `.env` and put your Claude API key after
+   `ANTHROPIC_API_KEY=`. `.env` is git-ignored; never commit it.
+2. Restart the app.
+
+How it works (`core/agent.py`): every field, programme and career path is
+embedded into ChromaDB (`data/chroma/`, rebuilt automatically when the data
+changes). Each question retrieves the 5 closest records, which are sent to
+Claude as `search_result` blocks with citations enabled, together with the
+student's quiz answers (interests, CGPA, goal). The system prompt limits
+answers to those records. The first run downloads Chroma's small embedding
+model (about 80 MB) to your user cache.

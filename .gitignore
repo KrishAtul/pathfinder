@@ -228,6 +228,7 @@ __marimo__/
 
 # Secrets (any .env variant)
 .env.*
+!.env.example
 
 # Databases (SQLite and others)
 *.db
