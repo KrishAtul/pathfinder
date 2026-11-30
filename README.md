@@ -99,7 +99,6 @@ data/                   Seed CSVs and programmes.json (sources of truth). pathfi
 assets/icons/           Lucide SVG icons used by icon(name)
 .streamlit/config.toml  Streamlit theme (colours, fonts, radius) and server settings
 .env.example            Template for .env (API key)
-CLAUDE.md               Working rules for Claude Code in this repo (git hygiene)
 ```
 
 ## Data
