@@ -279,6 +279,56 @@ a.pf-card:hover {{ opacity: 1; transform: translateY(-1px); }}
   font-size: .85rem; color: var(--pf-muted);
 }}
 .pf-card-arrow {{ transition: transform var(--pf-ease); }}
+.pf-card-body.pf-clamp {{
+  display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 3; overflow: hidden;
+}}
+.pf-grid {{
+  display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 1rem; align-items: stretch;
+}}
+.pf-grid .pf-card {{ padding: 1.25rem 1.35rem; gap: .6rem; }}
+.pf-grid .pf-card-title {{ font-size: 1.35rem; }}
+
+/* ---- Clickable cards: a card with an invisible Streamlit button over it ---- */
+[class*="st-key-pfpick-"] {{ position: relative; gap: 0 !important; }}
+[class*="st-key-pfpick-"] [data-testid="stElementContainer"]:has([data-testid="stButton"]) {{
+  position: absolute; inset: 0; z-index: 2; margin: 0;
+}}
+[class*="st-key-pfpick-"] [data-testid="stButton"],
+[class*="st-key-pfpick-"] [data-testid="stButton"] button {{
+  width: 100%; height: 100%; min-height: 100%; opacity: 0; cursor: pointer;
+}}
+[class*="st-key-pfpick-"]:hover .pf-card {{ border-color: var(--pf-ink); background: var(--pf-surface-2); }}
+[class*="st-key-pfpick-"]:hover .pf-card-icon {{ border-color: var(--pf-ink); }}
+[class*="st-key-pfpick-"]:hover .pf-card-arrow {{ transform: translateX(3px); color: var(--pf-ink); }}
+[class*="st-key-pfpick-"]:has(button:focus-visible) .pf-card {{ outline: 2px solid var(--pf-ink); outline-offset: 2px; }}
+
+/* ---- Facts: icon, label, value; unconfirmed values are muted ---- */
+.pf-facts {{ display: flex; flex-direction: column; gap: .55rem; margin-top: .25rem; }}
+.pf-fact {{ display: flex; align-items: baseline; gap: .6rem; font-size: .9rem; line-height: 1.45; }}
+.pf-fact .pf-icon {{ flex: none; align-self: center; color: var(--pf-muted); }}
+.pf-fact-label {{ flex: none; min-width: 5.5rem; color: var(--pf-muted); }}
+.pf-fact-value {{ color: var(--pf-ink); }}
+.pf-fact-value.pf-unknown {{ color: var(--pf-muted); }}
+.pf-fact-value .pf-badge {{ margin-left: .4rem; vertical-align: 1px; }}
+
+/* ---- Breadcrumb ---- */
+.pf-crumbs {{ display: flex; flex-wrap: wrap; align-items: center; gap: .35rem; font-size: .9rem; color: var(--pf-muted); }}
+.pf-crumbs .pf-crumb-current {{ color: var(--pf-ink); font-weight: 500; }}
+
+/* ---- Role card: a short task list under a quiet label ---- */
+.pf-day {{ display: flex; flex-direction: column; gap: .4rem; margin-top: .35rem; padding-top: .9rem;
+  border-top: 1px solid var(--pf-border); }}
+.pf-day-title {{ display: flex; align-items: center; gap: .45rem; font: 500 .7rem/1 var(--pf-body);
+  letter-spacing: .14em; text-transform: uppercase; color: var(--pf-muted); margin-bottom: .2rem; }}
+.pf-day-item {{ display: flex; gap: .6rem; font-size: .9rem; line-height: 1.5; color: var(--pf-ink-2); }}
+/* ---- Chip groups: labelled clusters (Core / Tools / Soft ...) ---- */
+.pf-groups {{ display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1.5rem 2rem; }}
+.pf-group-title {{ font: 500 .7rem/1 var(--pf-body); letter-spacing: .14em; text-transform: uppercase;
+  color: var(--pf-muted); margin-bottom: .7rem; }}
+.pf-group .pf-chips {{ gap: .4rem; }}
+.pf-day-item::before {{ content: ""; flex: none; width: 5px; height: 5px; margin-top: .55em;
+  border-radius: 50%; background: var(--pf-ink); }}
 .pf-card:hover .pf-card-arrow {{ transform: translateX(3px); color: var(--pf-ink); }}
 
 .pf-stat {{
@@ -422,6 +472,19 @@ def setup_page(
 # Components
 # ---------------------------------------------------------------------------
 
+_MARKDOWN_CHARS = str.maketrans({"*": "&#42;", "_": "&#95;", "`": "&#96;", "~": "&#126;"})
+
+
+def _esc(text: str, quote: bool = True) -> str:
+    """HTML-escape text for _render(), and neutralise Markdown emphasis characters.
+
+    Component HTML goes through st.markdown, so a plain "*" or "_" in text
+    (e.g. "O*NET ... O*NET") would otherwise turn into italics and split the
+    surrounding HTML. Entities render as the same characters.
+    """
+    return html.escape(text, quote=quote).translate(_MARKDOWN_CHARS)
+
+
 def _render(markup: str) -> None:
     # Collapse whitespace so Markdown never treats indented HTML as a code block.
     st.markdown(" ".join(markup.split()), unsafe_allow_html=True)
@@ -434,7 +497,7 @@ def section_title_html(
     icon_name: str | None = None,
     divider: bool = False,
 ) -> str:
-    e = html.escape
+    e = _esc
     eyebrow_html = ""
     if eyebrow or icon_name:
         eyebrow_html = (
@@ -467,10 +530,13 @@ def card_html(
     eyebrow: str | None = None,
     footer: str | None = None,
     href: str | None = None,
+    clamp: bool = False,
+    arrow: bool = False,
+    extra_html: str = "",
 ) -> str:
     # Only inline <span>s inside the card: Streamlit's Markdown parser splits
     # an <a> that contains block elements (div, h3, p) into several pieces.
-    e = html.escape
+    e = _esc
     parts = []
     if icon_name:
         parts.append(f'<span class="pf-card-icon">{icon(icon_name, 20)}</span>')
@@ -478,10 +544,13 @@ def card_html(
         parts.append(f'<span class="pf-card-eyebrow">{e(eyebrow)}</span>')
     parts.append(f'<span class="pf-card-title" role="heading" aria-level="3">{e(title)}</span>')
     if body:
-        parts.append(f'<span class="pf-card-body">{e(body)}</span>')
-    if footer or href:
-        arrow = f'<span class="pf-card-arrow">{icon("arrow-right", 16)}</span>' if href else ""
-        parts.append(f'<span class="pf-card-footer"><span>{e(footer or "")}</span>{arrow}</span>')
+        cls = "pf-card-body pf-clamp" if clamp else "pf-card-body"
+        parts.append(f'<span class="{cls}">{e(body)}</span>')
+    if extra_html:  # trusted markup built from escaped parts, e.g. fact_html()
+        parts.append(extra_html)
+    if footer or href or arrow:
+        arrow_html = f'<span class="pf-card-arrow">{icon("arrow-right", 16)}</span>' if href or arrow else ""
+        parts.append(f'<span class="pf-card-footer"><span>{e(footer or "")}</span>{arrow_html}</span>')
     inner = "".join(parts)
     if href:
         # Other sites open in a new tab; in-app links replace the page.
@@ -489,6 +558,82 @@ def card_html(
         target = 'target="_blank" rel="noopener noreferrer"' if external else 'target="_self"'
         return f'<a class="pf-card" href="{e(href, quote=True)}" {target}>{inner}</a>'
     return f'<span class="pf-card">{inner}</span>'
+
+
+def card_grid(cards: list[str]) -> None:
+    """Lay out card_html() strings in a responsive grid.
+
+    Columns fill the width at a minimum of 260px each, so the grid goes from
+    one column on phones to three or four on desktop with no breakpoints,
+    and every card in a row has the same height. Pass ``clamp=True`` to
+    card_html() to cut long bodies to three lines.
+    """
+    _render(f'<div class="pf-grid">{"".join(cards)}</div>')
+
+
+def choice_card(
+    key: str,
+    title: str,
+    body: str = "",
+    icon_name: str | None = None,
+    footer: str | None = None,
+) -> bool:
+    """A whole card that acts as a button. Returns True on the run it was clicked.
+
+    The card is drawn as usual and an invisible Streamlit button is stretched
+    over it, so a click reruns the script (keeping session state) instead of
+    loading a new page the way a link does. Keyboard users can Tab to it;
+    focus shows as an outline. ``key`` must be unique on the page.
+    """
+    with st.container(key=f"pfpick-{key}"):
+        _render(card_html(title, body, icon_name=icon_name, footer=footer, arrow=True))
+        return st.button(title, key=f"pfpick-btn-{key}", width="stretch")
+
+
+def not_verified_badge_html() -> str:
+    """The dashed 'Not verified' badge shown next to an unconfirmed value."""
+    return badge_html("Not verified", "muted", "circle-alert")
+
+
+def fact_html(icon_name: str, label: str, value: str | None, missing: str = "Check official site") -> str:
+    """One fact row (icon, label, value). A None value shows ``missing`` plus a 'Not verified' badge."""
+    if value is None:
+        val = f'<span class="pf-fact-value pf-unknown">{_esc(missing)}{not_verified_badge_html()}</span>'
+    else:
+        val = f'<span class="pf-fact-value">{_esc(value)}</span>'
+    return f'<span class="pf-fact">{icon(icon_name, 15)}<span class="pf-fact-label">{_esc(label)}</span>{val}</span>'
+
+
+def facts(rows: list[str]) -> None:
+    """Render fact_html() rows as one block."""
+    _render(f'<span class="pf-facts">{"".join(rows)}</span>')
+
+
+def day_list_html(title: str, items: list[str], icon_name: str = "clock") -> str:
+    """A labelled short list (e.g. 'A day in this role'), for card_html(extra_html=...)."""
+    rows = "".join(f'<span class="pf-day-item">{_esc(i)}</span>' for i in items)
+    return f'<span class="pf-day"><span class="pf-day-title">{icon(icon_name, 13)}{_esc(title)}</span>{rows}</span>'
+
+
+def chip_groups(groups: list[tuple[str, list[str] | None]], missing: str = "Not verified") -> None:
+    """Labelled chip clusters side by side, e.g. [("Core", [...]), ("Tools", [...])].
+
+    A group whose items are None shows a 'Not verified' badge instead of chips.
+    """
+    cells = []
+    for label, items in groups:
+        body = (f'<div class="pf-chips">{"".join(f"<span class=pf-chip>{_esc(str(i))}</span>" for i in items)}</div>'
+                if items else badge_html(missing, "muted", "circle-alert"))
+        cells.append(f'<div class="pf-group"><div class="pf-group-title">{_esc(label)}</div>{body}</div>')
+    _render(f'<div class="pf-groups">{"".join(cells)}</div>')
+
+
+def breadcrumb(items: list[str]) -> None:
+    """A quiet trail like 'Programmes > AI/Machine Learning > Germany'. The last item is current."""
+    sep = icon("chevron-right", 14)
+    parts = [f'<span class="pf-crumb{" pf-crumb-current" if i == len(items) - 1 else ""}">{_esc(t)}</span>'
+             for i, t in enumerate(items)]
+    _render(f'<nav class="pf-crumbs" aria-label="Breadcrumb">{sep.join(parts)}</nav>')
 
 
 def card(
@@ -515,7 +660,7 @@ def stat_html(
     icon_name: str | None = None,
     direction: Literal["auto", "up", "down", "flat"] = "auto",
 ) -> str:
-    e = html.escape
+    e = _esc
     if direction == "auto" and delta:
         d = delta.strip()
         direction = "down" if d.startswith(("-", "−")) else "flat" if d.lstrip("+").startswith("0") else "up"
@@ -562,14 +707,18 @@ def badge_html(
     """A small pill label. `solid` for emphasis, `muted` (dashed) for caveats."""
     cls = {"outline": "pf-badge", "solid": "pf-badge pf-solid", "muted": "pf-badge pf-muted"}[variant]
     ico = icon(icon_name, 12, 2) if icon_name else ""
-    return f'<span class="{cls}">{ico}{html.escape(text)}</span>'
+    return f'<span class="{cls}">{ico}{_esc(text)}</span>'
 
 
-def source_badge_html(verified: bool | int) -> str:
-    """'Verified' (solid outline) or 'Estimate' (dashed) for a record's source."""
+def source_badge_html(verified: bool | int, unverified_label: str = "Estimate · unverified") -> str:
+    """'Verified' (solid outline) or an unverified label (dashed) for a record's source.
+
+    The default suits estimates; pass e.g. "Unverified · some figures missing"
+    for a sourced record with gaps.
+    """
     if verified:
         return badge_html("Verified source", "outline", "badge-check")
-    return badge_html("Estimate · unverified", "muted", "circle-alert")
+    return badge_html(unverified_label, "muted", "circle-alert")
 
 
 def badges(*badge_markup: str) -> None:
@@ -579,17 +728,17 @@ def badges(*badge_markup: str) -> None:
 
 def chips(items: list[str]) -> None:
     """A wrapping row of plain-text chips, e.g. a list of skills."""
-    inner = "".join(f'<span class="pf-chip">{html.escape(str(i))}</span>' for i in items)
+    inner = "".join(f'<span class="pf-chip">{_esc(str(i))}</span>' for i in items)
     _render(f'<div class="pf-chips">{inner}</div>')
 
 
 def steps_html(stages: list[str], title: str | None = None, icon_name: str | None = None) -> str:
     head = ""
     if title:
-        head = f'<div class="pf-steps-title">{icon(icon_name, 14) if icon_name else ""}{html.escape(title)}</div>'
+        head = f'<div class="pf-steps-title">{icon(icon_name, 14) if icon_name else ""}{_esc(title)}</div>'
     items = "".join(
         f'<li class="pf-step"><span class="pf-step-num">{n}</span>'
-        f'<span class="pf-step-label">{html.escape(s)}</span></li>'
+        f'<span class="pf-step-label">{_esc(s)}</span></li>'
         for n, s in enumerate(stages, start=1)
     )
     return f'<div>{head}<ol class="pf-steps">{items}</ol></div>'
@@ -603,14 +752,14 @@ def steps(stages: list[str], title: str | None = None, icon_name: str | None = N
 def back_link(href: str, label: str = "Back") -> None:
     """A quiet 'back' link with an arrow that nudges left on hover."""
     _render(
-        f'<a class="pf-back" href="{html.escape(href, quote=True)}" target="_self">'
-        f'{icon("arrow-left", 15)}{html.escape(label)}</a>'
+        f'<a class="pf-back" href="{_esc(href, quote=True)}" target="_self">'
+        f'{icon("arrow-left", 15)}{_esc(label)}</a>'
     )
 
 
 def note(text: str) -> None:
     """Small muted footnote text, for sources and caveats."""
-    _render(f'<p class="pf-note">{html.escape(text)}</p>')
+    _render(f'<p class="pf-note">{_esc(text)}</p>')
 
 
 def range_bars(rows: list[tuple[str, float, float]], fmt=lambda v: f"{v:g}", scale_label=None) -> None:
@@ -630,14 +779,14 @@ def range_bars(rows: list[tuple[str, float, float]], fmt=lambda v: f"{v:g}", sca
         value = f"{fmt(lo)} – {fmt(hi)}"
         parts.append(
             f'<div class="pf-range{"" if i == 0 else " pf-secondary"}" role="img" '
-            f'aria-label="{html.escape(label, quote=True)}: {html.escape(value, quote=True)}">'
-            f'<div class="pf-range-head"><span class="pf-range-label">{html.escape(label)}</span>'
-            f'<span class="pf-range-value">{html.escape(value)}</span></div>'
+            f'aria-label="{_esc(label, quote=True)}: {_esc(value, quote=True)}">'
+            f'<div class="pf-range-head"><span class="pf-range-label">{_esc(label)}</span>'
+            f'<span class="pf-range-value">{_esc(value)}</span></div>'
             f'<div class="pf-range-track"><span class="pf-range-fill" style="left:{left:.1f}%;width:{width:.1f}%"></span></div>'
             f'</div>'
         )
-    scale = (f'<div class="pf-range-scale"><span>{html.escape(fmt(0))}</span>'
-             f'<span>{html.escape(fmt(top))}{" " + html.escape(scale_label) if scale_label else ""}</span></div>')
+    scale = (f'<div class="pf-range-scale"><span>{_esc(fmt(0))}</span>'
+             f'<span>{_esc(fmt(top))}{" " + _esc(scale_label) if scale_label else ""}</span></div>')
     _render(f'<div class="pf-ranges">{"".join(parts)}{scale}</div>')
 
 

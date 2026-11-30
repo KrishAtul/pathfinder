@@ -12,9 +12,9 @@ its sources and tailors answers to the student's profile.
 | Page | What it does |
 |---|---|
 | **Home** | Links to the four tools. |
-| **Explore** | A card per field; open one for pay, demand, difficulty, key skills, a demand chart and both roadmaps. |
-| **Compare** | For one field: a job now vs a master's first, covering time to senior level, pay, steps and entry requirements. |
-| **Programmes** | Filter master's programmes by field, country, text or "verified only"; select a row for eligibility, deadline and source. |
+| **Explore** | A searchable grid of 6 fields with a preparation-level filter; open one for outlook, preparation, key technologies, a roadmap.sh link, career paths and its source. |
+| **Careers** | For one field: a job now vs higher studies (routes, entry requirements, and each road as a timeline in two tabs). Choosing "Start working" reveals "Roles you could land", one tab per role: what you do, entry-level pay in India where published, skills, typical companies (once sourced) and a day in the role. Old `/compare` links forward here. |
+| **Programmes** | Three steps: pick a field, pick a country (India, Germany, Ireland, Sweden), then browse matching universities as cards with fees, duration and deadline. Details open in a dialog; tick 2–3 to compare side by side. |
 | **Ask** | A three-question profile quiz, then a chat with the AI advisor. |
 | **Design System** | Every UI component on one page, for development. |
 
@@ -49,7 +49,7 @@ Open http://localhost:8501. Everything except the Ask page works without an API 
 │     │                                                                    │
 │     ├── views/home.py                                                    │
 │     ├── views/explore.py  ─┐                                             │
-│     ├── views/compare.py  ─┼──► core/queries.py ──► core/data.py         │
+│     ├── views/careers.py  ─┼──► core/queries.py ──► core/data.py         │
 │     ├── views/programs.py ─┘    (cached per DB         │                 │
 │     │                            version; money        ▼                 │
 │     │                            formatting)     data/pathfinder.db      │
@@ -85,13 +85,16 @@ question + profile ─► embed ─► ChromaDB: 8 closest records
 app.py                  Entry point and router
 views/                  Page files. Not named pages/: Streamlit auto-runs a folder
                         called pages/ on a cold start, skipping the router.
-  home.py, explore.py, compare.py, programs.py, ask.py, design_system.py
+  home.py, explore.py, careers.py, programs.py, ask.py, design_system.py
 core/
   data.py               SQLite schema, CSV validation and seeding, loaders
+  programmes.py         Load and validate data/programmes.json; derived facts (verified, first deadline)
+  careers.py            Load and validate data/careers.json (roles for the Careers page)
+  catalog.py            Which line icon stands for each field and country
   queries.py            Cached loaders and display formatting for pages
   agent.py              RAG advisor: index, retrieval, prompt, LLM call, citations
   theme.py              Design system: tokens, CSS, components, icons, chart template
-data/                   Seed CSVs (source of truth). pathfinder.db and chroma/ are generated and git-ignored.
+data/                   Seed CSVs and programmes.json (sources of truth). pathfinder.db and chroma/ are generated and git-ignored.
 assets/icons/           Lucide SVG icons used by icon(name)
 .streamlit/config.toml  Streamlit theme (colours, fonts, radius) and server settings
 .env.example            Template for .env (API key)
@@ -100,23 +103,62 @@ CLAUDE.md               Working rules for Claude Code in this repo (git hygiene)
 
 ## Data
 
-- **The CSVs in `data/` are the source of truth.** `fields.csv`, `programs.csv`, `career_paths.csv` and `field_demand.csv` hold the data; `sources.csv` says where each record came from.
+- **Sources of truth:** `fields.csv`, `career_paths.csv` and `field_demand.csv` (with `sources.csv` saying where each record came from), **`careers.json`** for the roles on the Careers page, and **`programmes.json`** for universities and their master's programmes.
 - **Every record cites a source.** The database rejects any record without one.
 - **`verified = 1`** means the key figures were checked on the publisher's own page on the recorded date; the source's notes say what was checked. **`verified = 0`** marks estimates, and the app labels them "Estimate · unverified".
 - **Fees** are stored in their own currency, with the period and the year they apply to. They are never converted.
 - **Salaries** are early-career pay in India, in lakh rupees per year.
 - **Validated rebuilds:** `python -m core.data` checks every row. A bad value, unknown field or missing source is reported by file, row and column, and the old database is kept.
 
+**Fields** (`fields.csv`). Each field cites its closest O*NET occupation in `sources.csv` (the Explore page itself shows only "Compiled from public career data"); that row's `url` is the source link, `recorded_on` the date it was last checked and `verified` its status.
+
+| Field | O*NET occupation | roadmap.sh |
+|---|---|---|
+| AI/Machine Learning | 15-1221.00 Computer and Information Research Scientists | /machine-learning |
+| Data Science & Analytics | 15-2051.00 Data Scientists | /ai-data-scientist |
+| Cybersecurity | 15-1212.00 Information Security Analysts | /cyber-security |
+| Cloud Computing & DevOps | 15-1299.08 Computer Systems Engineers/Architects | /devops |
+| IoT & Embedded Systems | 17-2061.00 Computer Hardware Engineers | none exists |
+| Software Engineering | 15-1252.00 Software Developers | /software-design-architecture |
+
+- `demand_trend` is O*NET's **US** job outlook ("Bright, will grow rapidly" is stored as `rising`).
+- `difficulty` is the O*NET **Job Zone** (1–5, how much preparation is needed), shown as "Preparation".
+- `key_skills` are technologies O*NET lists for the occupation.
+- **Salaries are blank** for every field: no source covers early-career pay in India by field. The app shows "Not sourced". Fill them only from a published India source, both min and max, and cite it.
+- A field with any blank figure stays `verified = 0` and is labelled "Unverified · some figures missing".
+
 Current state:
-- **Programmes:** 6 of 10 verified on 2026-11-30. The other 4 have notes saying what's still missing.
-- **Fields, career paths and demand-over-time figures:** illustrative estimates. Replace them with published data before relying on them.
+- **Fields:** 6, all sourced from O*NET and roadmap.sh on 2026-11-30, all unverified because pay is missing. Three map to an imperfect O*NET match (AI/ML, Cloud & DevOps, IoT & Embedded); the source notes say how.
+- **Programmes:** see below.
+- **Career paths:** a job route and a higher-studies route for all 6 fields. Stages are qualitative early-planning guides (`seed-estimate`); years-to-senior and pay are blank ("Not verified") because no source covers them.
+- **Demand-over-time figures:** illustrative estimates for AI/ML and Cybersecurity. Replace them with published data before relying on them.
+
+### Careers roles (`data/careers.json`)
+
+- **16 roles across the 6 fields** (2–3 per field), each tied to one US occupation profile.
+- `what_you_do` and `day` (3 tasks) paraphrase the occupation's **My Next Move** page; `skills.core` / `tools` / `soft` are names copied from its **O*NET OnLine** page (Knowledge; the technologies O*NET flags **In Demand** in job postings for that occupation, with generic office apps dropped and capped at 8; Essential Skills). Both links are in `sources`.
+- `pay` (entry / mid / senior, INR lakh per year): each level is a range `{min, max}`, a published average `{avg, basis}`, or null. 15 of 16 roles have an **entry-level average from PayScale India** (self-reported, under 1 year of experience; the `year` field holds the page's "updated" date, some from 2023). Mid and senior are null: PayScale's page text doesn't show them. A pay figure is rejected on rebuild unless it has a year, a source URL and a `last_checked` date.
+- `companies` (product / service / startup / government) stay **null** until a published source exists. Empty pay levels and company groups collapse into one short line on the page instead of empty slots.
+
+### Programmes (`data/programmes.json`)
+
+- **One file, read directly.** Universities, each with programmes: fields (Explore slugs), degree, duration, language, tuition (amount, currency, period, who it applies to, year), intakes and deadlines, eligibility (degree, minimum grade, IELTS, TOEFL, entrance exam), official programme URL, source URL, `last_checked`.
+- **Validated on every load and every `python -m core.data`.** A bad edit fails with the exact path, e.g. `universities[3].programmes[1].tuition.currency: must be a 3-letter ISO code`.
+- **`null` means not confirmed.** The app shows "Check official site" and a "Not verified" badge. Values are copied as the official page words them (durations, deadlines, grades) and never converted or estimated.
+- **Coverage (checked 2026-11-30): 18 universities, 56 programmes.**
+  - India: IIT Delhi, IIT Bombay, IIT Madras, IIT Hyderabad, IIIT Hyderabad. Only IIIT Hyderabad publishes a readable fee; 2027 deadlines are not yet out. The NIRF ranking site refused access, so no ranks are recorded.
+  - Germany: TUM, KIT, TU Darmstadt, TU Berlin, RWTH Aachen.
+  - Ireland: Trinity College Dublin, DCU, University of Limerick, University of Galway. UCD blocks automated access, so it is not listed.
+  - Sweden: KTH, Chalmers, Uppsala, Lund. Linköping's programme list could not be read.
+- **Adding a university:** copy an existing entry, fill only what the official page states, leave the rest `null`, then run `python -m core.data`.
 
 ## Design system
 
 - **Look:** strictly black, white and greys; generous whitespace; 1px borders; no shadows; subtle rounded corners.
 - **Fonts:** Instrument Serif for headings, Inter for body text, JetBrains Mono for numbers only. A stat whose value is a word, like "Rising", uses the serif.
 - **Components** (import from `core.theme`):
-  - Layout: `section_title`, `card`, `stat`, `badges`
+  - Layout: `section_title`, `card`, `card_grid` (responsive grid of `card_html(..., clamp=True)`), `choice_card` (a whole card that acts as a button, no page reload), `stat`, `badges`, `breadcrumb`
+  - Facts: `fact_html` / `facts` (icon, label, value; a `None` value shows "Check official site" with a "Not verified" badge)
   - Text: `chips`, `steps`, `back_link`, `note`
   - Data: `range_bars`, `plotly_chart`
   - Icons: `icon(name)`, which inlines a Lucide line icon
@@ -205,17 +247,17 @@ likelihood.
    - CPU becomes the limit as users grow.
    - A restart wipes every session.
    - Running several servers needs a load balancer with sticky sessions.
-3. **Links reload the page and reset the session.** Cards are plain links (`?field=…`), so opening one starts a new session. A student who leaves Ask through a card loses their chat and profile.
+3. **Links reload the page and reset the session.** Cards on Home and Explore are plain links (`?field=…`), so opening one starts a new session. A student who leaves Ask through a card loses their chat and profile. The Programmes page avoids this with `choice_card` buttons; the other pages could switch to it too.
 4. **Streaming answers hold a worker per question.** Long answers at medium thinking keep the server busy for several seconds each.
 
 **Data and search**
 
 5. **Local files don't share across servers.** SQLite and ChromaDB live on one machine's disk. With several servers, each builds its own copy, and they can drift apart or race while rebuilding. Rebuilding replaces the database file, which on Windows can fail while another process has it open.
-6. **The retrieval tricks assume a tiny dataset.** Sending 8 of 19 records works now, and "complete the field's set" relies on a field having only a few programmes.
+6. **The retrieval tricks assume a tiny dataset.** Sending 8 of 68 records works now, and "complete the field's set" relies on a field having only a few programmes.
    - With hundreds of programmes per field, the set won't fit in the prompt, so retrieval needs metadata filters (field, country, fee) and ranking.
    - Each record is embedded whole, with no chunking. The embedding model reads only the start of long text, and it's English-only.
 7. **The first Ask request downloads the 80 MB embedding model.** That's slow on a fresh deploy, and it fails completely without internet access.
-8. **The data goes stale.** Fees and deadlines change every year, and they're kept up to date by hand in CSVs. The field and demand figures are still estimates.
+8. **The data goes stale.** Fees and deadlines change every year, and they're kept up to date by hand in CSVs and JSON. The demand-over-time figures are still estimates.
 
 **Answer quality and safety**
 

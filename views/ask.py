@@ -11,7 +11,8 @@ from core.theme import badge_html, badges, icon, note, section_title, source_bad
 SUGGESTIONS = [
     "Should I take a job or do a master's in AI?",
     "Which cybersecurity master's has the earliest deadline?",
-    "What skills do I need for full-stack development?",
+    "Which software engineering master's is cheapest?",
+    "How much preparation does cybersecurity need compared with cloud and DevOps?",
 ]
 
 st.session_state.setdefault("chat", [])        # [{"role", "content", "sources": [Source]}]

@@ -1,0 +1,1070 @@
+{
+  "schema_version": 1,
+  "about": "Careers page content: the roles each field leads to. what_you_do and day paraphrase each occupation's My Next Move profile; skills are names copied from its O*NET OnLine page (core = Knowledge, tools = technologies O*NET flags 'In Demand' in job postings for that occupation, filtered and capped at 8, soft = Essential Skills). Pay: PayScale India entry-level average ({\"avg\", \"basis\"}) where published; a range is {\"min\", \"max\"}; null = 'Not verified'. Any figure needs year, source URL and last_checked. companies stay null until a published source exists. Rebuild after editing: python -m core.data",
+  "roles": [
+    {
+      "id": "research-scientist",
+      "title": "Computer and Information Research Scientist",
+      "fields": [
+        "ai-ml"
+      ],
+      "icon": "lightbulb",
+      "what_you_do": "Research the theory behind computing and invent new computer technology.",
+      "day": [
+        "Work through hard hardware or software problems",
+        "Apply new technology to real computing needs",
+        "Plan and schedule research tasks"
+      ],
+      "skills": {
+        "core": [
+          "Computers and Electronics",
+          "Mathematics",
+          "Engineering and Technology",
+          "English Language"
+        ],
+        "tools": [
+          "TensorFlow",
+          "Docker",
+          "GitHub",
+          "Kubernetes",
+          "Apache Spark",
+          "IBM Terraform",
+          "Prometheus",
+          "PyTorch"
+        ],
+        "soft": [
+          "Critical Thinking",
+          "Active Listening",
+          "Reading Comprehension",
+          "Active Learning"
+        ]
+      },
+      "companies": {
+        "product": null,
+        "service": null,
+        "startup": null,
+        "government": null
+      },
+      "pay": {
+        "currency": "INR",
+        "unit": "lakh per year",
+        "entry": {
+          "avg": 6.08,
+          "basis": "average total pay, under 1 year of experience, 48 salaries"
+        },
+        "mid": null,
+        "senior": null,
+        "year": "updated Nov 10 2026",
+        "source": "https://www.payscale.com/research/IN/Job=Research_Scientist/Salary",
+        "last_checked": "2026-11-30"
+      },
+      "sources": {
+        "profile": {
+          "name": "My Next Move (US Department of Labor)",
+          "url": "https://www.mynextmove.org/profile/summary/15-1221.00"
+        },
+        "skills": {
+          "name": "O*NET OnLine (US Department of Labor)",
+          "url": "https://www.onetonline.org/link/summary/15-1221.00"
+        }
+      },
+      "last_checked": "2026-11-30"
+    },
+    {
+      "id": "data-scientist",
+      "title": "Data Scientist",
+      "fields": [
+        "ai-ml",
+        "data-science"
+      ],
+      "icon": "chart-line",
+      "what_you_do": "Turn raw data into useful information with programming and visualisation tools.",
+      "day": [
+        "Process data with statistical methods",
+        "Build charts and visualisations of what the data shows",
+        "Test models that make predictions"
+      ],
+      "skills": {
+        "core": [
+          "Mathematics",
+          "Computers and Electronics",
+          "English Language"
+        ],
+        "tools": [
+          "SAS",
+          "TensorFlow",
+          "The MathWorks MATLAB",
+          "Apache Spark",
+          "Microsoft Power BI",
+          "Amazon Web Services AWS software",
+          "PyTorch",
+          "Snowflake"
+        ],
+        "soft": [
+          "Mathematics",
+          "Critical Thinking",
+          "Reading Comprehension",
+          "Active Learning"
+        ]
+      },
+      "companies": {
+        "product": null,
+        "service": null,
+        "startup": null,
+        "government": null
+      },
+      "pay": {
+        "currency": "INR",
+        "unit": "lakh per year",
+        "entry": {
+          "avg": 5.95,
+          "basis": "average total pay, under 1 year of experience, 307 salaries"
+        },
+        "mid": null,
+        "senior": null,
+        "year": "updated Nov 05 2026",
+        "source": "https://www.payscale.com/research/IN/Job=Data_Scientist/Salary",
+        "last_checked": "2026-11-30"
+      },
+      "sources": {
+        "profile": {
+          "name": "My Next Move (US Department of Labor)",
+          "url": "https://www.mynextmove.org/profile/summary/15-2051.00"
+        },
+        "skills": {
+          "name": "O*NET OnLine (US Department of Labor)",
+          "url": "https://www.onetonline.org/link/summary/15-2051.00"
+        }
+      },
+      "last_checked": "2026-11-30"
+    },
+    {
+      "id": "bi-analyst",
+      "title": "Business Intelligence Analyst",
+      "fields": [
+        "data-science"
+      ],
+      "icon": "chart-column",
+      "what_you_do": "Query company data and produce regular reports on finances and markets.",
+      "day": [
+        "Write reports for executives",
+        "Maintain business intelligence tools",
+        "Manage how information reaches the people who use it"
+      ],
+      "skills": {
+        "core": [
+          "Computers and Electronics",
+          "Mathematics",
+          "English Language",
+          "Administration and Management"
+        ],
+        "tools": [
+          "SAS",
+          "Microsoft Power BI",
+          "Salesforce software",
+          "SAP software",
+          "Snowflake"
+        ],
+        "soft": [
+          "Reading Comprehension",
+          "Active Learning",
+          "Active Listening",
+          "Critical Thinking"
+        ]
+      },
+      "companies": {
+        "product": null,
+        "service": null,
+        "startup": null,
+        "government": null
+      },
+      "pay": {
+        "currency": "INR",
+        "unit": "lakh per year",
+        "entry": {
+          "avg": 3.94,
+          "basis": "average total pay, under 1 year of experience, 57 salaries"
+        },
+        "mid": null,
+        "senior": null,
+        "year": "updated Sep 09 2026",
+        "source": "https://www.payscale.com/research/IN/Job=Business_Intelligence_(BI)_Analyst/Salary",
+        "last_checked": "2026-11-30"
+      },
+      "sources": {
+        "profile": {
+          "name": "My Next Move (US Department of Labor)",
+          "url": "https://www.mynextmove.org/profile/summary/15-2051.01"
+        },
+        "skills": {
+          "name": "O*NET OnLine (US Department of Labor)",
+          "url": "https://www.onetonline.org/link/summary/15-2051.01"
+        }
+      },
+      "last_checked": "2026-11-30"
+    },
+    {
+      "id": "statistician",
+      "title": "Statistician",
+      "fields": [
+        "data-science"
+      ],
+      "icon": "file-text",
+      "what_you_do": "Use statistical theory and methods to collect and interpret numerical data.",
+      "day": [
+        "Analyse statistical data",
+        "Check that the statistical methods used are sound",
+        "Report the results"
+      ],
+      "skills": {
+        "core": [
+          "Mathematics",
+          "Computers and Electronics",
+          "English Language"
+        ],
+        "tools": [
+          "IBM SPSS Statistics",
+          "SAS",
+          "Tableau",
+          "Python",
+          "R"
+        ],
+        "soft": [
+          "Mathematics",
+          "Critical Thinking",
+          "Reading Comprehension",
+          "Active Listening"
+        ]
+      },
+      "companies": {
+        "product": null,
+        "service": null,
+        "startup": null,
+        "government": null
+      },
+      "pay": {
+        "currency": "INR",
+        "unit": "lakh per year",
+        "entry": {
+          "avg": 4.96,
+          "basis": "average total pay, under 1 year of experience, 21 salaries"
+        },
+        "mid": null,
+        "senior": null,
+        "year": "updated Jun 13 2023",
+        "source": "https://www.payscale.com/research/IN/Job=Statistician/Salary",
+        "last_checked": "2026-11-30"
+      },
+      "sources": {
+        "profile": {
+          "name": "My Next Move (US Department of Labor)",
+          "url": "https://www.mynextmove.org/profile/summary/15-2041.00"
+        },
+        "skills": {
+          "name": "O*NET OnLine (US Department of Labor)",
+          "url": "https://www.onetonline.org/link/summary/15-2041.00"
+        }
+      },
+      "last_checked": "2026-11-30"
+    },
+    {
+      "id": "security-analyst",
+      "title": "Information Security Analyst",
+      "fields": [
+        "cybersecurity"
+      ],
+      "icon": "shield-check",
+      "what_you_do": "Protect an organisation's networks and information, and find where they are vulnerable.",
+      "day": [
+        "Safeguard files against unauthorised access",
+        "Track reports of viruses and other threats",
+        "Set up encryption and firewalls"
+      ],
+      "skills": {
+        "core": [
+          "Computers and Electronics",
+          "English Language",
+          "Administration and Management",
+          "Engineering and Technology"
+        ],
+        "tools": [
+          "Splunk Enterprise",
+          "Amazon Web Services AWS software",
+          "Microsoft PowerShell",
+          "MITRE ATT&CK software",
+          "eMASS"
+        ],
+        "soft": [
+          "Reading Comprehension",
+          "Critical Thinking",
+          "Active Listening",
+          "Speaking"
+        ]
+      },
+      "companies": {
+        "product": null,
+        "service": null,
+        "startup": null,
+        "government": null
+      },
+      "pay": {
+        "currency": "INR",
+        "unit": "lakh per year",
+        "entry": {
+          "avg": 3.46,
+          "basis": "average total pay, under 1 year of experience, 31 salaries"
+        },
+        "mid": null,
+        "senior": null,
+        "year": "updated Jul 12 2026",
+        "source": "https://www.payscale.com/research/IN/Job=Information_Security_Analyst/Salary",
+        "last_checked": "2026-11-30"
+      },
+      "sources": {
+        "profile": {
+          "name": "My Next Move (US Department of Labor)",
+          "url": "https://www.mynextmove.org/profile/summary/15-1212.00"
+        },
+        "skills": {
+          "name": "O*NET OnLine (US Department of Labor)",
+          "url": "https://www.onetonline.org/link/summary/15-1212.00"
+        }
+      },
+      "last_checked": "2026-11-30"
+    },
+    {
+      "id": "penetration-tester",
+      "title": "Penetration Tester",
+      "fields": [
+        "cybersecurity"
+      ],
+      "icon": "search",
+      "what_you_do": "Run simulated cyberattacks to test how secure a network really is.",
+      "day": [
+        "Find weaknesses through penetration tests",
+        "Document what each test found",
+        "Write audit reports"
+      ],
+      "skills": {
+        "core": [
+          "Computers and Electronics",
+          "Telecommunications",
+          "Engineering and Technology",
+          "English Language"
+        ],
+        "tools": [
+          "Qualys Cloud Platform",
+          "Amazon Web Services AWS software",
+          "Microsoft PowerShell",
+          "Splunk Enterprise",
+          "Microsoft Active Directory",
+          "C#",
+          "C++",
+          "Oracle Java"
+        ],
+        "soft": [
+          "Critical Thinking",
+          "Reading Comprehension",
+          "Writing",
+          "Active Listening"
+        ]
+      },
+      "companies": {
+        "product": null,
+        "service": null,
+        "startup": null,
+        "government": null
+      },
+      "pay": {
+        "currency": "INR",
+        "unit": "lakh per year",
+        "entry": {
+          "avg": 5.0,
+          "basis": "average total pay, under 1 year of experience, 60 salaries"
+        },
+        "mid": null,
+        "senior": null,
+        "year": "updated Oct 07 2026",
+        "source": "https://www.payscale.com/research/IN/Job=Penetration_Tester/Salary",
+        "last_checked": "2026-11-30"
+      },
+      "sources": {
+        "profile": {
+          "name": "My Next Move (US Department of Labor)",
+          "url": "https://www.mynextmove.org/profile/summary/15-1299.04"
+        },
+        "skills": {
+          "name": "O*NET OnLine (US Department of Labor)",
+          "url": "https://www.onetonline.org/link/summary/15-1299.04"
+        }
+      },
+      "last_checked": "2026-11-30"
+    },
+    {
+      "id": "security-engineer",
+      "title": "Information Security Engineer",
+      "fields": [
+        "cybersecurity"
+      ],
+      "icon": "settings",
+      "what_you_do": "Build and oversee the procedures, controls and technology that keep information secure.",
+      "day": [
+        "Look for security weaknesses",
+        "Monitor systems for breaches",
+        "Assess whether security controls work"
+      ],
+      "skills": {
+        "core": [
+          "Computers and Electronics",
+          "Engineering and Technology",
+          "English Language",
+          "Telecommunications"
+        ],
+        "tools": [
+          "Single sign-on SSO",
+          "Kubernetes",
+          "IBM Terraform",
+          "Amazon Web Services AWS software",
+          "Microsoft Azure software",
+          "Microsoft PowerShell",
+          "Splunk Enterprise",
+          "Microsoft Active Directory"
+        ],
+        "soft": [
+          "Reading Comprehension",
+          "Critical Thinking",
+          "Active Listening",
+          "Monitoring"
+        ]
+      },
+      "companies": {
+        "product": null,
+        "service": null,
+        "startup": null,
+        "government": null
+      },
+      "pay": {
+        "currency": "INR",
+        "unit": "lakh per year",
+        "entry": {
+          "avg": 4.02,
+          "basis": "average total pay, under 1 year of experience, 13 salaries"
+        },
+        "mid": null,
+        "senior": null,
+        "year": "updated Apr 06 2026",
+        "source": "https://www.payscale.com/research/IN/Job=Security_Engineer/Salary",
+        "last_checked": "2026-11-30"
+      },
+      "sources": {
+        "profile": {
+          "name": "My Next Move (US Department of Labor)",
+          "url": "https://www.mynextmove.org/profile/summary/15-1299.05"
+        },
+        "skills": {
+          "name": "O*NET OnLine (US Department of Labor)",
+          "url": "https://www.onetonline.org/link/summary/15-1299.05"
+        }
+      },
+      "last_checked": "2026-11-30"
+    },
+    {
+      "id": "systems-architect",
+      "title": "Computer Systems Engineer / Architect",
+      "fields": [
+        "cloud-devops"
+      ],
+      "icon": "layers",
+      "what_you_do": "Design and run solutions to complex application, system administration and network problems.",
+      "day": [
+        "Gather what a system needs to do",
+        "Assess the components it is built from",
+        "Guide installations so they are secure"
+      ],
+      "skills": {
+        "core": [
+          "Computers and Electronics",
+          "English Language",
+          "Telecommunications",
+          "Customer and Personal Service"
+        ],
+        "tools": [
+          "Amazon Web Services AWS CloudFormation",
+          "IBM Terraform",
+          "Atlassian JIRA",
+          "Go",
+          "Ansible software",
+          "Git",
+          "Jenkins CI",
+          "Microsoft Active Directory"
+        ],
+        "soft": [
+          "Active Listening",
+          "Critical Thinking",
+          "Reading Comprehension",
+          "Speaking"
+        ]
+      },
+      "companies": {
+        "product": null,
+        "service": null,
+        "startup": null,
+        "government": null
+      },
+      "pay": {
+        "currency": "INR",
+        "unit": "lakh per year",
+        "entry": {
+          "avg": 6.74,
+          "basis": "average total pay, under 1 year of experience, 8 salaries"
+        },
+        "mid": null,
+        "senior": null,
+        "year": "updated Sep 23 2023",
+        "source": "https://www.payscale.com/research/IN/Job=Systems_Architect/Salary",
+        "last_checked": "2026-11-30"
+      },
+      "sources": {
+        "profile": {
+          "name": "My Next Move (US Department of Labor)",
+          "url": "https://www.mynextmove.org/profile/summary/15-1299.08"
+        },
+        "skills": {
+          "name": "O*NET OnLine (US Department of Labor)",
+          "url": "https://www.onetonline.org/link/summary/15-1299.08"
+        }
+      },
+      "last_checked": "2026-11-30"
+    },
+    {
+      "id": "systems-administrator",
+      "title": "Network and Computer Systems Administrator",
+      "fields": [
+        "cloud-devops"
+      ],
+      "icon": "database",
+      "what_you_do": "Install, configure and maintain an organisation's networks and computer systems.",
+      "day": [
+        "Put network security measures in place",
+        "Run data backups and disaster recovery",
+        "Diagnose and fix hardware, software and network problems"
+      ],
+      "skills": {
+        "core": [
+          "Computers and Electronics",
+          "Telecommunications",
+          "Customer and Personal Service",
+          "English Language"
+        ],
+        "tools": [
+          "ServiceNow",
+          "Microsoft PowerShell",
+          "Ansible software",
+          "Microsoft Active Directory",
+          "Bash",
+          "Microsoft Windows Server",
+          "Red Hat Enterprise Linux",
+          "Firewall software"
+        ],
+        "soft": [
+          "Active Listening",
+          "Critical Thinking",
+          "Monitoring",
+          "Reading Comprehension"
+        ]
+      },
+      "companies": {
+        "product": null,
+        "service": null,
+        "startup": null,
+        "government": null
+      },
+      "pay": {
+        "currency": "INR",
+        "unit": "lakh per year",
+        "entry": {
+          "avg": 2.9,
+          "basis": "average total pay, under 1 year of experience, 27 salaries"
+        },
+        "mid": null,
+        "senior": null,
+        "year": "updated Nov 14 2026",
+        "source": "https://www.payscale.com/research/IN/Job=Systems_Administrator/Salary",
+        "last_checked": "2026-11-30"
+      },
+      "sources": {
+        "profile": {
+          "name": "My Next Move (US Department of Labor)",
+          "url": "https://www.mynextmove.org/profile/summary/15-1244.00"
+        },
+        "skills": {
+          "name": "O*NET OnLine (US Department of Labor)",
+          "url": "https://www.onetonline.org/link/summary/15-1244.00"
+        }
+      },
+      "last_checked": "2026-11-30"
+    },
+    {
+      "id": "network-architect",
+      "title": "Computer Network Architect",
+      "fields": [
+        "cloud-devops"
+      ],
+      "icon": "route",
+      "what_you_do": "Design and build computer and information networks, from office networks to wide-area ones.",
+      "day": [
+        "Develop disaster recovery plans",
+        "Recommend security measures such as firewalls and audits",
+        "Solve network problems"
+      ],
+      "skills": {
+        "core": [
+          "Computers and Electronics",
+          "Engineering and Technology",
+          "Telecommunications",
+          "English Language"
+        ],
+        "tools": [
+          "Microsoft PowerShell",
+          "IBM Terraform",
+          "Amazon Web Services AWS software",
+          "Ansible software",
+          "Border Gateway Protocol BGP",
+          "Firewall software"
+        ],
+        "soft": [
+          "Critical Thinking",
+          "Reading Comprehension",
+          "Active Listening",
+          "Writing"
+        ]
+      },
+      "companies": {
+        "product": null,
+        "service": null,
+        "startup": null,
+        "government": null
+      },
+      "pay": {
+        "currency": "INR",
+        "unit": "lakh per year",
+        "entry": null,
+        "mid": null,
+        "senior": null,
+        "year": null,
+        "source": null,
+        "last_checked": null
+      },
+      "sources": {
+        "profile": {
+          "name": "My Next Move (US Department of Labor)",
+          "url": "https://www.mynextmove.org/profile/summary/15-1241.00"
+        },
+        "skills": {
+          "name": "O*NET OnLine (US Department of Labor)",
+          "url": "https://www.onetonline.org/link/summary/15-1241.00"
+        }
+      },
+      "last_checked": "2026-11-30"
+    },
+    {
+      "id": "hardware-engineer",
+      "title": "Computer Hardware Engineer",
+      "fields": [
+        "iot-embedded"
+      ],
+      "icon": "cpu",
+      "what_you_do": "Research, design, develop and test computers and computer-related equipment.",
+      "day": [
+        "Design hardware such as processors and supporting chips",
+        "Check how hardware and software work together",
+        "Keep up with fast-changing computer technology"
+      ],
+      "skills": {
+        "core": [
+          "Computers and Electronics",
+          "Engineering and Technology",
+          "Design",
+          "Mathematics"
+        ],
+        "tools": [
+          "PCI Express PCIe",
+          "The MathWorks MATLAB",
+          "C",
+          "C++",
+          "Perl",
+          "Python",
+          "Linux"
+        ],
+        "soft": [
+          "Critical Thinking",
+          "Reading Comprehension",
+          "Active Listening",
+          "Speaking"
+        ]
+      },
+      "companies": {
+        "product": null,
+        "service": null,
+        "startup": null,
+        "government": null
+      },
+      "pay": {
+        "currency": "INR",
+        "unit": "lakh per year",
+        "entry": {
+          "avg": 3.08,
+          "basis": "average total pay, under 1 year of experience, 24 salaries"
+        },
+        "mid": null,
+        "senior": null,
+        "year": "updated Aug 19 2026",
+        "source": "https://www.payscale.com/research/IN/Job=Hardware_Engineer/Salary",
+        "last_checked": "2026-11-30"
+      },
+      "sources": {
+        "profile": {
+          "name": "My Next Move (US Department of Labor)",
+          "url": "https://www.mynextmove.org/profile/summary/17-2061.00"
+        },
+        "skills": {
+          "name": "O*NET OnLine (US Department of Labor)",
+          "url": "https://www.onetonline.org/link/summary/17-2061.00"
+        }
+      },
+      "last_checked": "2026-11-30"
+    },
+    {
+      "id": "electronics-engineer",
+      "title": "Electronics Engineer",
+      "fields": [
+        "iot-embedded"
+      ],
+      "icon": "sliders-horizontal",
+      "what_you_do": "Research, design, develop and test electronic components and systems.",
+      "day": [
+        "Design electronic components, products or systems",
+        "Use computer-aided engineering and design tools",
+        "Review project work for technical soundness"
+      ],
+      "skills": {
+        "core": [
+          "Engineering and Technology",
+          "Computers and Electronics",
+          "Design",
+          "Mathematics"
+        ],
+        "tools": [
+          "The MathWorks MATLAB",
+          "Python",
+          "Microsoft Office software",
+          "Microsoft Excel"
+        ],
+        "soft": [
+          "Critical Thinking",
+          "Reading Comprehension",
+          "Speaking",
+          "Active Listening"
+        ]
+      },
+      "companies": {
+        "product": null,
+        "service": null,
+        "startup": null,
+        "government": null
+      },
+      "pay": {
+        "currency": "INR",
+        "unit": "lakh per year",
+        "entry": {
+          "avg": 3.83,
+          "basis": "average total pay, under 1 year of experience, 118 salaries"
+        },
+        "mid": null,
+        "senior": null,
+        "year": "updated Oct 15 2026",
+        "source": "https://www.payscale.com/research/IN/Job=Electronics_Engineer/Salary",
+        "last_checked": "2026-11-30"
+      },
+      "sources": {
+        "profile": {
+          "name": "My Next Move (US Department of Labor)",
+          "url": "https://www.mynextmove.org/profile/summary/17-2072.00"
+        },
+        "skills": {
+          "name": "O*NET OnLine (US Department of Labor)",
+          "url": "https://www.onetonline.org/link/summary/17-2072.00"
+        }
+      },
+      "last_checked": "2026-11-30"
+    },
+    {
+      "id": "robotics-engineer",
+      "title": "Robotics Engineer",
+      "fields": [
+        "iot-embedded"
+      ],
+      "icon": "bot",
+      "what_you_do": "Research, design, develop and test robotic applications.",
+      "day": [
+        "Process and interpret sensor data",
+        "Debug robotics programs",
+        "Review designs, calculations and cost estimates"
+      ],
+      "skills": {
+        "core": [
+          "Engineering and Technology",
+          "Design",
+          "Computers and Electronics",
+          "Mathematics"
+        ],
+        "tools": [
+          "The MathWorks MATLAB",
+          "Autodesk AutoCAD",
+          "Dassault Systemes SolidWorks",
+          "C",
+          "C#",
+          "C++",
+          "Oracle Java",
+          "Python"
+        ],
+        "soft": [
+          "Critical Thinking",
+          "Active Listening",
+          "Monitoring",
+          "Reading Comprehension"
+        ]
+      },
+      "companies": {
+        "product": null,
+        "service": null,
+        "startup": null,
+        "government": null
+      },
+      "pay": {
+        "currency": "INR",
+        "unit": "lakh per year",
+        "entry": {
+          "avg": 3.93,
+          "basis": "average total pay, under 1 year of experience, 27 salaries"
+        },
+        "mid": null,
+        "senior": null,
+        "year": "updated Jun 11 2025",
+        "source": "https://www.payscale.com/research/IN/Job=Robotics_Engineer/Salary",
+        "last_checked": "2026-11-30"
+      },
+      "sources": {
+        "profile": {
+          "name": "My Next Move (US Department of Labor)",
+          "url": "https://www.mynextmove.org/profile/summary/17-2199.08"
+        },
+        "skills": {
+          "name": "O*NET OnLine (US Department of Labor)",
+          "url": "https://www.onetonline.org/link/summary/17-2199.08"
+        }
+      },
+      "last_checked": "2026-11-30"
+    },
+    {
+      "id": "software-developer",
+      "title": "Software Developer",
+      "fields": [
+        "software-engineering"
+      ],
+      "icon": "code-xml",
+      "what_you_do": "Research, design and build software, starting from what users need.",
+      "day": [
+        "Work out what users need and whether it can be built in time and on budget",
+        "Plan testing and documentation",
+        "Work with analysts and engineers to design systems"
+      ],
+      "skills": {
+        "core": [
+          "Computers and Electronics",
+          "Customer and Personal Service",
+          "Mathematics",
+          "English Language"
+        ],
+        "tools": [
+          "Spring Boot",
+          "Atlassian JIRA",
+          "Apache Kafka",
+          "Jenkins CI",
+          "IBM Terraform",
+          "Git",
+          "PostgreSQL",
+          "React"
+        ],
+        "soft": [
+          "Critical Thinking",
+          "Active Learning",
+          "Reading Comprehension",
+          "Active Listening"
+        ]
+      },
+      "companies": {
+        "product": null,
+        "service": null,
+        "startup": null,
+        "government": null
+      },
+      "pay": {
+        "currency": "INR",
+        "unit": "lakh per year",
+        "entry": {
+          "avg": 4.83,
+          "basis": "average total pay, under 1 year of experience, 353 salaries"
+        },
+        "mid": null,
+        "senior": null,
+        "year": "updated Nov 13 2026",
+        "source": "https://www.payscale.com/research/IN/Job=Software_Developer/Salary",
+        "last_checked": "2026-11-30"
+      },
+      "sources": {
+        "profile": {
+          "name": "My Next Move (US Department of Labor)",
+          "url": "https://www.mynextmove.org/profile/summary/15-1252.00"
+        },
+        "skills": {
+          "name": "O*NET OnLine (US Department of Labor)",
+          "url": "https://www.onetonline.org/link/summary/15-1252.00"
+        }
+      },
+      "last_checked": "2026-11-30"
+    },
+    {
+      "id": "qa-tester",
+      "title": "Software Quality Assurance Analyst and Tester",
+      "fields": [
+        "software-engineering"
+      ],
+      "icon": "badge-check",
+      "what_you_do": "Design and run tests that find software problems and their causes.",
+      "day": [
+        "Find and document problems in how a program behaves",
+        "Log defects in a bug tracker for developers",
+        "Build test plans, including regression tests"
+      ],
+      "skills": {
+        "core": [
+          "Computers and Electronics",
+          "English Language",
+          "Engineering and Technology",
+          "Mathematics"
+        ],
+        "tools": [
+          "Jenkins CI",
+          "Git",
+          "Selenium",
+          "Atlassian JIRA"
+        ],
+        "soft": [
+          "Reading Comprehension",
+          "Active Listening",
+          "Critical Thinking",
+          "Speaking"
+        ]
+      },
+      "companies": {
+        "product": null,
+        "service": null,
+        "startup": null,
+        "government": null
+      },
+      "pay": {
+        "currency": "INR",
+        "unit": "lakh per year",
+        "entry": {
+          "avg": 2.07,
+          "basis": "average total pay, under 1 year of experience, 252 salaries"
+        },
+        "mid": null,
+        "senior": null,
+        "year": "updated Aug 20 2023",
+        "source": "https://www.payscale.com/research/IN/Job=Software_Tester/Salary",
+        "last_checked": "2026-11-30"
+      },
+      "sources": {
+        "profile": {
+          "name": "My Next Move (US Department of Labor)",
+          "url": "https://www.mynextmove.org/profile/summary/15-1253.00"
+        },
+        "skills": {
+          "name": "O*NET OnLine (US Department of Labor)",
+          "url": "https://www.onetonline.org/link/summary/15-1253.00"
+        }
+      },
+      "last_checked": "2026-11-30"
+    },
+    {
+      "id": "web-developer",
+      "title": "Web Developer",
+      "fields": [
+        "software-engineering"
+      ],
+      "icon": "compass",
+      "what_you_do": "Build websites, web applications and the databases behind them.",
+      "day": [
+        "Write code for web applications and sites",
+        "Design, build and maintain websites",
+        "Back up site files so problems can be recovered quickly"
+      ],
+      "skills": {
+        "core": [
+          "Computers and Electronics",
+          "English Language",
+          "Mathematics",
+          "Communications and Media"
+        ],
+        "tools": [
+          "Kubernetes",
+          "Spring Boot",
+          "Atlassian JIRA",
+          "GraphQL",
+          "Apache Kafka",
+          "Jenkins CI",
+          "Git",
+          "jQuery"
+        ],
+        "soft": [
+          "Critical Thinking",
+          "Reading Comprehension",
+          "Active Learning",
+          "Active Listening"
+        ]
+      },
+      "companies": {
+        "product": null,
+        "service": null,
+        "startup": null,
+        "government": null
+      },
+      "pay": {
+        "currency": "INR",
+        "unit": "lakh per year",
+        "entry": {
+          "avg": 3.02,
+          "basis": "average total pay, under 1 year of experience, 314 salaries"
+        },
+        "mid": null,
+        "senior": null,
+        "year": "updated Nov 10 2026",
+        "source": "https://www.payscale.com/research/IN/Job=Web_Developer/Salary",
+        "last_checked": "2026-11-30"
+      },
+      "sources": {
+        "profile": {
+          "name": "My Next Move (US Department of Labor)",
+          "url": "https://www.mynextmove.org/profile/summary/15-1254.00"
+        },
+        "skills": {
+          "name": "O*NET OnLine (US Department of Labor)",
+          "url": "https://www.onetonline.org/link/summary/15-1254.00"
+        }
+      },
+      "last_checked": "2026-11-30"
+    }
+  ]
+}

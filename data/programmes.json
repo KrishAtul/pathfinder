@@ -1,0 +1,2444 @@
+{
+  "schema_version": 1,
+  "about": "Pathfinder's master's programmes: the single source of truth. Every value comes from the university's official page (or an official national portal) on last_checked. null means it could not be confirmed; the app shows 'Check official site'. Rebuild after editing: python -m core.data",
+  "countries": [
+    "India",
+    "Germany",
+    "Ireland",
+    "Sweden"
+  ],
+  "universities": [
+    {
+      "id": "iit-delhi",
+      "name": "Indian Institute of Technology Delhi",
+      "country": "India",
+      "city": "New Delhi",
+      "type": null,
+      "website": "https://home.iitd.ac.in/",
+      "selection_basis": "Well-known Indian institute for computing and engineering. The official NIRF 2025 ranking page could not be read (connection reset, then HTTP 403), so no rank is recorded.",
+      "access_notes": "Fees and 2027 dates were not on the pages read.",
+      "programmes": [
+        {
+          "id": "iitd-mtech-cse",
+          "name": "M.Tech. in Computer Science and Engineering",
+          "fields": [
+            "software-engineering"
+          ],
+          "degree": "M.Tech",
+          "duration": null,
+          "language": null,
+          "tuition": {
+            "amount": null,
+            "currency": null,
+            "period": null,
+            "applies_to": null,
+            "year": null,
+            "notes": "The postgraduate page says all graduate students pay the same tuition fees, but gives no figure.",
+            "source": "https://academics.iitd.ac.in/postgraduate-programs/"
+          },
+          "intakes": [
+            {
+              "intake": "2027 intake",
+              "deadline": null,
+              "applies_to": null,
+              "source": null
+            }
+          ],
+          "eligibility": {
+            "degree": "Bachelor's degree (at least 4 years) in Engineering/Technology, or a master's degree in science/maths",
+            "min_grade": null,
+            "ielts": null,
+            "toefl": null,
+            "entrance_exam": null,
+            "notes": "Indian nationals must appear in the entrance exam; the home page Admissions menu links GATE/JAM, but no programme-specific exam is stated.",
+            "source": "https://academics.iitd.ac.in/postgraduate-programs/"
+          },
+          "programme_url": "https://academics.iitd.ac.in/m-tech/",
+          "source_url": "https://academics.iitd.ac.in/m-tech/",
+          "last_checked": "2026-11-30"
+        },
+        {
+          "id": "iitd-mtech-minds",
+          "name": "M.Tech. in Machine Intelligence and Data Science",
+          "fields": [
+            "ai-ml",
+            "data-science"
+          ],
+          "degree": "M.Tech",
+          "duration": null,
+          "language": null,
+          "tuition": {
+            "amount": null,
+            "currency": null,
+            "period": null,
+            "applies_to": null,
+            "year": null,
+            "notes": "The postgraduate page says all graduate students pay the same tuition fees, but gives no figure.",
+            "source": "https://academics.iitd.ac.in/postgraduate-programs/"
+          },
+          "intakes": [
+            {
+              "intake": "2027 intake",
+              "deadline": null,
+              "applies_to": null,
+              "source": null
+            }
+          ],
+          "eligibility": {
+            "degree": "Bachelor's degree (at least 4 years) in Engineering/Technology, or a master's degree in science/maths",
+            "min_grade": null,
+            "ielts": null,
+            "toefl": null,
+            "entrance_exam": null,
+            "notes": "Indian nationals must appear in the entrance exam; the home page Admissions menu links GATE/JAM, but no programme-specific exam is stated. Offered by the Yardi School of Artificial Intelligence.",
+            "source": "https://academics.iitd.ac.in/postgraduate-programs/"
+          },
+          "programme_url": "https://academics.iitd.ac.in/m-tech/",
+          "source_url": "https://academics.iitd.ac.in/m-tech/",
+          "last_checked": "2026-11-30"
+        },
+        {
+          "id": "iitd-mtech-cyber",
+          "name": "M.Tech. in Cyber Security",
+          "fields": [
+            "cybersecurity"
+          ],
+          "degree": "M.Tech",
+          "duration": null,
+          "language": null,
+          "tuition": {
+            "amount": null,
+            "currency": null,
+            "period": null,
+            "applies_to": null,
+            "year": null,
+            "notes": "The postgraduate page says all graduate students pay the same tuition fees, but gives no figure.",
+            "source": "https://academics.iitd.ac.in/postgraduate-programs/"
+          },
+          "intakes": [
+            {
+              "intake": "2027 intake",
+              "deadline": null,
+              "applies_to": null,
+              "source": null
+            }
+          ],
+          "eligibility": {
+            "degree": "Bachelor's degree (at least 4 years) in Engineering/Technology, or a master's degree in science/maths",
+            "min_grade": null,
+            "ielts": null,
+            "toefl": null,
+            "entrance_exam": null,
+            "notes": "Indian nationals must appear in the entrance exam; the home page Admissions menu links GATE/JAM, but no programme-specific exam is stated.",
+            "source": "https://academics.iitd.ac.in/postgraduate-programs/"
+          },
+          "programme_url": "https://academics.iitd.ac.in/m-tech/",
+          "source_url": "https://academics.iitd.ac.in/m-tech/",
+          "last_checked": "2026-11-30"
+        },
+        {
+          "id": "iitd-mtech-iec",
+          "name": "M.Tech. in Integrated Electronics and Circuits",
+          "fields": [
+            "iot-embedded"
+          ],
+          "degree": "M.Tech",
+          "duration": null,
+          "language": null,
+          "tuition": {
+            "amount": null,
+            "currency": null,
+            "period": null,
+            "applies_to": null,
+            "year": null,
+            "notes": "The postgraduate page says all graduate students pay the same tuition fees, but gives no figure.",
+            "source": "https://academics.iitd.ac.in/postgraduate-programs/"
+          },
+          "intakes": [
+            {
+              "intake": "2027 intake",
+              "deadline": null,
+              "applies_to": null,
+              "source": null
+            }
+          ],
+          "eligibility": {
+            "degree": "Bachelor's degree (at least 4 years) in Engineering/Technology, or a master's degree in science/maths",
+            "min_grade": null,
+            "ielts": null,
+            "toefl": null,
+            "entrance_exam": null,
+            "notes": "Indian nationals must appear in the entrance exam; the home page Admissions menu links GATE/JAM, but no programme-specific exam is stated.",
+            "source": "https://academics.iitd.ac.in/postgraduate-programs/"
+          },
+          "programme_url": "https://academics.iitd.ac.in/m-tech/",
+          "source_url": "https://academics.iitd.ac.in/m-tech/",
+          "last_checked": "2026-11-30"
+        }
+      ]
+    },
+    {
+      "id": "iit-bombay",
+      "name": "Indian Institute of Technology Bombay",
+      "country": "India",
+      "city": "Mumbai",
+      "type": null,
+      "website": "https://www.iitb.ac.in/",
+      "selection_basis": "Well-known Indian institute for computing and engineering. The official NIRF 2025 ranking page could not be read (connection reset, then HTTP 403), so no rank is recorded.",
+      "access_notes": "Fee circulars are PDFs that could not be read. The 2026-27 online deadline (10 April 2026) has passed; 2027 dates are not yet published.",
+      "programmes": [
+        {
+          "id": "iitb-mtech-cse",
+          "name": "M.Tech. in Computer Science and Engineering",
+          "fields": [
+            "software-engineering"
+          ],
+          "degree": "M.Tech",
+          "duration": null,
+          "language": null,
+          "tuition": {
+            "amount": null,
+            "currency": null,
+            "period": null,
+            "applies_to": null,
+            "year": null,
+            "notes": "M.Tech fee circulars are PDFs that could not be read.",
+            "source": "https://acad.iitb.ac.in/fees-structure-prospective-students"
+          },
+          "intakes": [
+            {
+              "intake": "Autumn semester 2027-28",
+              "deadline": null,
+              "applies_to": null,
+              "source": "https://acad.iitb.ac.in/admissions/masters/mtech"
+            }
+          ],
+          "eligibility": {
+            "degree": null,
+            "min_grade": null,
+            "ielts": null,
+            "toefl": null,
+            "entrance_exam": "GATE",
+            "notes": "Admission through COAP.",
+            "source": "https://acad.iitb.ac.in/admissions/masters/mtech"
+          },
+          "programme_url": "https://acad.iitb.ac.in/admissions/masters/divisions",
+          "source_url": "https://acad.iitb.ac.in/admissions/masters/mtech",
+          "last_checked": "2026-11-30"
+        },
+        {
+          "id": "iitb-mtech-es",
+          "name": "M.Tech. in Electronic Systems (EE5)",
+          "fields": [
+            "iot-embedded"
+          ],
+          "degree": "M.Tech",
+          "duration": null,
+          "language": null,
+          "tuition": {
+            "amount": null,
+            "currency": null,
+            "period": null,
+            "applies_to": null,
+            "year": null,
+            "notes": "M.Tech fee circulars are PDFs that could not be read.",
+            "source": "https://acad.iitb.ac.in/fees-structure-prospective-students"
+          },
+          "intakes": [
+            {
+              "intake": "Autumn semester 2027-28",
+              "deadline": null,
+              "applies_to": null,
+              "source": "https://acad.iitb.ac.in/admissions/masters/mtech"
+            }
+          ],
+          "eligibility": {
+            "degree": null,
+            "min_grade": null,
+            "ielts": null,
+            "toefl": null,
+            "entrance_exam": "GATE",
+            "notes": null,
+            "source": "https://acad.iitb.ac.in/admissions/masters/mtech"
+          },
+          "programme_url": "https://acad.iitb.ac.in/admissions/masters/divisions",
+          "source_url": "https://acad.iitb.ac.in/admissions/masters/mtech",
+          "last_checked": "2026-11-30"
+        },
+        {
+          "id": "iitb-mtech-ics",
+          "name": "M.Tech. in Integrated Circuits and Systems (EE6)",
+          "fields": [
+            "iot-embedded"
+          ],
+          "degree": "M.Tech",
+          "duration": null,
+          "language": null,
+          "tuition": {
+            "amount": null,
+            "currency": null,
+            "period": null,
+            "applies_to": null,
+            "year": null,
+            "notes": "M.Tech fee circulars are PDFs that could not be read.",
+            "source": "https://acad.iitb.ac.in/fees-structure-prospective-students"
+          },
+          "intakes": [
+            {
+              "intake": "Autumn semester 2027-28",
+              "deadline": null,
+              "applies_to": null,
+              "source": "https://acad.iitb.ac.in/admissions/masters/mtech"
+            }
+          ],
+          "eligibility": {
+            "degree": null,
+            "min_grade": null,
+            "ielts": null,
+            "toefl": null,
+            "entrance_exam": "GATE",
+            "notes": null,
+            "source": "https://acad.iitb.ac.in/admissions/masters/mtech"
+          },
+          "programme_url": "https://acad.iitb.ac.in/admissions/masters/divisions",
+          "source_url": "https://acad.iitb.ac.in/admissions/masters/mtech",
+          "last_checked": "2026-11-30"
+        },
+        {
+          "id": "iitb-msc-asi",
+          "name": "M.Sc. in Applied Statistics and Informatics",
+          "fields": [
+            "data-science"
+          ],
+          "degree": "M.Sc.",
+          "duration": null,
+          "language": null,
+          "tuition": {
+            "amount": null,
+            "currency": null,
+            "period": null,
+            "applies_to": null,
+            "year": null,
+            "notes": "M.Sc. fee circulars are PDFs that could not be read.",
+            "source": "https://acad.iitb.ac.in/fees-structure-prospective-students"
+          },
+          "intakes": [
+            {
+              "intake": "2027 intake",
+              "deadline": null,
+              "applies_to": null,
+              "source": null
+            }
+          ],
+          "eligibility": {
+            "degree": null,
+            "min_grade": null,
+            "ielts": null,
+            "toefl": null,
+            "entrance_exam": null,
+            "notes": "Applicants must take the respective entrance test; its name is not given for this M.Sc.",
+            "source": "https://acad.iitb.ac.in/admissions/masters"
+          },
+          "programme_url": "https://acad.iitb.ac.in/admissions/masters/divisions",
+          "source_url": "https://acad.iitb.ac.in/admissions/masters/divisions",
+          "last_checked": "2026-11-30"
+        }
+      ]
+    },
+    {
+      "id": "iit-madras",
+      "name": "Indian Institute of Technology Madras",
+      "country": "India",
+      "city": "Chennai",
+      "type": null,
+      "website": "https://www.iitm.ac.in/",
+      "selection_basis": "Well-known Indian institute for computing and engineering. The official NIRF 2025 ranking page could not be read (connection reset, then HTTP 403), so no rank is recorded.",
+      "access_notes": "The main site and the CSE admissions page refused connections; only the CSE curriculum page loaded.",
+      "programmes": [
+        {
+          "id": "iitm-mtech-cse",
+          "name": "M.Tech. in Computer Science and Engineering",
+          "fields": [
+            "software-engineering"
+          ],
+          "degree": "M.Tech",
+          "duration": null,
+          "language": null,
+          "tuition": {
+            "amount": null,
+            "currency": null,
+            "period": null,
+            "applies_to": null,
+            "year": null,
+            "notes": null,
+            "source": null
+          },
+          "intakes": [],
+          "eligibility": {
+            "degree": null,
+            "min_grade": null,
+            "ielts": null,
+            "toefl": null,
+            "entrance_exam": null,
+            "notes": "The curriculum lists four semesters and 194 total credits; admission details were unreachable.",
+            "source": null
+          },
+          "programme_url": "https://www.cse.iitm.ac.in/mtech.php",
+          "source_url": "https://www.cse.iitm.ac.in/mtech.php",
+          "last_checked": "2026-11-30"
+        }
+      ]
+    },
+    {
+      "id": "iit-hyderabad",
+      "name": "Indian Institute of Technology Hyderabad",
+      "country": "India",
+      "city": "Sangareddy (Hyderabad)",
+      "type": null,
+      "website": "https://www.iith.ac.in/",
+      "selection_basis": "Well-known Indian institute for computing and engineering. The official NIRF 2025 ranking page could not be read (connection reset, then HTTP 403), so no rank is recorded.",
+      "access_notes": "The fee PDF was unreadable and the AI department's admission page was unreachable.",
+      "programmes": [
+        {
+          "id": "iith-mtech-ai",
+          "name": "M.Tech. in Artificial Intelligence",
+          "fields": [
+            "ai-ml"
+          ],
+          "degree": "M.Tech",
+          "duration": null,
+          "language": null,
+          "tuition": {
+            "amount": null,
+            "currency": null,
+            "period": null,
+            "applies_to": null,
+            "year": null,
+            "notes": "The fee-structure PDF could not be read.",
+            "source": "https://www.iith.ac.in/academics/fee-structure/"
+          },
+          "intakes": [
+            {
+              "intake": "2027 intake",
+              "deadline": null,
+              "applies_to": null,
+              "source": null
+            }
+          ],
+          "eligibility": {
+            "degree": null,
+            "min_grade": null,
+            "ielts": null,
+            "toefl": null,
+            "entrance_exam": null,
+            "notes": "Eligibility is not stated on the post-graduate page; the AI department's admission page was unreachable.",
+            "source": null
+          },
+          "programme_url": "https://www.iith.ac.in/academics/post-graduate/",
+          "source_url": "https://www.iith.ac.in/academics/post-graduate/",
+          "last_checked": "2026-11-30"
+        },
+        {
+          "id": "iith-mtech-cse",
+          "name": "M.Tech. in Computer Science and Engineering",
+          "fields": [
+            "software-engineering"
+          ],
+          "degree": "M.Tech",
+          "duration": null,
+          "language": null,
+          "tuition": {
+            "amount": null,
+            "currency": null,
+            "period": null,
+            "applies_to": null,
+            "year": null,
+            "notes": "The fee-structure PDF could not be read.",
+            "source": "https://www.iith.ac.in/academics/fee-structure/"
+          },
+          "intakes": [
+            {
+              "intake": "2027 intake",
+              "deadline": null,
+              "applies_to": null,
+              "source": null
+            }
+          ],
+          "eligibility": {
+            "degree": null,
+            "min_grade": null,
+            "ielts": null,
+            "toefl": null,
+            "entrance_exam": null,
+            "notes": "Eligibility is not stated on the post-graduate page; the AI department's admission page was unreachable.",
+            "source": null
+          },
+          "programme_url": "https://www.iith.ac.in/academics/post-graduate/",
+          "source_url": "https://www.iith.ac.in/academics/post-graduate/",
+          "last_checked": "2026-11-30"
+        },
+        {
+          "id": "iith-mtech-nis",
+          "name": "M.Tech. in Network and Information Security",
+          "fields": [
+            "cybersecurity"
+          ],
+          "degree": "M.Tech",
+          "duration": null,
+          "language": null,
+          "tuition": {
+            "amount": null,
+            "currency": null,
+            "period": null,
+            "applies_to": null,
+            "year": null,
+            "notes": "The fee-structure PDF could not be read.",
+            "source": "https://www.iith.ac.in/academics/fee-structure/"
+          },
+          "intakes": [
+            {
+              "intake": "2027 intake",
+              "deadline": null,
+              "applies_to": null,
+              "source": null
+            }
+          ],
+          "eligibility": {
+            "degree": null,
+            "min_grade": null,
+            "ielts": null,
+            "toefl": null,
+            "entrance_exam": null,
+            "notes": "Eligibility is not stated on the post-graduate page; the AI department's admission page was unreachable.",
+            "source": null
+          },
+          "programme_url": "https://www.iith.ac.in/academics/post-graduate/",
+          "source_url": "https://www.iith.ac.in/academics/post-graduate/",
+          "last_checked": "2026-11-30"
+        },
+        {
+          "id": "iith-mtech-vlsi",
+          "name": "M.Tech. in Microelectronics and VLSI",
+          "fields": [
+            "iot-embedded"
+          ],
+          "degree": "M.Tech",
+          "duration": null,
+          "language": null,
+          "tuition": {
+            "amount": null,
+            "currency": null,
+            "period": null,
+            "applies_to": null,
+            "year": null,
+            "notes": "The fee-structure PDF could not be read.",
+            "source": "https://www.iith.ac.in/academics/fee-structure/"
+          },
+          "intakes": [
+            {
+              "intake": "2027 intake",
+              "deadline": null,
+              "applies_to": null,
+              "source": null
+            }
+          ],
+          "eligibility": {
+            "degree": null,
+            "min_grade": null,
+            "ielts": null,
+            "toefl": null,
+            "entrance_exam": null,
+            "notes": "Eligibility is not stated on the post-graduate page; the AI department's admission page was unreachable.",
+            "source": null
+          },
+          "programme_url": "https://www.iith.ac.in/academics/post-graduate/",
+          "source_url": "https://www.iith.ac.in/academics/post-graduate/",
+          "last_checked": "2026-11-30"
+        }
+      ]
+    },
+    {
+      "id": "iiit-hyderabad",
+      "name": "International Institute of Information Technology Hyderabad",
+      "country": "India",
+      "city": "Hyderabad",
+      "type": null,
+      "website": "https://www.iiit.ac.in/",
+      "selection_basis": "Well-known Indian institute for computing and engineering. The official NIRF 2025 ranking page could not be read (connection reset, then HTTP 403), so no rank is recorded.",
+      "access_notes": null,
+      "programmes": [
+        {
+          "id": "iiith-mtech-cse",
+          "name": "M.Tech. in Computer Science and Engineering",
+          "fields": [
+            "software-engineering"
+          ],
+          "degree": "M.Tech",
+          "duration": null,
+          "language": null,
+          "tuition": {
+            "amount": 500000,
+            "currency": "INR",
+            "period": "year",
+            "applies_to": "M.Tech students",
+            "year": "2026-27",
+            "notes": "No stipend from the institute. Hostel and mess are extra (about INR 50,000 per semester).",
+            "source": "https://pgadmissions.iiit.ac.in/fee/"
+          },
+          "intakes": [
+            {
+              "intake": "Monsoon 2027",
+              "deadline": null,
+              "applies_to": null,
+              "source": "https://pgadmissions.iiit.ac.in/pgee/"
+            }
+          ],
+          "eligibility": {
+            "degree": "B.E./B.Tech/M.E./M.Tech (all branches), 4-year B.S. with maths, M.Sc., MCA or MA (Maths)",
+            "min_grade": "60% or equivalent in the qualifying degree",
+            "ielts": null,
+            "toefl": null,
+            "entrance_exam": "PGEE (IIIT Hyderabad's own exam)",
+            "notes": "Admission is solely through IIIT Hyderabad's own PGEE written exam (not GATE). The 2026 cycle closed on 5 April 2026; the 2027 date is not yet published. Application fee INR 3,100.",
+            "source": "https://pgadmissions.iiit.ac.in/pgee/"
+          },
+          "programme_url": "https://pgadmissions.iiit.ac.in/pgee/",
+          "source_url": "https://pgadmissions.iiit.ac.in/pgee/",
+          "last_checked": "2026-11-30"
+        },
+        {
+          "id": "iiith-mtech-csis",
+          "name": "M.Tech. in Computer Science and Information Security",
+          "fields": [
+            "cybersecurity"
+          ],
+          "degree": "M.Tech",
+          "duration": null,
+          "language": null,
+          "tuition": {
+            "amount": 500000,
+            "currency": "INR",
+            "period": "year",
+            "applies_to": "M.Tech students",
+            "year": "2026-27",
+            "notes": "No stipend from the institute. Hostel and mess are extra (about INR 50,000 per semester).",
+            "source": "https://pgadmissions.iiit.ac.in/fee/"
+          },
+          "intakes": [
+            {
+              "intake": "Monsoon 2027",
+              "deadline": null,
+              "applies_to": null,
+              "source": "https://pgadmissions.iiit.ac.in/pgee/"
+            }
+          ],
+          "eligibility": {
+            "degree": "B.E./B.Tech/M.E./M.Tech (all branches), 4-year B.S. with maths, M.Sc., MCA or MA (Maths)",
+            "min_grade": "60% or equivalent in the qualifying degree",
+            "ielts": null,
+            "toefl": null,
+            "entrance_exam": "PGEE (IIIT Hyderabad's own exam)",
+            "notes": "Admission is solely through IIIT Hyderabad's own PGEE written exam (not GATE). The 2026 cycle closed on 5 April 2026; the 2027 date is not yet published. Application fee INR 3,100.",
+            "source": "https://pgadmissions.iiit.ac.in/pgee/"
+          },
+          "programme_url": "https://pgadmissions.iiit.ac.in/pgee/",
+          "source_url": "https://pgadmissions.iiit.ac.in/pgee/",
+          "last_checked": "2026-11-30"
+        },
+        {
+          "id": "iiith-mtech-vlsi",
+          "name": "M.Tech. in VLSI and Semiconductor Technologies",
+          "fields": [
+            "iot-embedded"
+          ],
+          "degree": "M.Tech",
+          "duration": null,
+          "language": null,
+          "tuition": {
+            "amount": 500000,
+            "currency": "INR",
+            "period": "year",
+            "applies_to": "M.Tech students",
+            "year": "2026-27",
+            "notes": "No stipend from the institute. Hostel and mess are extra (about INR 50,000 per semester).",
+            "source": "https://pgadmissions.iiit.ac.in/fee/"
+          },
+          "intakes": [
+            {
+              "intake": "Monsoon 2027",
+              "deadline": null,
+              "applies_to": null,
+              "source": "https://pgadmissions.iiit.ac.in/pgee/"
+            }
+          ],
+          "eligibility": {
+            "degree": "B.E./B.Tech/4-year B.S. in ECE, EEE, E&I, Telecom, EE or Power Electronics, or M.Sc. in Electronics/Physics",
+            "min_grade": "60% or equivalent in the qualifying degree",
+            "ielts": null,
+            "toefl": null,
+            "entrance_exam": "PGEE (IIIT Hyderabad's own exam)",
+            "notes": "Admission is solely through IIIT Hyderabad's own PGEE written exam (not GATE). The 2026 cycle closed on 5 April 2026; the 2027 date is not yet published. Application fee INR 3,100.",
+            "source": "https://pgadmissions.iiit.ac.in/pgee/"
+          },
+          "programme_url": "https://pgadmissions.iiit.ac.in/pgee/",
+          "source_url": "https://pgadmissions.iiit.ac.in/pgee/",
+          "last_checked": "2026-11-30"
+        }
+      ]
+    },
+    {
+      "id": "tum",
+      "name": "Technical University of Munich",
+      "country": "Germany",
+      "city": "Munich (main campus for Informatics: Garching)",
+      "type": null,
+      "website": "https://www.tum.de/en/",
+      "selection_basis": "Large technical university with master's programmes in these fields.",
+      "access_notes": null,
+      "programmes": [
+        {
+          "id": "tum-msc-informatics",
+          "name": "Informatics (M.Sc.)",
+          "fields": [
+            "software-engineering",
+            "ai-ml",
+            "data-science",
+            "cybersecurity",
+            "cloud-devops"
+          ],
+          "degree": "M.Sc.",
+          "duration": "4 semesters (full-time)",
+          "language": "Usually English",
+          "tuition": {
+            "amount": 6000,
+            "currency": "EUR",
+            "period": "semester",
+            "applies_to": "international students from third countries, full-time",
+            "year": null,
+            "notes": "TUM's tuition page says non-EU master's fees rise for winter semester 2027/28 to 4,600 or 6,800 euros; which level applies to this programme is not stated.",
+            "source": "https://www.tum.de/en/studies/degree-programs/detail/informatics-master-of-science-msc"
+          },
+          "intakes": [
+            {
+              "intake": "Winter semester",
+              "deadline": "Application period 01.02. – 31.05.",
+              "applies_to": null,
+              "source": "https://www.tum.de/en/studies/degree-programs/detail/informatics-master-of-science-msc"
+            },
+            {
+              "intake": "Summer semester",
+              "deadline": "Application period 01.10. – 30.11.",
+              "applies_to": null,
+              "source": "https://www.tum.de/en/studies/degree-programs/detail/informatics-master-of-science-msc"
+            }
+          ],
+          "eligibility": {
+            "degree": null,
+            "min_grade": null,
+            "ielts": null,
+            "toefl": null,
+            "entrance_exam": "Aptitude Assessment for Master",
+            "notes": "Sufficient English is required; test scores are on TUM's Language Certificates page (not read). Specialisations include machine learning and data analysis, IT security, and computer networks and distributed systems.",
+            "source": "https://www.tum.de/en/studies/degree-programs/detail/informatics-master-of-science-msc"
+          },
+          "programme_url": "https://www.tum.de/en/studies/degree-programs/detail/informatics-master-of-science-msc",
+          "source_url": "https://www.tum.de/en/studies/degree-programs/detail/informatics-master-of-science-msc",
+          "last_checked": "2026-11-30"
+        },
+        {
+          "id": "tum-msc-ai-in-society",
+          "name": "AI in Society (M.Sc.)",
+          "fields": [
+            "ai-ml"
+          ],
+          "degree": "M.Sc.",
+          "duration": "4 semesters (full-time)",
+          "language": "English",
+          "tuition": {
+            "amount": 4000,
+            "currency": "EUR",
+            "period": "semester",
+            "applies_to": "international students from third countries",
+            "year": null,
+            "notes": "TUM's tuition page says non-EU master's fees rise for winter semester 2027/28 to 4,600 or 6,800 euros; which level applies to this programme is not stated.",
+            "source": "https://www.tum.de/en/studies/degree-programs/detail/ai-in-society"
+          },
+          "intakes": [
+            {
+              "intake": "Winter semester (October)",
+              "deadline": "Application period 01.01. – 31.05.",
+              "applies_to": null,
+              "source": "https://www.tum.de/en/studies/degree-programs/detail/ai-in-society"
+            }
+          ],
+          "eligibility": {
+            "degree": null,
+            "min_grade": null,
+            "ielts": null,
+            "toefl": null,
+            "entrance_exam": "Aptitude Assessment for Master",
+            "notes": null,
+            "source": "https://www.tum.de/en/studies/degree-programs/detail/ai-in-society"
+          },
+          "programme_url": "https://www.tum.de/en/studies/degree-programs/detail/ai-in-society",
+          "source_url": "https://www.tum.de/en/studies/degree-programs/detail/ai-in-society",
+          "last_checked": "2026-11-30"
+        }
+      ]
+    },
+    {
+      "id": "kit",
+      "name": "Karlsruhe Institute of Technology",
+      "country": "Germany",
+      "city": "Karlsruhe",
+      "type": null,
+      "website": "https://www.kit.edu/english/",
+      "selection_basis": "Large technical university with master's programmes in these fields.",
+      "access_notes": "Deadlines are stated as recurring dates without a year.",
+      "programmes": [
+        {
+          "id": "kit-msc-cs",
+          "name": "Computer Science (M.Sc.)",
+          "fields": [
+            "software-engineering"
+          ],
+          "degree": "M.Sc.",
+          "duration": "4 semesters (full-time)",
+          "language": "English",
+          "tuition": {
+            "amount": 1500,
+            "currency": "EUR",
+            "period": "semester",
+            "applies_to": "non-EU students (consecutive master's)",
+            "year": null,
+            "notes": "KIT-wide rule, charged since winter semester 2017/2018. Semester contribution not included.",
+            "source": "https://www.intl.kit.edu/istudies/12606.php"
+          },
+          "intakes": [
+            {
+              "intake": "Winter term",
+              "deadline": "15 June (first semester, non-EU nationals)",
+              "applies_to": "non-EU nationals",
+              "source": "https://www.sle.kit.edu/english/vorstudium/master-computer-science.php"
+            },
+            {
+              "intake": "Summer term",
+              "deadline": "15 January (first semester, non-EU nationals)",
+              "applies_to": "non-EU nationals",
+              "source": "https://www.sle.kit.edu/english/vorstudium/master-computer-science.php"
+            }
+          ],
+          "eligibility": {
+            "degree": "Computer science degree or one with essentially the same content",
+            "min_grade": null,
+            "ielts": 6.5,
+            "toefl": "TOEFL iBT 90",
+            "entrance_exam": "GRE (Verbal 151, Quantitative 164, Writing 4), unless exempt, e.g. by GATE in CS/IT or Data Science and AI",
+            "notes": "IELTS 6.5 with no section below 5.5; English at least CEFR B2 regardless of citizenship.",
+            "source": "https://www.sle.kit.edu/english/vorstudium/master-computer-science.php"
+          },
+          "programme_url": "https://www.sle.kit.edu/english/vorstudium/master-computer-science.php",
+          "source_url": "https://www.sle.kit.edu/english/vorstudium/master-computer-science.php",
+          "last_checked": "2026-11-30"
+        },
+        {
+          "id": "kit-msc-cds",
+          "name": "Computational and Data Science (M.Sc.)",
+          "fields": [
+            "data-science"
+          ],
+          "degree": "M.Sc.",
+          "duration": "4 semesters",
+          "language": "English",
+          "tuition": {
+            "amount": 1500,
+            "currency": "EUR",
+            "period": "semester",
+            "applies_to": "non-EU students (consecutive master's)",
+            "year": null,
+            "notes": "KIT-wide rule, charged since winter semester 2017/2018. Semester contribution not included.",
+            "source": "https://www.intl.kit.edu/istudies/12606.php"
+          },
+          "intakes": [
+            {
+              "intake": "Winter term",
+              "deadline": "15 July (first semester, non-EU nationals)",
+              "applies_to": "non-EU nationals",
+              "source": "https://www.sle.kit.edu/english/vorstudium/master-computational-data-science.php"
+            }
+          ],
+          "eligibility": {
+            "degree": null,
+            "min_grade": null,
+            "ielts": null,
+            "toefl": null,
+            "entrance_exam": null,
+            "notes": "Requirements were seen only in a summarised read; check the official page.",
+            "source": "https://www.sle.kit.edu/english/vorstudium/master-computational-data-science.php"
+          },
+          "programme_url": "https://www.sle.kit.edu/english/vorstudium/master-computational-data-science.php",
+          "source_url": "https://www.sle.kit.edu/english/vorstudium/master-computational-data-science.php",
+          "last_checked": "2026-11-30"
+        },
+        {
+          "id": "kit-msc-eeit",
+          "name": "Electrical Engineering and Information Technology (M.Sc.)",
+          "fields": [
+            "iot-embedded"
+          ],
+          "degree": "M.Sc.",
+          "duration": "4 semesters",
+          "language": "English",
+          "tuition": {
+            "amount": 1500,
+            "currency": "EUR",
+            "period": "semester",
+            "applies_to": "non-EU students (consecutive master's)",
+            "year": null,
+            "notes": "KIT-wide rule, charged since winter semester 2017/2018. Semester contribution not included.",
+            "source": "https://www.intl.kit.edu/istudies/12606.php"
+          },
+          "intakes": [
+            {
+              "intake": "Winter term",
+              "deadline": "15 July (first semester, non-EU nationals)",
+              "applies_to": "non-EU nationals",
+              "source": "https://www.sle.kit.edu/english/vorstudium/master-electrical-engineering-information-technology.php"
+            }
+          ],
+          "eligibility": {
+            "degree": null,
+            "min_grade": null,
+            "ielts": null,
+            "toefl": null,
+            "entrance_exam": null,
+            "notes": "Requirements were seen only in a summarised read; check the official page.",
+            "source": "https://www.sle.kit.edu/english/vorstudium/master-electrical-engineering-information-technology.php"
+          },
+          "programme_url": "https://www.sle.kit.edu/english/vorstudium/master-electrical-engineering-information-technology.php",
+          "source_url": "https://www.sle.kit.edu/english/vorstudium/master-electrical-engineering-information-technology.php",
+          "last_checked": "2026-11-30"
+        }
+      ]
+    },
+    {
+      "id": "tu-darmstadt",
+      "name": "Technische Universität Darmstadt",
+      "country": "Germany",
+      "city": "Darmstadt",
+      "type": null,
+      "website": "https://www.tu-darmstadt.de/",
+      "selection_basis": "Large technical university with master's programmes in these fields.",
+      "access_notes": null,
+      "programmes": [
+        {
+          "id": "tuda-msc-aiml",
+          "name": "Artificial Intelligence and Machine Learning (M.Sc.)",
+          "fields": [
+            "ai-ml"
+          ],
+          "degree": "M.Sc.",
+          "duration": "4 semesters",
+          "language": "English",
+          "tuition": {
+            "amount": null,
+            "currency": null,
+            "period": null,
+            "applies_to": null,
+            "year": null,
+            "notes": "No tuition statement on the costs pages read.",
+            "source": "https://www.tu-darmstadt.de/studieren/studierende_tu/internationale_studierende_1/aufenthalt_international/artikel_details_de_en_56836.en.jsp"
+          },
+          "intakes": [
+            {
+              "intake": "Winter semester 2027/28",
+              "deadline": null,
+              "applies_to": null,
+              "source": "https://www.tu-darmstadt.de/studieren/studieninteressierte/bewerbung_zulassung_tu/bewerbungsfristen/index.en.jsp"
+            }
+          ],
+          "eligibility": {
+            "degree": "B.Sc. Informatik of TU Darmstadt or equivalent; at least 60 ECTS must match its core courses",
+            "min_grade": null,
+            "ielts": 7.0,
+            "toefl": "TOEFL iBT 95",
+            "entrance_exam": "TU Darmstadt's 90-minute written entrance exam, unless GRE or GATE thresholds are met",
+            "notes": "English C1 required. IELTS 7.0 / TOEFL iBT 95 are from TU Darmstadt's general table for English-taught master's. Only one of AI and Machine Learning, Computer Science or IT Security per admission period. Winter applications usually open 1 June; deadlines are published each May.",
+            "source": "https://www.tu-darmstadt.de/studieren/studieninteressierte/studienangebot_studiengaenge/studiengang_334592.en.jsp"
+          },
+          "programme_url": "https://www.tu-darmstadt.de/studieren/studieninteressierte/studienangebot_studiengaenge/studiengang_334592.en.jsp",
+          "source_url": "https://www.tu-darmstadt.de/studieren/studieninteressierte/studienangebot_studiengaenge/studiengang_334592.en.jsp",
+          "last_checked": "2026-11-30"
+        },
+        {
+          "id": "tuda-msc-cs",
+          "name": "Computer Science (M.Sc.)",
+          "fields": [
+            "software-engineering",
+            "data-science",
+            "cloud-devops"
+          ],
+          "degree": "M.Sc.",
+          "duration": "4 semesters",
+          "language": "English",
+          "tuition": {
+            "amount": null,
+            "currency": null,
+            "period": null,
+            "applies_to": null,
+            "year": null,
+            "notes": "No tuition statement on the costs pages read.",
+            "source": "https://www.tu-darmstadt.de/studieren/studierende_tu/internationale_studierende_1/aufenthalt_international/artikel_details_de_en_56836.en.jsp"
+          },
+          "intakes": [
+            {
+              "intake": "Winter semester 2027/28",
+              "deadline": null,
+              "applies_to": null,
+              "source": "https://www.tu-darmstadt.de/studieren/studieninteressierte/bewerbung_zulassung_tu/bewerbungsfristen/index.en.jsp"
+            }
+          ],
+          "eligibility": {
+            "degree": "B.Sc. Informatik of TU Darmstadt or equivalent; at least 60 ECTS must match its core courses",
+            "min_grade": null,
+            "ielts": 7.0,
+            "toefl": "TOEFL iBT 95",
+            "entrance_exam": "TU Darmstadt's 90-minute written entrance exam, unless GRE or GATE thresholds are met",
+            "notes": "English C1 required. IELTS 7.0 / TOEFL iBT 95 are from TU Darmstadt's general table for English-taught master's. Only one of AI and Machine Learning, Computer Science or IT Security per admission period. Winter applications usually open 1 June; deadlines are published each May. Specialisations include Data Science & Engineering and Distributed Computing.",
+            "source": "https://www.tu-darmstadt.de/studieren/studieninteressierte/studienangebot_studiengaenge/studiengang_334656.en.jsp"
+          },
+          "programme_url": "https://www.tu-darmstadt.de/studieren/studieninteressierte/studienangebot_studiengaenge/studiengang_334656.en.jsp",
+          "source_url": "https://www.tu-darmstadt.de/studieren/studieninteressierte/studienangebot_studiengaenge/studiengang_334656.en.jsp",
+          "last_checked": "2026-11-30"
+        },
+        {
+          "id": "tuda-msc-itsec",
+          "name": "IT Security (M.Sc.)",
+          "fields": [
+            "cybersecurity"
+          ],
+          "degree": "M.Sc.",
+          "duration": "4 semesters",
+          "language": "English",
+          "tuition": {
+            "amount": null,
+            "currency": null,
+            "period": null,
+            "applies_to": null,
+            "year": null,
+            "notes": "No tuition statement on the costs pages read.",
+            "source": "https://www.tu-darmstadt.de/studieren/studierende_tu/internationale_studierende_1/aufenthalt_international/artikel_details_de_en_56836.en.jsp"
+          },
+          "intakes": [
+            {
+              "intake": "Winter semester 2027/28",
+              "deadline": null,
+              "applies_to": null,
+              "source": "https://www.tu-darmstadt.de/studieren/studieninteressierte/bewerbung_zulassung_tu/bewerbungsfristen/index.en.jsp"
+            }
+          ],
+          "eligibility": {
+            "degree": "B.Sc. Informatik of TU Darmstadt or equivalent; at least 60 ECTS must match its core courses",
+            "min_grade": null,
+            "ielts": 7.0,
+            "toefl": "TOEFL iBT 95",
+            "entrance_exam": "TU Darmstadt's 90-minute written entrance exam, unless GRE or GATE thresholds are met",
+            "notes": "English C1 required. IELTS 7.0 / TOEFL iBT 95 are from TU Darmstadt's general table for English-taught master's. Only one of AI and Machine Learning, Computer Science or IT Security per admission period. Winter applications usually open 1 June; deadlines are published each May.",
+            "source": "https://www.tu-darmstadt.de/studieren/studieninteressierte/studienangebot_studiengaenge/studiengang_341504.en.jsp"
+          },
+          "programme_url": "https://www.tu-darmstadt.de/studieren/studieninteressierte/studienangebot_studiengaenge/studiengang_341504.en.jsp",
+          "source_url": "https://www.tu-darmstadt.de/studieren/studieninteressierte/studienangebot_studiengaenge/studiengang_341504.en.jsp",
+          "last_checked": "2026-11-30"
+        }
+      ]
+    },
+    {
+      "id": "tu-berlin",
+      "name": "Technische Universität Berlin",
+      "country": "Germany",
+      "city": "Berlin",
+      "type": null,
+      "website": "https://www.tu.berlin/en/",
+      "selection_basis": "Large technical university with master's programmes in these fields.",
+      "access_notes": null,
+      "programmes": [
+        {
+          "id": "tub-msc-cs",
+          "name": "Computer Science (Informatik) (M.Sc.)",
+          "fields": [
+            "software-engineering",
+            "iot-embedded",
+            "cloud-devops"
+          ],
+          "degree": "M.Sc.",
+          "duration": null,
+          "language": "English",
+          "tuition": {
+            "amount": 0,
+            "currency": "EUR",
+            "period": null,
+            "applies_to": "all students",
+            "year": null,
+            "notes": "'There are no tuition fees to pay at TU Berlin.' A semester fee is paid by all students; amount not read.",
+            "source": "https://www.tu.berlin/en/studying/organizing-your-studies/financing-your-studies"
+          },
+          "intakes": [
+            {
+              "intake": "Winter semester 2027/28",
+              "deadline": "01.06.2027 – 31.08.2027 (open admission)",
+              "applies_to": "applicants with international credentials also need a VPD from uni-assist (same deadlines)",
+              "source": "https://www.tu.berlin/en/studying/applying-and-enrolling/dates-deadlines"
+            }
+          ],
+          "eligibility": {
+            "degree": "A first degree qualifying for work in computer science or a closely related field, with set credits in CS fundamentals and mathematics",
+            "min_grade": null,
+            "ielts": null,
+            "toefl": null,
+            "entrance_exam": null,
+            "notes": "English at CEFR B2. Study fields: data and software engineering; embedded systems; distributed systems and networks. Starts in summer and winter semester.",
+            "source": "https://www.tu.berlin/en/studying/study-programs/all-programs-offered/study-course/computer-science-informatik-m-sc"
+          },
+          "programme_url": "https://www.tu.berlin/en/studying/study-programs/all-programs-offered/study-course/computer-science-informatik-m-sc",
+          "source_url": "https://www.tu.berlin/en/studying/study-programs/all-programs-offered/study-course/computer-science-informatik-m-sc",
+          "last_checked": "2026-11-30"
+        }
+      ]
+    },
+    {
+      "id": "rwth-aachen",
+      "name": "RWTH Aachen University",
+      "country": "Germany",
+      "city": "Aachen",
+      "type": null,
+      "website": "https://www.rwth-aachen.de/",
+      "selection_basis": "Large technical university with master's programmes in these fields.",
+      "access_notes": "Master's deadlines for non-EU applicants were not retrieved. Computer Science M.Sc. is not on RWTH's English-taught list.",
+      "programmes": [
+        {
+          "id": "rwth-msc-sse",
+          "name": "Software Systems Engineering (M.Sc.)",
+          "fields": [
+            "software-engineering"
+          ],
+          "degree": "M.Sc.",
+          "duration": "4 semesters",
+          "language": "English",
+          "tuition": {
+            "amount": null,
+            "currency": null,
+            "period": null,
+            "applies_to": null,
+            "year": null,
+            "notes": "No tuition statement on the programme page.",
+            "source": "https://www.rwth-aachen.de/go/id/bnhr/lidx/1"
+          },
+          "intakes": [
+            {
+              "intake": "Winter semester",
+              "deadline": null,
+              "applies_to": null,
+              "source": "https://www.rwth-aachen.de/go/id/bnhr/lidx/1"
+            }
+          ],
+          "eligibility": {
+            "degree": "First university degree with the qualifications set by the examination regulations",
+            "min_grade": null,
+            "ielts": null,
+            "toefl": null,
+            "entrance_exam": null,
+            "notes": "Open admission (no NC). Proficiency in English required; test scores not on the page.",
+            "source": "https://www.rwth-aachen.de/go/id/bnhr/lidx/1"
+          },
+          "programme_url": "https://www.rwth-aachen.de/go/id/bnhr/lidx/1",
+          "source_url": "https://www.rwth-aachen.de/go/id/bnhr/lidx/1",
+          "last_checked": "2026-11-30"
+        },
+        {
+          "id": "rwth-msc-ds",
+          "name": "Data Science (M.Sc.)",
+          "fields": [
+            "data-science"
+          ],
+          "degree": "M.Sc.",
+          "duration": null,
+          "language": null,
+          "tuition": {
+            "amount": null,
+            "currency": null,
+            "period": null,
+            "applies_to": null,
+            "year": null,
+            "notes": null,
+            "source": null
+          },
+          "intakes": [],
+          "eligibility": {
+            "degree": null,
+            "min_grade": null,
+            "ielts": null,
+            "toefl": null,
+            "entrance_exam": null,
+            "notes": "Listed on RWTH's English-taught master's list; its detail page could not be opened.",
+            "source": null
+          },
+          "programme_url": "https://www.rwth-aachen.de/go/id/csei/lidx/1",
+          "source_url": "https://www.rwth-aachen.de/go/id/csei/lidx/1",
+          "last_checked": "2026-11-30"
+        }
+      ]
+    },
+    {
+      "id": "trinity-college-dublin",
+      "name": "Trinity College Dublin",
+      "country": "Ireland",
+      "city": "Dublin",
+      "type": null,
+      "website": "https://www.tcd.ie/",
+      "selection_basis": "Established Irish university with master's programmes in these fields.",
+      "access_notes": null,
+      "programmes": [
+        {
+          "id": "tcd-msc-cs-ds",
+          "name": "Computer Science – Data Science (M.Sc.)",
+          "fields": [
+            "data-science"
+          ],
+          "degree": "M.Sc.",
+          "duration": "1 year full-time",
+          "language": null,
+          "tuition": {
+            "amount": 28760,
+            "currency": "EUR",
+            "period": "year",
+            "applies_to": "non-EU, year 1",
+            "year": "2027-28",
+            "notes": "From the fee-table row 'Masters in Computer Science' (1 year full-time) linked to this programme. EU fee EUR 9,140.",
+            "source": "https://www.tcd.ie/courses/postgraduate/fees/"
+          },
+          "intakes": [
+            {
+              "intake": "September 2027",
+              "deadline": "31 January 2027",
+              "applies_to": null,
+              "source": "https://www.tcd.ie/courses/postgraduate/courses/computer-science---data-science--mscpgraddip/"
+            }
+          ],
+          "eligibility": {
+            "degree": "Honours degree in Computing or a related discipline",
+            "min_grade": "Upper second-class (2.1) honours or higher",
+            "ielts": null,
+            "toefl": null,
+            "entrance_exam": "May be asked to take a programming test in C, C++ or Java",
+            "notes": "English: TCD Band B (Standard Entry); no IELTS/TOEFL score on the programme page.",
+            "source": "https://www.tcd.ie/courses/postgraduate/courses/computer-science---data-science--mscpgraddip/"
+          },
+          "programme_url": "https://www.tcd.ie/courses/postgraduate/courses/computer-science---data-science--mscpgraddip/",
+          "source_url": "https://www.tcd.ie/courses/postgraduate/courses/computer-science---data-science--mscpgraddip/",
+          "last_checked": "2026-11-30"
+        },
+        {
+          "id": "tcd-msc-cs-is",
+          "name": "Computer Science – Intelligent Systems (M.Sc.)",
+          "fields": [
+            "ai-ml"
+          ],
+          "degree": "M.Sc.",
+          "duration": "1 year full-time",
+          "language": null,
+          "tuition": {
+            "amount": null,
+            "currency": null,
+            "period": null,
+            "applies_to": null,
+            "year": null,
+            "notes": "No row for this programme in TCD's postgraduate fee table.",
+            "source": "https://www.tcd.ie/courses/postgraduate/fees/"
+          },
+          "intakes": [
+            {
+              "intake": "September 2027",
+              "deadline": "30 June 2027",
+              "applies_to": null,
+              "source": "https://www.tcd.ie/courses/postgraduate/courses/computer-science---intelligent-systems--mscpgraddip/"
+            }
+          ],
+          "eligibility": {
+            "degree": "Honours degree in Computing or a related discipline",
+            "min_grade": "Upper second-class (2.1) honours or higher",
+            "ielts": null,
+            "toefl": null,
+            "entrance_exam": "May be asked to take a programming test in C, C++ or Java",
+            "notes": "English: TCD Band B (Standard Entry); no IELTS/TOEFL score on the programme page.",
+            "source": "https://www.tcd.ie/courses/postgraduate/courses/computer-science---intelligent-systems--mscpgraddip/"
+          },
+          "programme_url": "https://www.tcd.ie/courses/postgraduate/courses/computer-science---intelligent-systems--mscpgraddip/",
+          "source_url": "https://www.tcd.ie/courses/postgraduate/courses/computer-science---intelligent-systems--mscpgraddip/",
+          "last_checked": "2026-11-30"
+        },
+        {
+          "id": "tcd-msc-cs-fns",
+          "name": "Computer Science – Future Networked Systems (M.Sc.)",
+          "fields": [
+            "cloud-devops"
+          ],
+          "degree": "M.Sc.",
+          "duration": "1 year full-time",
+          "language": null,
+          "tuition": {
+            "amount": null,
+            "currency": null,
+            "period": null,
+            "applies_to": null,
+            "year": null,
+            "notes": "No row for this programme in TCD's postgraduate fee table.",
+            "source": "https://www.tcd.ie/courses/postgraduate/fees/"
+          },
+          "intakes": [
+            {
+              "intake": "September 2027",
+              "deadline": "30 June 2027",
+              "applies_to": null,
+              "source": "https://www.tcd.ie/courses/postgraduate/courses/computer-science---future-networked-systems--mscpgraddip/"
+            }
+          ],
+          "eligibility": {
+            "degree": "Honours degree in Computing or a related discipline",
+            "min_grade": "Upper second-class (2.1) honours or higher",
+            "ielts": null,
+            "toefl": null,
+            "entrance_exam": "May be asked to take a programming test in C, C++ or Java",
+            "notes": "English: TCD Band B (Standard Entry); no IELTS/TOEFL score on the programme page.",
+            "source": "https://www.tcd.ie/courses/postgraduate/courses/computer-science---future-networked-systems--mscpgraddip/"
+          },
+          "programme_url": "https://www.tcd.ie/courses/postgraduate/courses/computer-science---future-networked-systems--mscpgraddip/",
+          "source_url": "https://www.tcd.ie/courses/postgraduate/courses/computer-science---future-networked-systems--mscpgraddip/",
+          "last_checked": "2026-11-30"
+        },
+        {
+          "id": "tcd-msc-eie",
+          "name": "Electronic Information Engineering (M.Sc.)",
+          "fields": [
+            "iot-embedded"
+          ],
+          "degree": "M.Sc.",
+          "duration": "1 year full-time (2 or 3 years part-time)",
+          "language": null,
+          "tuition": {
+            "amount": 27780,
+            "currency": "EUR",
+            "period": "year",
+            "applies_to": "non-EU, year 1",
+            "year": "2027-28",
+            "notes": "Matched to the fee-table row 'Masters in Electronic Information Engineering' by name. EU fee EUR 10,250.",
+            "source": "https://www.tcd.ie/courses/postgraduate/fees/"
+          },
+          "intakes": [
+            {
+              "intake": "September 2027",
+              "deadline": "31 July 2027",
+              "applies_to": null,
+              "source": "https://www.tcd.ie/courses/postgraduate/courses/electronic-information-engineering-msc--pgraddip--pgradcert/"
+            }
+          ],
+          "eligibility": {
+            "degree": "Honours degree in engineering, science, computing, statistics, mathematics or a related discipline",
+            "min_grade": "Upper second class honours (2.1) or better",
+            "ielts": null,
+            "toefl": null,
+            "entrance_exam": null,
+            "notes": "English: TCD Band B (Standard Entry); no IELTS/TOEFL score on the programme page.",
+            "source": "https://www.tcd.ie/courses/postgraduate/courses/electronic-information-engineering-msc--pgraddip--pgradcert/"
+          },
+          "programme_url": "https://www.tcd.ie/courses/postgraduate/courses/electronic-information-engineering-msc--pgraddip--pgradcert/",
+          "source_url": "https://www.tcd.ie/courses/postgraduate/courses/electronic-information-engineering-msc--pgraddip--pgradcert/",
+          "last_checked": "2026-11-30"
+        }
+      ]
+    },
+    {
+      "id": "dublin-city-university",
+      "name": "Dublin City University",
+      "country": "Ireland",
+      "city": "Dublin",
+      "type": null,
+      "website": "https://www.dcu.ie/",
+      "selection_basis": "Established Irish university with master's programmes in these fields.",
+      "access_notes": "DCU's postgraduate search is script-driven, so the list may not be complete.",
+      "programmes": [
+        {
+          "id": "dcu-msc-computing",
+          "name": "MSc in Computing",
+          "fields": [
+            "software-engineering",
+            "ai-ml",
+            "data-science",
+            "cybersecurity"
+          ],
+          "degree": "MSc",
+          "duration": "1 year full-time, 2 years part-time",
+          "language": null,
+          "tuition": {
+            "amount": 25000,
+            "currency": "EUR",
+            "period": "year",
+            "applies_to": "non-EU, full-time",
+            "year": null,
+            "notes": "EU fee EUR 8,100. 'All programme fees are per annum.' No fee year beside the figure.",
+            "source": "https://www.dcu.ie/courses/postgraduate/school-computing/msc-computing"
+          },
+          "intakes": [
+            {
+              "intake": "September 2027",
+              "deadline": "1 July 2027 (non-EU); 31 July 2027 (EU); rolling until full",
+              "applies_to": null,
+              "source": "https://www.dcu.ie/courses/postgraduate/school-computing/msc-computing"
+            },
+            {
+              "intake": "January 2027 (Data Analytics and AI majors, full-time)",
+              "deadline": "4 December, or until full",
+              "applies_to": null,
+              "source": "https://www.dcu.ie/courses/postgraduate/school-computing/msc-computing"
+            }
+          ],
+          "eligibility": {
+            "degree": "Computer Science, Computing, Computer Applications or a relevant discipline",
+            "min_grade": "Second class honours (2.1) or higher",
+            "ielts": null,
+            "toefl": null,
+            "entrance_exam": null,
+            "notes": "Non-native English speakers must meet DCU's English requirements; no score on the page. Majors: Artificial Intelligence, AI with NLP, Data Analytics, Cybersecurity.",
+            "source": "https://www.dcu.ie/courses/postgraduate/school-computing/msc-computing"
+          },
+          "programme_url": "https://www.dcu.ie/courses/postgraduate/school-computing/msc-computing",
+          "source_url": "https://www.dcu.ie/courses/postgraduate/school-computing/msc-computing",
+          "last_checked": "2026-11-30"
+        },
+        {
+          "id": "dcu-meng-ece",
+          "name": "MEng in Electronic and Computer Engineering",
+          "fields": [
+            "iot-embedded"
+          ],
+          "degree": "MEng",
+          "duration": "1 year full-time, 2 years part-time",
+          "language": null,
+          "tuition": {
+            "amount": 25000,
+            "currency": "EUR",
+            "period": "year",
+            "applies_to": "non-EU, full-time",
+            "year": null,
+            "notes": "EU fee EUR 8,100. 'All programme fees are per annum.' No fee year beside the figure.",
+            "source": "https://www.dcu.ie/courses/postgraduate/school-electronic-engineering/meng-electronic-and-computer-engineering"
+          },
+          "intakes": [
+            {
+              "intake": "September 2027",
+              "deadline": "1 July 2027 (non-EU); 31 July 2027 (EU); rolling until full",
+              "applies_to": null,
+              "source": "https://www.dcu.ie/courses/postgraduate/school-electronic-engineering/meng-electronic-and-computer-engineering"
+            },
+            {
+              "intake": "January 2027",
+              "deadline": "4 December 2026",
+              "applies_to": null,
+              "source": "https://www.dcu.ie/courses/postgraduate/school-electronic-engineering/meng-electronic-and-computer-engineering"
+            }
+          ],
+          "eligibility": {
+            "degree": "Level 8 honours degree in electronic/electrical/computer engineering, applied physics, computer science or other engineering",
+            "min_grade": "H2.2 or higher",
+            "ielts": null,
+            "toefl": null,
+            "entrance_exam": null,
+            "notes": "Non-native English speakers must meet DCU's English requirements; no score on the page. Majors include Physical AI and Internet of Things (IoT) Devices.",
+            "source": "https://www.dcu.ie/courses/postgraduate/school-electronic-engineering/meng-electronic-and-computer-engineering"
+          },
+          "programme_url": "https://www.dcu.ie/courses/postgraduate/school-electronic-engineering/meng-electronic-and-computer-engineering",
+          "source_url": "https://www.dcu.ie/courses/postgraduate/school-electronic-engineering/meng-electronic-and-computer-engineering",
+          "last_checked": "2026-11-30"
+        },
+        {
+          "id": "dcu-msc-ect",
+          "name": "MSc in Electronic & Computer Technology",
+          "fields": [
+            "iot-embedded",
+            "cybersecurity"
+          ],
+          "degree": "MSc",
+          "duration": "1 year full-time",
+          "language": null,
+          "tuition": {
+            "amount": 25000,
+            "currency": "EUR",
+            "period": "year",
+            "applies_to": "non-EU, full-time",
+            "year": null,
+            "notes": "EU fee EUR 8,100. 'All programme fees are per annum.' No fee year beside the figure.",
+            "source": "https://www.dcu.ie/courses/postgraduate/school-electronic-engineering/msc-electronic-computer-technology"
+          },
+          "intakes": [
+            {
+              "intake": "September 2027",
+              "deadline": "1 July 2027 (non-EU); 31 July 2027 (EU); rolling until full",
+              "applies_to": null,
+              "source": "https://www.dcu.ie/courses/postgraduate/school-electronic-engineering/msc-electronic-computer-technology"
+            },
+            {
+              "intake": "January 2027",
+              "deadline": "4 December 2026",
+              "applies_to": null,
+              "source": "https://www.dcu.ie/courses/postgraduate/school-electronic-engineering/msc-electronic-computer-technology"
+            }
+          ],
+          "eligibility": {
+            "degree": "Level 8 honours degree in electronic/electrical/computer engineering, applied physics, computer science or other engineering",
+            "min_grade": "H2.2 or higher",
+            "ielts": null,
+            "toefl": null,
+            "entrance_exam": null,
+            "notes": "Non-native English speakers must meet DCU's English requirements; no score on the page. Majors: IoT Systems; Edge & IoT Security.",
+            "source": "https://www.dcu.ie/courses/postgraduate/school-electronic-engineering/msc-electronic-computer-technology"
+          },
+          "programme_url": "https://www.dcu.ie/courses/postgraduate/school-electronic-engineering/msc-electronic-computer-technology",
+          "source_url": "https://www.dcu.ie/courses/postgraduate/school-electronic-engineering/msc-electronic-computer-technology",
+          "last_checked": "2026-11-30"
+        },
+        {
+          "id": "dcu-msc-baai",
+          "name": "MSc in Business Analytics and Artificial Intelligence",
+          "fields": [
+            "data-science",
+            "ai-ml"
+          ],
+          "degree": "MSc",
+          "duration": "12 months",
+          "language": null,
+          "tuition": {
+            "amount": null,
+            "currency": null,
+            "period": null,
+            "applies_to": null,
+            "year": null,
+            "notes": "The fee section was not in the page text read.",
+            "source": "https://business.dcu.ie/course/msc-in-business-analytics/"
+          },
+          "intakes": [
+            {
+              "intake": "September 2027",
+              "deadline": "1 July 2027 (non-EU); 31 July 2027 (EU); rolling until full",
+              "applies_to": null,
+              "source": "https://business.dcu.ie/course/msc-in-business-analytics/"
+            }
+          ],
+          "eligibility": {
+            "degree": "Level 8 honours degree in business, economics, mathematics, engineering, computer science or a related field",
+            "min_grade": "2.1 honours or higher (2.2 only in exceptional circumstances)",
+            "ielts": null,
+            "toefl": null,
+            "entrance_exam": null,
+            "notes": "Non-native English speakers must meet DCU's English requirements; no score on the page.",
+            "source": "https://business.dcu.ie/course/msc-in-business-analytics/"
+          },
+          "programme_url": "https://business.dcu.ie/course/msc-in-business-analytics/",
+          "source_url": "https://business.dcu.ie/course/msc-in-business-analytics/",
+          "last_checked": "2026-11-30"
+        }
+      ]
+    },
+    {
+      "id": "university-of-limerick",
+      "name": "University of Limerick",
+      "country": "Ireland",
+      "city": "Limerick",
+      "type": null,
+      "website": "https://www.ul.ie/",
+      "selection_basis": "Established Irish university with master's programmes in these fields.",
+      "access_notes": null,
+      "programmes": [
+        {
+          "id": "ul-msc-aiml",
+          "name": "Artificial Intelligence and Machine Learning (MSc)",
+          "fields": [
+            "ai-ml"
+          ],
+          "degree": "MSc",
+          "duration": "One year",
+          "language": null,
+          "tuition": {
+            "amount": 21500,
+            "currency": "EUR",
+            "period": "year",
+            "applies_to": "non-EU",
+            "year": null,
+            "notes": "EU fee EUR 8,500 per year. No fee year printed.",
+            "source": "https://www.ul.ie/study/postgraduate/artificial-intelligence-and-machine-learning-msc"
+          },
+          "intakes": [
+            {
+              "intake": "September 2027",
+              "deadline": "12 March 2027",
+              "applies_to": null,
+              "source": "https://www.ul.ie/study/postgraduate/artificial-intelligence-and-machine-learning-msc"
+            }
+          ],
+          "eligibility": {
+            "degree": "Level 8 bachelor's in computer science, computer engineering or a science programme with sufficient maths and programming",
+            "min_grade": "Second-class honours, grade 2 (2:2)",
+            "ielts": null,
+            "toefl": null,
+            "entrance_exam": null,
+            "notes": "Requires an English Language Competency certificate; accepted tests are on a separate UL page (not read).",
+            "source": "https://www.ul.ie/study/postgraduate/artificial-intelligence-and-machine-learning-msc/entry-requirements"
+          },
+          "programme_url": "https://www.ul.ie/study/postgraduate/artificial-intelligence-and-machine-learning-msc",
+          "source_url": "https://www.ul.ie/study/postgraduate/artificial-intelligence-and-machine-learning-msc",
+          "last_checked": "2026-11-30"
+        },
+        {
+          "id": "ul-meng-cyber",
+          "name": "Cyber Security (MEng)",
+          "fields": [
+            "cybersecurity"
+          ],
+          "degree": "MEng",
+          "duration": "One year",
+          "language": null,
+          "tuition": {
+            "amount": 21500,
+            "currency": "EUR",
+            "period": "year",
+            "applies_to": "non-EU",
+            "year": null,
+            "notes": "EU fee EUR 8,500 per year. No fee year printed.",
+            "source": "https://www.ul.ie/study/postgraduate/cyber-security-meng"
+          },
+          "intakes": [
+            {
+              "intake": "September",
+              "deadline": null,
+              "applies_to": null,
+              "source": "https://www.ul.ie/study/postgraduate/cyber-security-meng"
+            }
+          ],
+          "eligibility": {
+            "degree": "Level 8 bachelor's in engineering, computing, mathematics, science or technology",
+            "min_grade": "Second-class honours, grade 2 (2:2)",
+            "ielts": null,
+            "toefl": null,
+            "entrance_exam": null,
+            "notes": "Requires an English Language Competency certificate; accepted tests are on a separate UL page (not read).",
+            "source": "https://www.ul.ie/study/postgraduate/cyber-security-meng/entry-requirements"
+          },
+          "programme_url": "https://www.ul.ie/study/postgraduate/cyber-security-meng",
+          "source_url": "https://www.ul.ie/study/postgraduate/cyber-security-meng",
+          "last_checked": "2026-11-30"
+        },
+        {
+          "id": "ul-msc-se",
+          "name": "Software Engineering (MSc)",
+          "fields": [
+            "software-engineering",
+            "data-science"
+          ],
+          "degree": "MSc",
+          "duration": "One year",
+          "language": null,
+          "tuition": {
+            "amount": 21500,
+            "currency": "EUR",
+            "period": "year",
+            "applies_to": "non-EU",
+            "year": null,
+            "notes": "EU fee EUR 8,500 per year. No fee year printed.",
+            "source": "https://www.ul.ie/study/postgraduate/software-engineering-msc"
+          },
+          "intakes": [
+            {
+              "intake": "September",
+              "deadline": null,
+              "applies_to": null,
+              "source": "https://www.ul.ie/study/postgraduate/software-engineering-msc"
+            }
+          ],
+          "eligibility": {
+            "degree": "Level 8 bachelor's in computer systems, computer science, applied mathematics or similar",
+            "min_grade": "Second-class honours, grade 2 (2:2)",
+            "ielts": null,
+            "toefl": null,
+            "entrance_exam": "Possible interview",
+            "notes": "Requires an English Language Competency certificate; accepted tests are on a separate UL page (not read). Pathways: Software Process and Analysis, or Data Analytics.",
+            "source": "https://www.ul.ie/study/postgraduate/software-engineering-msc/entry-requirements"
+          },
+          "programme_url": "https://www.ul.ie/study/postgraduate/software-engineering-msc",
+          "source_url": "https://www.ul.ie/study/postgraduate/software-engineering-msc",
+          "last_checked": "2026-11-30"
+        },
+        {
+          "id": "ul-msc-dssl",
+          "name": "Data Science and Statistical Learning (MSc)",
+          "fields": [
+            "data-science"
+          ],
+          "degree": "MSc",
+          "duration": "One year",
+          "language": null,
+          "tuition": {
+            "amount": 21500,
+            "currency": "EUR",
+            "period": "year",
+            "applies_to": "non-EU",
+            "year": null,
+            "notes": "EU fee EUR 8,500 per year. No fee year printed.",
+            "source": "https://www.ul.ie/study/postgraduate/data-science-and-statistical-learning-msc"
+          },
+          "intakes": [
+            {
+              "intake": "September",
+              "deadline": null,
+              "applies_to": null,
+              "source": "https://www.ul.ie/study/postgraduate/data-science-and-statistical-learning-msc"
+            }
+          ],
+          "eligibility": {
+            "degree": "Level 8 bachelor's in mathematics, statistics, physics or another strongly quantitative discipline",
+            "min_grade": "Second-class honours, grade 2 (2:2)",
+            "ielts": null,
+            "toefl": null,
+            "entrance_exam": "Possible interview",
+            "notes": "Requires an English Language Competency certificate; accepted tests are on a separate UL page (not read). Highly competitive.",
+            "source": "https://www.ul.ie/study/postgraduate/data-science-and-statistical-learning-msc/entry-requirements"
+          },
+          "programme_url": "https://www.ul.ie/study/postgraduate/data-science-and-statistical-learning-msc",
+          "source_url": "https://www.ul.ie/study/postgraduate/data-science-and-statistical-learning-msc",
+          "last_checked": "2026-11-30"
+        }
+      ]
+    },
+    {
+      "id": "university-of-galway",
+      "name": "University of Galway",
+      "country": "Ireland",
+      "city": "Galway",
+      "type": null,
+      "website": "https://www.universityofgalway.ie/",
+      "selection_basis": "Established Irish university with master's programmes in these fields.",
+      "access_notes": null,
+      "programmes": [
+        {
+          "id": "galway-msc-cs-ai",
+          "name": "Computer Science – Artificial Intelligence (MSc)",
+          "fields": [
+            "ai-ml"
+          ],
+          "degree": "MSc",
+          "duration": null,
+          "language": "English",
+          "tuition": {
+            "amount": 29300,
+            "currency": "EUR",
+            "period": "year",
+            "applies_to": "non-EU, full-time year 1",
+            "year": "2027-28",
+            "notes": "Plus a EUR 150 levy (total EUR 29,450).",
+            "source": "https://www.universityofgalway.ie/courses/taught-postgraduate-courses/computer-science-artificial-intelligence.html"
+          },
+          "intakes": [
+            {
+              "intake": "September 2027",
+              "deadline": null,
+              "applies_to": "non-EU: the page refers to the postgraduate admissions page for closing dates",
+              "source": "https://www.universityofgalway.ie/courses/taught-postgraduate-courses/computer-science-artificial-intelligence.html"
+            }
+          ],
+          "eligibility": {
+            "degree": "Level 8 degree in computer science, or in science/engineering with enough computing",
+            "min_grade": "First class honours or equivalent; a good second class honours may be accepted on the programme director's recommendation",
+            "ielts": 6.5,
+            "toefl": "TOEFL 88 overall",
+            "entrance_exam": null,
+            "notes": "IELTS 6.5 overall and in Writing, no band below 6.0.",
+            "source": "https://www.universityofgalway.ie/courses/taught-postgraduate-courses/computer-science-artificial-intelligence.html"
+          },
+          "programme_url": "https://www.universityofgalway.ie/courses/taught-postgraduate-courses/computer-science-artificial-intelligence.html",
+          "source_url": "https://www.universityofgalway.ie/courses/taught-postgraduate-courses/computer-science-artificial-intelligence.html",
+          "last_checked": "2026-11-30"
+        },
+        {
+          "id": "galway-msc-cs-cyber",
+          "name": "Computer Science – Adaptive Cybersecurity (MSc)",
+          "fields": [
+            "cybersecurity"
+          ],
+          "degree": "MSc",
+          "duration": null,
+          "language": "English",
+          "tuition": {
+            "amount": 29300,
+            "currency": "EUR",
+            "period": "year",
+            "applies_to": "non-EU, full-time year 1",
+            "year": "2027-28",
+            "notes": "Plus a EUR 150 levy (total EUR 29,450).",
+            "source": "https://www.universityofgalway.ie/courses/taught-postgraduate-courses/computer-science-adaptive-cybersecurity.html"
+          },
+          "intakes": [
+            {
+              "intake": "September 2027",
+              "deadline": "No fixed closing date; applications accepted on a rolling basis",
+              "applies_to": null,
+              "source": "https://www.universityofgalway.ie/courses/taught-postgraduate-courses/computer-science-adaptive-cybersecurity.html"
+            }
+          ],
+          "eligibility": {
+            "degree": "Level 8 degree in computer science or a related field, and/or extensive industry experience",
+            "min_grade": "First class honours or equivalent; a good second class honours may be accepted on the programme director's recommendation",
+            "ielts": 6.5,
+            "toefl": "TOEFL 88 overall",
+            "entrance_exam": null,
+            "notes": "IELTS 6.5 overall and in Writing, no band below 6.0.",
+            "source": "https://www.universityofgalway.ie/courses/taught-postgraduate-courses/computer-science-adaptive-cybersecurity.html"
+          },
+          "programme_url": "https://www.universityofgalway.ie/courses/taught-postgraduate-courses/computer-science-adaptive-cybersecurity.html",
+          "source_url": "https://www.universityofgalway.ie/courses/taught-postgraduate-courses/computer-science-adaptive-cybersecurity.html",
+          "last_checked": "2026-11-30"
+        },
+        {
+          "id": "galway-msc-cs-da",
+          "name": "Computer Science – Data Analytics (MSc)",
+          "fields": [
+            "data-science"
+          ],
+          "degree": "MSc",
+          "duration": null,
+          "language": "English",
+          "tuition": {
+            "amount": 29300,
+            "currency": "EUR",
+            "period": "year",
+            "applies_to": "non-EU, full-time year 1",
+            "year": "2027-28",
+            "notes": "Plus a EUR 150 levy (total EUR 29,450).",
+            "source": "https://www.universityofgalway.ie/courses/taught-postgraduate-courses/msc-in-computer-science-data-analytics.html"
+          },
+          "intakes": [
+            {
+              "intake": "September 2027",
+              "deadline": "Closed to non-EU applicants when checked",
+              "applies_to": "non-EU",
+              "source": "https://www.universityofgalway.ie/courses/taught-postgraduate-courses/msc-in-computer-science-data-analytics.html"
+            }
+          ],
+          "eligibility": {
+            "degree": "Level 8 degree in computer science, or in science/engineering with enough computing",
+            "min_grade": "First class honours or equivalent; a good second class honours may be accepted on the programme director's recommendation",
+            "ielts": 6.5,
+            "toefl": "TOEFL 88 overall",
+            "entrance_exam": null,
+            "notes": "IELTS 6.5 overall and in Writing, no band below 6.0. PTE 61 also accepted.",
+            "source": "https://www.universityofgalway.ie/courses/taught-postgraduate-courses/msc-in-computer-science-data-analytics.html"
+          },
+          "programme_url": "https://www.universityofgalway.ie/courses/taught-postgraduate-courses/msc-in-computer-science-data-analytics.html",
+          "source_url": "https://www.universityofgalway.ie/courses/taught-postgraduate-courses/msc-in-computer-science-data-analytics.html",
+          "last_checked": "2026-11-30"
+        },
+        {
+          "id": "galway-msc-sdd",
+          "name": "Software Design and Development (MSc)",
+          "fields": [
+            "software-engineering"
+          ],
+          "degree": "MSc",
+          "duration": null,
+          "language": null,
+          "tuition": {
+            "amount": null,
+            "currency": null,
+            "period": null,
+            "applies_to": null,
+            "year": null,
+            "notes": "The page's fee table is garbled, so no figure is recorded.",
+            "source": "https://www.universityofgalway.ie/courses/taught-postgraduate-courses/software-design-development.html"
+          },
+          "intakes": [
+            {
+              "intake": "September 2027",
+              "deadline": "Rolling basis",
+              "applies_to": null,
+              "source": "https://www.universityofgalway.ie/courses/taught-postgraduate-courses/software-design-development.html"
+            }
+          ],
+          "eligibility": {
+            "degree": "Honours degree from a recognised institution",
+            "min_grade": "Second class honours upper (H2.1) or equivalent",
+            "ielts": 6.5,
+            "toefl": "TOEFL 88 overall",
+            "entrance_exam": null,
+            "notes": "A 1-year External stream also exists for holders of a 60-ECTS computing qualification.",
+            "source": "https://www.universityofgalway.ie/courses/taught-postgraduate-courses/software-design-development.html"
+          },
+          "programme_url": "https://www.universityofgalway.ie/courses/taught-postgraduate-courses/software-design-development.html",
+          "source_url": "https://www.universityofgalway.ie/courses/taught-postgraduate-courses/software-design-development.html",
+          "last_checked": "2026-11-30"
+        }
+      ]
+    },
+    {
+      "id": "kth",
+      "name": "KTH Royal Institute of Technology",
+      "country": "Sweden",
+      "city": "Stockholm",
+      "type": null,
+      "website": "https://www.kth.se/en",
+      "selection_basis": "Established Swedish university with master's programmes in these fields.",
+      "access_notes": "Application fee SEK 900 (universityadmissions.se).",
+      "programmes": [
+        {
+          "id": "kth-msc-cs",
+          "name": "Computer Science (MSc)",
+          "fields": [
+            "software-engineering"
+          ],
+          "degree": "MSc",
+          "duration": null,
+          "language": "English",
+          "tuition": {
+            "amount": 385000,
+            "currency": "SEK",
+            "period": "total",
+            "applies_to": "non-EU/EEA/Swiss citizens",
+            "year": null,
+            "notes": "Full programme fee. The fee page states no academic year (last changed 2024).",
+            "source": "https://www.kth.se/en/studies/master/computer-science/fees-communication-systems-1.909945"
+          },
+          "intakes": [
+            {
+              "intake": "August 2027",
+              "deadline": "15 January 2027 (documents and application fee by 1 February 2027)",
+              "applies_to": null,
+              "source": "https://www.kth.se/en/studies/master/computer-science"
+            }
+          ],
+          "eligibility": {
+            "degree": "Bachelor's degree equivalent to a Swedish bachelor's degree",
+            "min_grade": null,
+            "ielts": 6.5,
+            "toefl": "TOEFL 4.5 (new 1–6 scale)",
+            "entrance_exam": null,
+            "notes": "Selection by merit rating. TOEFL 4.5 is on the 1–6 iBT scale used for results from 21 January 2026 (universityadmissions.se).",
+            "source": "https://www.kth.se/en/studies/master/admissions/entry-requirements-for-master-s-studies-1.6915"
+          },
+          "programme_url": "https://www.kth.se/en/studies/master/computer-science",
+          "source_url": "https://www.kth.se/en/studies/master/computer-science",
+          "last_checked": "2026-11-30"
+        },
+        {
+          "id": "kth-msc-ml",
+          "name": "Machine Learning (MSc)",
+          "fields": [
+            "ai-ml"
+          ],
+          "degree": "MSc",
+          "duration": null,
+          "language": "English",
+          "tuition": {
+            "amount": 385000,
+            "currency": "SEK",
+            "period": "total",
+            "applies_to": "non-EU/EEA/Swiss citizens",
+            "year": null,
+            "notes": "Full programme fee. The fee page states no academic year (last changed 2024).",
+            "source": "https://www.kth.se/en/studies/master/machine-learning/fees-machine-learning-1.909974"
+          },
+          "intakes": [
+            {
+              "intake": "August 2027",
+              "deadline": "15 January 2027 (documents and application fee by 1 February 2027)",
+              "applies_to": null,
+              "source": "https://www.kth.se/en/studies/master/machine-learning"
+            }
+          ],
+          "eligibility": {
+            "degree": "Bachelor's degree equivalent to a Swedish bachelor's degree",
+            "min_grade": null,
+            "ielts": 6.5,
+            "toefl": "TOEFL 4.5 (new 1–6 scale)",
+            "entrance_exam": null,
+            "notes": "Selection by merit rating. TOEFL 4.5 is on the 1–6 iBT scale used for results from 21 January 2026 (universityadmissions.se).",
+            "source": "https://www.kth.se/en/studies/master/admissions/entry-requirements-for-master-s-studies-1.6915"
+          },
+          "programme_url": "https://www.kth.se/en/studies/master/machine-learning",
+          "source_url": "https://www.kth.se/en/studies/master/machine-learning",
+          "last_checked": "2026-11-30"
+        },
+        {
+          "id": "kth-msc-cyber",
+          "name": "Cybersecurity (MSc)",
+          "fields": [
+            "cybersecurity"
+          ],
+          "degree": "MSc",
+          "duration": null,
+          "language": "English",
+          "tuition": {
+            "amount": 385000,
+            "currency": "SEK",
+            "period": "total",
+            "applies_to": "non-EU/EEA/Swiss citizens",
+            "year": null,
+            "notes": "Full programme fee. The fee page states no academic year (last changed 2024).",
+            "source": "https://www.kth.se/en/studies/master/cybersecurity/fees-and-scholarships-for-cybersecurity-1.1076014"
+          },
+          "intakes": [
+            {
+              "intake": "August 2027",
+              "deadline": "15 January 2027 (documents and application fee by 1 February 2027)",
+              "applies_to": null,
+              "source": "https://www.kth.se/en/studies/master/cybersecurity/msc-cybersecurity-1.1076022"
+            }
+          ],
+          "eligibility": {
+            "degree": "Bachelor's degree equivalent to a Swedish bachelor's degree",
+            "min_grade": null,
+            "ielts": 6.5,
+            "toefl": "TOEFL 4.5 (new 1–6 scale)",
+            "entrance_exam": null,
+            "notes": "Selection by merit rating. TOEFL 4.5 is on the 1–6 iBT scale used for results from 21 January 2026 (universityadmissions.se).",
+            "source": "https://www.kth.se/en/studies/master/admissions/entry-requirements-for-master-s-studies-1.6915"
+          },
+          "programme_url": "https://www.kth.se/en/studies/master/cybersecurity/msc-cybersecurity-1.1076022",
+          "source_url": "https://www.kth.se/en/studies/master/cybersecurity/msc-cybersecurity-1.1076022",
+          "last_checked": "2026-11-30"
+        },
+        {
+          "id": "kth-msc-embedded",
+          "name": "Embedded Systems (MSc)",
+          "fields": [
+            "iot-embedded"
+          ],
+          "degree": "MSc",
+          "duration": null,
+          "language": "English",
+          "tuition": {
+            "amount": 385000,
+            "currency": "SEK",
+            "period": "total",
+            "applies_to": "non-EU/EEA/Swiss citizens",
+            "year": null,
+            "notes": "Full programme fee. The fee page states no academic year (last changed 2024).",
+            "source": "https://www.kth.se/en/studies/master/embedded-systems/fees-embedded-systems-1.909958"
+          },
+          "intakes": [
+            {
+              "intake": "August 2027",
+              "deadline": "15 January 2027 (documents and application fee by 1 February 2027)",
+              "applies_to": null,
+              "source": "https://www.kth.se/en/studies/master/embedded-systems"
+            }
+          ],
+          "eligibility": {
+            "degree": "Bachelor's degree equivalent to a Swedish bachelor's degree",
+            "min_grade": null,
+            "ielts": 6.5,
+            "toefl": "TOEFL 4.5 (new 1–6 scale)",
+            "entrance_exam": null,
+            "notes": "Selection by merit rating. TOEFL 4.5 is on the 1–6 iBT scale used for results from 21 January 2026 (universityadmissions.se).",
+            "source": "https://www.kth.se/en/studies/master/admissions/entry-requirements-for-master-s-studies-1.6915"
+          },
+          "programme_url": "https://www.kth.se/en/studies/master/embedded-systems",
+          "source_url": "https://www.kth.se/en/studies/master/embedded-systems",
+          "last_checked": "2026-11-30"
+        }
+      ]
+    },
+    {
+      "id": "chalmers",
+      "name": "Chalmers University of Technology",
+      "country": "Sweden",
+      "city": "Gothenburg",
+      "type": null,
+      "website": "https://www.chalmers.se/en",
+      "selection_basis": "Established Swedish university with master's programmes in these fields.",
+      "access_notes": "Chalmers describes itself as a foundation university; public/private is not stated.",
+      "programmes": [
+        {
+          "id": "chalmers-msc-ai",
+          "name": "Artificial Intelligence (MSc)",
+          "fields": [
+            "ai-ml"
+          ],
+          "degree": "MSc",
+          "duration": "2 years",
+          "language": "English",
+          "tuition": {
+            "amount": 380000,
+            "currency": "SEK",
+            "period": "total",
+            "applies_to": "citizens outside the EU/EEA/Switzerland, unless exempt",
+            "year": "2027-28",
+            "notes": "SEK 95,000 per semester for a two-year master's. 2026/27: SEK 320,000.",
+            "source": "https://www.chalmers.se/en/education/application-and-admission/tuition-fees/"
+          },
+          "intakes": [
+            {
+              "intake": "Autumn 2027",
+              "deadline": "15 January 2027 (applications open 16 October 2026)",
+              "applies_to": null,
+              "source": "https://www.chalmers.se/en/education/find-masters-programme/artificial-intelligence-msc/"
+            }
+          ],
+          "eligibility": {
+            "degree": "Bachelor's in science, engineering or technology",
+            "min_grade": null,
+            "ielts": null,
+            "toefl": null,
+            "entrance_exam": null,
+            "notes": "Prerequisites: maths 30 cr, programming 6 cr, algorithms/data structures 6 cr, data science/AI/ML 6 cr. English proficiency per Chalmers' linked requirements; no scores on the programme page.",
+            "source": "https://www.chalmers.se/en/education/find-masters-programme/artificial-intelligence-msc/"
+          },
+          "programme_url": "https://www.chalmers.se/en/education/find-masters-programme/artificial-intelligence-msc/",
+          "source_url": "https://www.chalmers.se/en/education/find-masters-programme/artificial-intelligence-msc/",
+          "last_checked": "2026-11-30"
+        },
+        {
+          "id": "chalmers-msc-cs",
+          "name": "Computer Science (MSc)",
+          "fields": [
+            "software-engineering"
+          ],
+          "degree": "MSc",
+          "duration": "2 years",
+          "language": "English",
+          "tuition": {
+            "amount": 380000,
+            "currency": "SEK",
+            "period": "total",
+            "applies_to": "citizens outside the EU/EEA/Switzerland, unless exempt",
+            "year": "2027-28",
+            "notes": "SEK 95,000 per semester for a two-year master's. 2026/27: SEK 320,000.",
+            "source": "https://www.chalmers.se/en/education/application-and-admission/tuition-fees/"
+          },
+          "intakes": [
+            {
+              "intake": "Autumn 2027",
+              "deadline": "15 January 2027 (applications open 16 October 2026)",
+              "applies_to": null,
+              "source": "https://www.chalmers.se/en/education/find-masters-programme/computer-science-msc/"
+            }
+          ],
+          "eligibility": {
+            "degree": "Bachelor's in science, engineering or technology",
+            "min_grade": null,
+            "ielts": null,
+            "toefl": null,
+            "entrance_exam": null,
+            "notes": "Prerequisites include maths 18 cr and computer science/data science 18 cr with programming and algorithms. English proficiency per Chalmers' linked requirements; no scores on the programme page.",
+            "source": "https://www.chalmers.se/en/education/find-masters-programme/computer-science-msc/"
+          },
+          "programme_url": "https://www.chalmers.se/en/education/find-masters-programme/computer-science-msc/",
+          "source_url": "https://www.chalmers.se/en/education/find-masters-programme/computer-science-msc/",
+          "last_checked": "2026-11-30"
+        },
+        {
+          "id": "chalmers-msc-computing-systems",
+          "name": "Computing Systems (MSc)",
+          "fields": [
+            "cloud-devops"
+          ],
+          "degree": "MSc",
+          "duration": "2 years",
+          "language": "English",
+          "tuition": {
+            "amount": 380000,
+            "currency": "SEK",
+            "period": "total",
+            "applies_to": "citizens outside the EU/EEA/Switzerland, unless exempt",
+            "year": "2027-28",
+            "notes": "SEK 95,000 per semester for a two-year master's. 2026/27: SEK 320,000.",
+            "source": "https://www.chalmers.se/en/education/application-and-admission/tuition-fees/"
+          },
+          "intakes": [
+            {
+              "intake": "Autumn 2027",
+              "deadline": "15 January 2027 (applications open 16 October 2026)",
+              "applies_to": null,
+              "source": "https://www.chalmers.se/en/education/find-masters-programme/computing-systems-msc/"
+            }
+          ],
+          "eligibility": {
+            "degree": "Bachelor's in science, engineering or technology",
+            "min_grade": null,
+            "ielts": null,
+            "toefl": null,
+            "entrance_exam": null,
+            "notes": "Prerequisites include maths 18 cr and computer engineering/CS 18 cr with hardware and programming. English proficiency per Chalmers' linked requirements; no scores on the programme page.",
+            "source": "https://www.chalmers.se/en/education/find-masters-programme/computing-systems-msc/"
+          },
+          "programme_url": "https://www.chalmers.se/en/education/find-masters-programme/computing-systems-msc/",
+          "source_url": "https://www.chalmers.se/en/education/find-masters-programme/computing-systems-msc/",
+          "last_checked": "2026-11-30"
+        },
+        {
+          "id": "chalmers-msc-msds",
+          "name": "Mathematics, Statistics and Data Science (MSc)",
+          "fields": [
+            "data-science"
+          ],
+          "degree": "MSc",
+          "duration": "2 years",
+          "language": "English",
+          "tuition": {
+            "amount": 380000,
+            "currency": "SEK",
+            "period": "total",
+            "applies_to": "citizens outside the EU/EEA/Switzerland, unless exempt",
+            "year": "2027-28",
+            "notes": "SEK 95,000 per semester for a two-year master's. 2026/27: SEK 320,000.",
+            "source": "https://www.chalmers.se/en/education/application-and-admission/tuition-fees/"
+          },
+          "intakes": [
+            {
+              "intake": "Autumn 2027",
+              "deadline": "15 January 2027 (applications open 16 October 2026)",
+              "applies_to": null,
+              "source": "https://www.chalmers.se/en/education/find-masters-programme/mathematics-statistics-and-data-science-msc/"
+            }
+          ],
+          "eligibility": {
+            "degree": "Bachelor's in science, engineering or technology",
+            "min_grade": null,
+            "ielts": null,
+            "toefl": null,
+            "entrance_exam": null,
+            "notes": "Prerequisites: maths 37.5 cr (linear algebra, multivariable analysis, statistics) and programming. English proficiency per Chalmers' linked requirements; no scores on the programme page.",
+            "source": "https://www.chalmers.se/en/education/find-masters-programme/mathematics-statistics-and-data-science-msc/"
+          },
+          "programme_url": "https://www.chalmers.se/en/education/find-masters-programme/mathematics-statistics-and-data-science-msc/",
+          "source_url": "https://www.chalmers.se/en/education/find-masters-programme/mathematics-statistics-and-data-science-msc/",
+          "last_checked": "2026-11-30"
+        }
+      ]
+    },
+    {
+      "id": "uppsala-university",
+      "name": "Uppsala University",
+      "country": "Sweden",
+      "city": "Uppsala",
+      "type": null,
+      "website": "https://www.uu.se/en",
+      "selection_basis": "Established Swedish university with master's programmes in these fields.",
+      "access_notes": null,
+      "programmes": [
+        {
+          "id": "uu-msc-cs",
+          "name": "Master's Programme in Computer Science",
+          "fields": [
+            "software-engineering"
+          ],
+          "degree": "MSc",
+          "duration": "120 credits (30 Aug 2027 – 3 Jun 2029)",
+          "language": "English",
+          "tuition": {
+            "amount": 300000,
+            "currency": "SEK",
+            "period": "total",
+            "applies_to": "non-EU/EEA/Swiss citizens",
+            "year": null,
+            "notes": "First instalment SEK 75,000. Listed under Autumn 2027.",
+            "source": "https://www.uu.se/en/study/programme/masters-programme-computer-science"
+          },
+          "intakes": [
+            {
+              "intake": "Autumn 2027",
+              "deadline": "15 January 2027",
+              "applies_to": null,
+              "source": "https://www.uu.se/en/study/programme/masters-programme-computer-science"
+            }
+          ],
+          "eligibility": {
+            "degree": "Bachelor's equivalent to a Swedish kandidatexamen, with 90 cr computer science and 30 cr mathematics",
+            "min_grade": null,
+            "ielts": null,
+            "toefl": null,
+            "entrance_exam": null,
+            "notes": "English equivalent to Swedish upper-secondary English 6; no test scores on the page. Selection by overall appraisal and statement of purpose.",
+            "source": "https://www.uu.se/en/study/programme/masters-programme-computer-science"
+          },
+          "programme_url": "https://www.uu.se/en/study/programme/masters-programme-computer-science",
+          "source_url": "https://www.uu.se/en/study/programme/masters-programme-computer-science",
+          "last_checked": "2026-11-30"
+        },
+        {
+          "id": "uu-msc-ds-mls",
+          "name": "Data Science – Machine Learning and Statistics",
+          "fields": [
+            "data-science",
+            "ai-ml"
+          ],
+          "degree": "MSc",
+          "duration": "120 credits (30 Aug 2027 – 3 Jun 2029)",
+          "language": "English",
+          "tuition": {
+            "amount": 300000,
+            "currency": "SEK",
+            "period": "total",
+            "applies_to": "non-EU/EEA/Swiss citizens",
+            "year": null,
+            "notes": "First instalment SEK 75,000. Listed under Autumn 2027.",
+            "source": "https://www.uu.se/en/study/programme/masters-programme-data-science-machine-learning-and-statistics"
+          },
+          "intakes": [
+            {
+              "intake": "Autumn 2027",
+              "deadline": "15 January 2027",
+              "applies_to": null,
+              "source": "https://www.uu.se/en/study/programme/masters-programme-data-science-machine-learning-and-statistics"
+            }
+          ],
+          "eligibility": {
+            "degree": "Bachelor's equivalent to a Swedish kandidatexamen, with 80 cr computer science and mathematics",
+            "min_grade": null,
+            "ielts": null,
+            "toefl": null,
+            "entrance_exam": null,
+            "notes": "English equivalent to Swedish upper-secondary English 6; no test scores on the page. Selection by appraisal, CV and statement of purpose.",
+            "source": "https://www.uu.se/en/study/programme/masters-programme-data-science-machine-learning-and-statistics"
+          },
+          "programme_url": "https://www.uu.se/en/study/programme/masters-programme-data-science-machine-learning-and-statistics",
+          "source_url": "https://www.uu.se/en/study/programme/masters-programme-data-science-machine-learning-and-statistics",
+          "last_checked": "2026-11-30"
+        },
+        {
+          "id": "uu-msc-embedded",
+          "name": "Master's Programme in Embedded Systems",
+          "fields": [
+            "iot-embedded"
+          ],
+          "degree": "MSc",
+          "duration": "120 credits (30 Aug 2027 – 3 Jun 2029)",
+          "language": "English",
+          "tuition": {
+            "amount": 300000,
+            "currency": "SEK",
+            "period": "total",
+            "applies_to": "non-EU/EEA/Swiss citizens",
+            "year": null,
+            "notes": "First instalment SEK 75,000. Listed under Autumn 2027.",
+            "source": "https://www.uu.se/en/study/programme/masters-programme-embedded-systems"
+          },
+          "intakes": [
+            {
+              "intake": "Autumn 2027",
+              "deadline": "15 January 2027",
+              "applies_to": null,
+              "source": "https://www.uu.se/en/study/programme/masters-programme-embedded-systems"
+            }
+          ],
+          "eligibility": {
+            "degree": "Bachelor's equivalent to a Swedish kandidatexamen in engineering, mathematics or computer science",
+            "min_grade": null,
+            "ielts": null,
+            "toefl": null,
+            "entrance_exam": null,
+            "notes": "English equivalent to Swedish upper-secondary English 6; no test scores on the page. Also 20 cr mathematics and 30 cr computer science.",
+            "source": "https://www.uu.se/en/study/programme/masters-programme-embedded-systems"
+          },
+          "programme_url": "https://www.uu.se/en/study/programme/masters-programme-embedded-systems",
+          "source_url": "https://www.uu.se/en/study/programme/masters-programme-embedded-systems",
+          "last_checked": "2026-11-30"
+        }
+      ]
+    },
+    {
+      "id": "lund-university",
+      "name": "Lund University",
+      "country": "Sweden",
+      "city": "Lund",
+      "type": null,
+      "website": "https://www.lunduniversity.lu.se/",
+      "selection_basis": "Established Swedish university with master's programmes in these fields.",
+      "access_notes": "Only the Engineering and technology listing was checked.",
+      "programmes": [
+        {
+          "id": "lu-ml-systems-control",
+          "name": "Machine Learning, Systems and Control",
+          "fields": [
+            "ai-ml"
+          ],
+          "degree": "Master's programme",
+          "duration": "2 years, 120 credits",
+          "language": "English",
+          "tuition": {
+            "amount": 370000,
+            "currency": "SEK",
+            "period": "total",
+            "applies_to": "non-EU/EEA citizens",
+            "year": null,
+            "notes": "First payment SEK 92,500. Listed under Autumn 2027.",
+            "source": "https://www.lunduniversity.lu.se/study/machine-learning-systems-and-control-masters-programme-TAMSR"
+          },
+          "intakes": [
+            {
+              "intake": "Autumn 2027 (starts 30 August 2027)",
+              "deadline": "15 January",
+              "applies_to": null,
+              "source": "https://www.lunduniversity.lu.se/study/machine-learning-systems-and-control-masters-programme-TAMSR"
+            }
+          ],
+          "eligibility": {
+            "degree": "STEM bachelor's with 30 cr maths, statistics, programming and control engineering",
+            "min_grade": null,
+            "ielts": null,
+            "toefl": null,
+            "entrance_exam": null,
+            "notes": "English 6; no test scores on the page. Selection on qualifications and a statement of purpose.",
+            "source": "https://www.lunduniversity.lu.se/study/machine-learning-systems-and-control-masters-programme-TAMSR"
+          },
+          "programme_url": "https://www.lunduniversity.lu.se/study/machine-learning-systems-and-control-masters-programme-TAMSR",
+          "source_url": "https://www.lunduniversity.lu.se/study/machine-learning-systems-and-control-masters-programme-TAMSR",
+          "last_checked": "2026-11-30"
+        },
+        {
+          "id": "lu-embedded-electronics",
+          "name": "Embedded Electronics Engineering",
+          "fields": [
+            "iot-embedded"
+          ],
+          "degree": "Master's programme",
+          "duration": "2 years, 120 credits",
+          "language": "English",
+          "tuition": {
+            "amount": 370000,
+            "currency": "SEK",
+            "period": "total",
+            "applies_to": "non-EU/EEA citizens",
+            "year": null,
+            "notes": "First payment SEK 92,500. Listed under Autumn 2027.",
+            "source": "https://www.lunduniversity.lu.se/study/embedded-electronics-engineering-masters-programme-TAEEE"
+          },
+          "intakes": [
+            {
+              "intake": "Autumn 2027 (starts 30 August 2027)",
+              "deadline": "15 January",
+              "applies_to": null,
+              "source": "https://www.lunduniversity.lu.se/study/embedded-electronics-engineering-masters-programme-TAEEE"
+            }
+          ],
+          "eligibility": {
+            "degree": "Bachelor's in electrical engineering, computer science or equivalent, with maths, circuits/electronics and VHDL/Verilog",
+            "min_grade": null,
+            "ielts": null,
+            "toefl": null,
+            "entrance_exam": null,
+            "notes": "English 6 / English Level 2; no test scores on the page.",
+            "source": "https://www.lunduniversity.lu.se/study/embedded-electronics-engineering-masters-programme-TAEEE"
+          },
+          "programme_url": "https://www.lunduniversity.lu.se/study/embedded-electronics-engineering-masters-programme-TAEEE",
+          "source_url": "https://www.lunduniversity.lu.se/study/embedded-electronics-engineering-masters-programme-TAEEE",
+          "last_checked": "2026-11-30"
+        }
+      ]
+    }
+  ]
+}

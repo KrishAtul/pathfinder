@@ -16,8 +16,8 @@ with a:
     card("Explore fields", "Skills, demand, pay and the road in, for each field.",
          icon_name="compass", href="explore", footer="Explore")
 with b:
-    card("Compare paths", "A job now or a master's first, side by side.",
-         icon_name="route", href="compare", footer="Compare")
+    card("Careers", "Roles, skills, pay and the road to them.",
+         icon_name="briefcase", href="careers", footer="Careers")
 c, d = st.columns(2, gap="medium")
 with c:
     card("Find programmes", "Master's programmes with fees, deadlines and sources.",

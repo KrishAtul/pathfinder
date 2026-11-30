@@ -31,7 +31,7 @@ Usage
 -----
     from core import agent
 
-    profile = agent.Profile(interests=["AI / Machine Learning"], cgpa=8.1, goal="Study further (master's)")
+    profile = agent.Profile(interests=["AI/Machine Learning"], cgpa=8.1, goal="Study further (master's)")
     stream = agent.ask("Which AI master's could I apply to?", history=[], profile=profile)
     for chunk in stream:          # text as it arrives
         print(chunk, end="")
@@ -55,8 +55,8 @@ from google import genai
 from google.genai import errors as genai_errors
 from google.genai import types as genai_types
 
-from core import data
-from core.queries import format_duration, format_fee, format_lpa_range
+from core import data, programmes
+from core.queries import format_lpa_range, format_tuition, job_zone_label, trend_label
 
 ROOT = Path(__file__).resolve().parent.parent
 load_dotenv(ROOT / ".env")  # makes GEMINI_API_KEY available; does not override a real env var
@@ -169,8 +169,15 @@ class Doc:
         return f"[{number}] {self.title}\n{self.text}"
 
 
+def _known_text(value, fmt) -> str:
+    """fmt(value), or 'not confirmed' when the value is missing (None or NaN)."""
+    if value is None or value != value:
+        return "not confirmed"
+    return fmt(value)
+
+
 def _source_line(name: str, verified: int) -> str:
-    status = "verified against the publisher" if verified else "unverified estimate"
+    status = "verified against the publisher" if verified else "unverified: some figures are estimates or missing"
     return f"Source: {name} ({status})."
 
 
@@ -178,7 +185,10 @@ def build_documents() -> list[Doc]:
     """Turn every field, programme and career path in SQLite into a Doc."""
     docs: list[Doc] = []
 
-    for f in data.load_fields().to_dict("records"):
+    fields = data.load_fields()
+    for f in fields.to_dict("records"):
+        pay = format_lpa_range(f["salary_min_lpa"], f["salary_max_lpa"], missing="")
+        trend, zone = trend_label(f["demand_trend"]), job_zone_label(f["difficulty"])
         docs.append(Doc(
             id=f"field:{f['slug']}", title=f"Field: {f['name']}",
             source=f.get("source_url") or f"pathfinder://fields/{f['slug']}",
@@ -186,35 +196,47 @@ def build_documents() -> list[Doc]:
             lines=[
                 f"Field: {f['name']}.",
                 f"Summary: {f['summary']}",
-                f"Key skills: {', '.join(f['key_skills'])}.",
-                f"Early-career pay in India: {format_lpa_range(f['salary_min_lpa'], f['salary_max_lpa'])} (lakh rupees per year).",
-                f"Hiring demand trend: {f['demand_trend']}.",
-                f"Difficulty of getting a first job: {f['difficulty']} out of 5.",
+                f"Technologies used on the job: {', '.join(f['key_skills'])}.",
+                (f"Early-career pay in India: {pay} (lakh rupees per year)." if pay else
+                 "Early-career pay in India: not in Pathfinder's data (no published source yet)."),
+                (f"Job outlook (O*NET, United States): {trend.lower()}." if trend else
+                 "Job outlook: not in Pathfinder's data."),
+                (f"Preparation needed: {zone.lower()} (O*NET Job Zone {int(f['difficulty'])} of 5)." if zone else
+                 "Preparation needed: not in Pathfinder's data."),
+                f"Learning roadmap: {f['roadmap_url'] or 'none listed'}.",
                 _source_line(f["source_name"], f["source_verified"]),
             ],
         ))
 
-    for p in data.load_programs().to_dict("records"):
-        lines = [
-            f"Programme: {p['program']} at {p['university']}, {p['country']}.",
-            f"Field: {p['field_name']}. Degree: {p['degree']}.",
-            f"Tuition: {format_fee(p['fee_amount'], p['fee_currency'], p['fee_period'])} "
-            f"({p['fee_currency']}, for {p['fee_year']}).",
-            f"Eligibility: {p['eligibility']}",
-            f"Application deadline: {p['deadline_typical']}.",
-        ]
-        duration = format_duration(p["duration_months"])
-        if duration != "—":
-            lines.append(f"Duration: {duration}.")
-        if p["intake"]:
-            lines.append(f"Intake: {p['intake']}.")
-        lines.append(_source_line(p["source_name"], p["source_verified"]))
-        docs.append(Doc(
-            id=f"program:{p['slug']}", title=f"{p['program']}, {p['university']}",
-            source=p.get("source_url") or f"pathfinder://programs/{p['slug']}",
-            source_name=p["source_name"], verified=bool(p["source_verified"]), lines=lines,
-            field_slug=p["field_slug"],
-        ))
+    field_names = dict(zip(fields["slug"], fields["name"]))
+    for u in programmes.load(field_slugs=set(field_names))["universities"]:
+        for p in u["programmes"]:
+            t, e = p["tuition"], p["eligibility"]
+            unknown = "not confirmed (check the official page)"
+            deadlines = "; ".join(
+                f"{i['intake']}: {i['deadline'] or unknown}" for i in p["intakes"]) or unknown
+            english = ", ".join(x for x in (f"IELTS {e['ielts']:g}" if e["ielts"] else "", e["toefl"] or "") if x)
+            lines = [
+                f"Programme: {p['name']} at {u['name']}, {u['city'] or 'city not stated'}, {u['country']}.",
+                f"Fields: {', '.join(field_names[f] for f in p['fields'])}. Degree: {p['degree']}.",
+                f"Duration: {p['duration'] or unknown}. Language: {p['language'] or unknown}.",
+                f"Tuition: {format_tuition(t) or unknown}"
+                + (f" ({t['applies_to']})" if t["applies_to"] else "") + "."
+                + (f" Note: {t['notes']}" if t["notes"] else ""),
+                f"Intakes and deadlines: {deadlines}.",
+                f"Eligibility: degree: {e['degree'] or unknown}; minimum grade: {e['min_grade'] or unknown}; "
+                f"English test: {english or unknown}; entrance exam: {e['entrance_exam'] or 'none stated'}."
+                + (f" Note: {e['notes']}" if e["notes"] else ""),
+                f"Official page: {p['programme_url']} (last checked {p['last_checked']}).",
+                f"Source: {u['name']} official website ("
+                + ("key facts confirmed" if programmes.is_verified(p)
+                   else f"unverified: {', '.join(programmes.missing_facts(p))} not confirmed") + ").",
+            ]
+            docs.append(Doc(
+                id=f"program:{p['id']}", title=f"{p['name']}, {u['name']}",
+                source=p["programme_url"], source_name=f"{u['name']} (official site)",
+                verified=programmes.is_verified(p), lines=lines, field_slug=p["fields"][0],
+            ))
 
     for c in data.load_career_paths().to_dict("records"):
         route = "Start working (job)" if c["path_type"] == "job" else "Higher studies first"
@@ -227,8 +249,8 @@ def build_documents() -> list[Doc]:
                 f"Summary: {c['summary']}",
                 f"Entry requirements: {c['entry_requirements']}",
                 f"Typical progression: {' then '.join(c['stages'])}.",
-                f"Typical years to senior level: {c['years_to_senior']}.",
-                f"Pay range in India: {format_lpa_range(c['salary_min_lpa'], c['salary_max_lpa'])} (lakh rupees per year).",
+                f"Typical years to senior level: {_known_text(c['years_to_senior'], lambda v: f'{v:g}')}.",
+                f"Pay range in India: {_known_text(c['salary_min_lpa'], lambda _: format_lpa_range(c['salary_min_lpa'], c['salary_max_lpa']) + ' (lakh rupees per year)')}.",
                 _source_line(c["source_name"], c["source_verified"]),
             ],
         ))

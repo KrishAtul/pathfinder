@@ -11,28 +11,42 @@ Tables
 ------
 sources        Where each record came from, and whether it has been verified.
 fields         Career fields (AI/ML, Cybersecurity, ...): summary, salary
-               range, demand trend, difficulty.
+               range, demand trend, difficulty, roadmap link.
 field_skills   The key skills for each field, in display order.
 field_demand   A yearly demand index per field (2020 = 100), for trend charts.
-programs       Higher-studies programmes: university, country, fees,
-               eligibility, typical deadline.
 career_paths   Routes into each field, marked ``job`` or ``higher_studies``.
 
-Every row in fields, programs and career_paths has a required ``source_id``
-pointing at ``sources``. ``verified = 1`` means the key figures (for a
-programme: fee and deadline) were confirmed on the publisher's own page on
-``recorded_on``; the source's ``notes`` say exactly what was checked and
-what wasn't. ``verified = 0`` means some figures are still estimates; the UI
-should label them so students know. Fees also carry ``fee_year``, because
-the confirmed fee is often for an earlier year than the next intake.
+Master's programmes are NOT in SQLite: ``data/programmes.json`` is their
+single source of truth, read and validated by :mod:`core.programmes`.
+:func:`build_database` validates it too (including its field slugs), so a
+bad edit fails the rebuild. :func:`load_programs` returns it as a flat table.
+
+Every row in fields and career_paths has a required ``source_id`` pointing
+at ``sources``. ``verified = 1`` means the key figures were confirmed on the
+publisher's own page on ``recorded_on``; the source's ``notes`` say exactly
+what was checked and what wasn't. ``verified = 0`` means some figures are
+estimates or missing; the UI labels them so students know.
+
+What the field columns mean
+---------------------------
+Each field cites one source, normally its closest O*NET occupation. Columns
+are left blank (NULL) when no source supports them; such a field's source is
+marked ``verified = 0``.
+
+``demand_trend``   O*NET's job outlook for the occupation (United States).
+                   "Bright" / "grow rapidly" is stored as ``rising``.
+``difficulty``     O*NET Job Zone, 1-5: how much preparation the occupation
+                   needs (3 medium, 4 considerable, 5 extensive).
+``key_skills``     Technologies O*NET lists for the occupation.
+``roadmap_url``    The matching roadmap.sh roadmap, if one exists.
+``salary_*_lpa``   Only from a published India salary source; blank otherwise.
 
 Units
 -----
 Salaries are early-career annual pay in India, in lakh rupees per annum
-(LPA): ``salary_min_lpa`` / ``salary_max_lpa``. Programme fees are stored as
-published, in their own currency (``fee_currency``) and per ``fee_period``
-(year, semester or total); they are not converted, because exchange rates
-change.
+(LPA): ``salary_min_lpa`` / ``salary_max_lpa``. Programme fees (in
+programmes.json) are stored as published, in their own currency and per
+year, semester or total; they are never converted.
 
 Typical use
 -----------
@@ -41,9 +55,9 @@ Typical use
     data.ensure_database()                 # build from CSVs if missing
     fields = data.load_fields()            # pandas DataFrame
     ai = data.get_field("ai-ml")           # dict, with key_skills as a list
-    progs = data.load_programs(field="ai-ml", country="Germany")
+    progs = data.load_programs(field="ai-ml", country="Germany")   # from programmes.json
 
-Rebuild the database after editing a CSV:
+Rebuild after editing a CSV or programmes.json:
 
     python -m core.data
 """
@@ -59,6 +73,8 @@ from typing import Any
 
 import pandas as pd
 
+from core import careers, programmes
+
 # ---------------------------------------------------------------------------
 # Paths
 # ---------------------------------------------------------------------------
@@ -68,7 +84,7 @@ SEED_DIR = DATA_DIR                     # where the seed CSVs live
 SQLITE_PATH = DATA_DIR / "pathfinder.db"
 CHROMA_DIR = DATA_DIR / "chroma"
 
-SCHEMA_VERSION = 3  # v2: programs.fee_year; v3: field_demand
+SCHEMA_VERSION = 5  # v3: field_demand; v4: optional field figures, roadmap_url; v5: programmes moved to JSON
 
 # ---------------------------------------------------------------------------
 # Schema
@@ -90,11 +106,13 @@ CREATE TABLE IF NOT EXISTS fields (
     slug            TEXT NOT NULL UNIQUE,
     name            TEXT NOT NULL,
     summary         TEXT NOT NULL,
-    salary_min_lpa  REAL NOT NULL CHECK (salary_min_lpa >= 0),
-    salary_max_lpa  REAL NOT NULL CHECK (salary_max_lpa >= salary_min_lpa),
-    demand_trend    TEXT NOT NULL CHECK (demand_trend IN ('rising', 'stable', 'declining')),
-    difficulty      INTEGER NOT NULL CHECK (difficulty BETWEEN 1 AND 5),
-    source_id       TEXT NOT NULL REFERENCES sources(id)
+    salary_min_lpa  REAL CHECK (salary_min_lpa >= 0),          -- NULL: no published source
+    salary_max_lpa  REAL CHECK (salary_max_lpa >= salary_min_lpa),
+    demand_trend    TEXT CHECK (demand_trend IN ('rising', 'stable', 'declining')),
+    difficulty      INTEGER CHECK (difficulty BETWEEN 1 AND 5),  -- O*NET Job Zone
+    roadmap_url     TEXT,
+    source_id       TEXT NOT NULL REFERENCES sources(id),
+    CHECK ((salary_min_lpa IS NULL) = (salary_max_lpa IS NULL))
 );
 
 CREATE TABLE IF NOT EXISTS field_skills (
@@ -112,25 +130,6 @@ CREATE TABLE IF NOT EXISTS field_demand (
     PRIMARY KEY (field_id, year)
 );
 
-CREATE TABLE IF NOT EXISTS programs (
-    id                INTEGER PRIMARY KEY,
-    slug              TEXT NOT NULL UNIQUE,
-    field_id          INTEGER NOT NULL REFERENCES fields(id),
-    university        TEXT NOT NULL,
-    program           TEXT NOT NULL,
-    degree            TEXT NOT NULL,                -- MS, MSc, M.Tech, ...
-    country           TEXT NOT NULL,
-    duration_months   INTEGER CHECK (duration_months > 0),
-    fee_amount        REAL CHECK (fee_amount >= 0),
-    fee_currency      TEXT CHECK (length(fee_currency) = 3),   -- ISO 4217
-    fee_period        TEXT CHECK (fee_period IN ('year', 'semester', 'total')),
-    fee_year          TEXT,                         -- academic year the fee applies to, e.g. '2027-28'
-    eligibility       TEXT NOT NULL,
-    deadline_typical  TEXT NOT NULL,                -- free text: dates shift yearly
-    intake            TEXT,
-    source_id         TEXT NOT NULL REFERENCES sources(id)
-);
-
 CREATE TABLE IF NOT EXISTS career_paths (
     id                  INTEGER PRIMARY KEY,
     slug                TEXT NOT NULL UNIQUE,
@@ -146,13 +145,11 @@ CREATE TABLE IF NOT EXISTS career_paths (
     source_id           TEXT NOT NULL REFERENCES sources(id)
 );
 
-CREATE INDEX IF NOT EXISTS idx_programs_field   ON programs(field_id);
-CREATE INDEX IF NOT EXISTS idx_programs_country ON programs(country);
 CREATE INDEX IF NOT EXISTS idx_paths_field      ON career_paths(field_id);
 """
 
 # Child tables first, so deletes respect foreign keys.
-_SEED_TABLES = ["career_paths", "programs", "field_demand", "field_skills", "fields", "sources"]
+_SEED_TABLES = ["career_paths", "field_demand", "field_skills", "fields", "sources"]
 
 
 class SeedError(ValueError):
@@ -233,6 +230,11 @@ def _iso_date(v: str) -> str:
     return date.fromisoformat(_text(v)).isoformat()
 
 
+def _opt_choice(*allowed: str) -> Callable[[str], str | None]:
+    check = _choice(*allowed)
+    return lambda v: check(v) if v.strip() else None
+
+
 def _choice(*allowed: str) -> Callable[[str], str]:
     def check(v: str) -> str:
         v = _text(v)
@@ -257,20 +259,12 @@ _CSV_SPECS: dict[str, dict[str, Callable[[str], Any]]] = {
     },
     "fields.csv": {
         "slug": _text, "name": _text, "summary": _text, "key_skills": _skills,
-        "salary_min_lpa": _float, "salary_max_lpa": _float,
-        "demand_trend": _choice("rising", "stable", "declining"),
-        "difficulty": _int, "source_id": _text,
+        "salary_min_lpa": _opt_float, "salary_max_lpa": _opt_float,
+        "demand_trend": _opt_choice("rising", "stable", "declining"),
+        "difficulty": _opt_int, "roadmap_url": _opt_text, "source_id": _text,
     },
     "field_demand.csv": {
         "field_slug": _text, "year": _int, "demand_index": _float, "source_id": _text,
-    },
-    "programs.csv": {
-        "slug": _text, "field_slug": _text, "university": _text, "program": _text,
-        "degree": _text, "country": _text, "duration_months": _opt_int,
-        "fee_amount": _opt_float, "fee_currency": _opt_text,
-        "fee_period": _choice("year", "semester", "total"), "fee_year": _opt_text,
-        "eligibility": _text, "deadline_typical": _text, "intake": _opt_text,
-        "source_id": _text,
     },
     "career_paths.csv": {
         "slug": _text, "field_slug": _text, "title": _text,
@@ -328,15 +322,19 @@ def seed_from_csv(conn: sqlite3.Connection, seed_dir: Path | str = SEED_DIR) -> 
     """
     sources = read_seed_csv("sources.csv", seed_dir)
     fields = read_seed_csv("fields.csv", seed_dir)
-    programs = read_seed_csv("programs.csv", seed_dir)
     paths = read_seed_csv("career_paths.csv", seed_dir)
     demand = read_seed_csv("field_demand.csv", seed_dir)
+
+    for i, f in enumerate(fields, start=2):
+        if (f["salary_min_lpa"] is None) != (f["salary_max_lpa"] is None):
+            raise SeedError(f"fields.csv row {i} ('{f['slug']}'): give both salary_min_lpa and "
+                            "salary_max_lpa, or leave both blank")
 
     # Every record must cite a known source; name the offender rather than
     # relying on SQLite's generic "FOREIGN KEY constraint failed".
     source_ids = {s["id"] for s in sources}
-    for file, rows in (("fields.csv", fields), ("programs.csv", programs),
-                       ("career_paths.csv", paths), ("field_demand.csv", demand)):
+    for file, rows in (("fields.csv", fields), ("career_paths.csv", paths),
+                       ("field_demand.csv", demand)):
         for r in rows:
             if r["source_id"] not in source_ids:
                 label = r.get("slug") or f"{r['field_slug']} {r['year']}"
@@ -359,8 +357,9 @@ def seed_from_csv(conn: sqlite3.Connection, seed_dir: Path | str = SEED_DIR) -> 
             for f in fields:
                 cur = conn.execute(
                     "INSERT INTO fields (slug, name, summary, salary_min_lpa, salary_max_lpa, "
-                    "demand_trend, difficulty, source_id) VALUES (:slug, :name, :summary, "
-                    ":salary_min_lpa, :salary_max_lpa, :demand_trend, :difficulty, :source_id)",
+                    "demand_trend, difficulty, roadmap_url, source_id) VALUES (:slug, :name, :summary, "
+                    ":salary_min_lpa, :salary_max_lpa, :demand_trend, :difficulty, :roadmap_url, "
+                    ":source_id)",
                     f,
                 )
                 field_ids[f["slug"]] = cur.lastrowid
@@ -386,14 +385,6 @@ def seed_from_csv(conn: sqlite3.Connection, seed_dir: Path | str = SEED_DIR) -> 
             )
 
             conn.executemany(
-                "INSERT INTO programs (slug, field_id, university, program, degree, country, "
-                "duration_months, fee_amount, fee_currency, fee_period, fee_year, eligibility, "
-                "deadline_typical, intake, source_id) VALUES (:slug, :field_id, :university, "
-                ":program, :degree, :country, :duration_months, :fee_amount, :fee_currency, "
-                ":fee_period, :fee_year, :eligibility, :deadline_typical, :intake, :source_id)",
-                with_field_id(programs, "programs.csv"),
-            )
-            conn.executemany(
                 "INSERT INTO career_paths (slug, field_id, title, path_type, summary, "
                 "entry_requirements, progression, years_to_senior, salary_min_lpa, "
                 "salary_max_lpa, source_id) VALUES (:slug, :field_id, :title, :path_type, "
@@ -407,7 +398,7 @@ def seed_from_csv(conn: sqlite3.Connection, seed_dir: Path | str = SEED_DIR) -> 
 
     return {
         "sources": len(sources), "fields": len(fields), "field_skills": skill_count,
-        "field_demand": len(demand), "programs": len(programs), "career_paths": len(paths),
+        "field_demand": len(demand), "career_paths": len(paths),
     }
 
 
@@ -418,7 +409,9 @@ def build_database(path: Path | str = SQLITE_PATH, seed_dir: Path | str = SEED_D
     seeding succeeds, so a bad CSV never leaves a half-built or empty
     database, and schema changes (new columns) apply cleanly.
 
-    Returns row counts per table. Use this after editing any CSV.
+    Also validates ``data/programmes.json`` against the fields, so a bad edit
+    there fails the rebuild too. Returns row counts per table (plus
+    programme counts). Use this after editing any CSV or programmes.json.
     """
     path = Path(path)
     tmp = path.with_name(path.name + ".building")
@@ -426,9 +419,21 @@ def build_database(path: Path | str = SQLITE_PATH, seed_dir: Path | str = SEED_D
     try:
         with connection(tmp) as conn:
             counts = seed_from_csv(conn, seed_dir)
+        slugs = {r["slug"] for r in read_seed_csv("fields.csv", seed_dir)}
+        try:
+            doc = programmes.load(Path(seed_dir) / "programmes.json", field_slugs=slugs)
+        except programmes.ProgrammeDataError as e:
+            raise SeedError(str(e)) from None
+        try:
+            careers_doc = careers.load(Path(seed_dir) / "careers.json", field_slugs=slugs)
+        except careers.CareerDataError as e:
+            raise SeedError(str(e)) from None
         tmp.replace(path)  # atomic on the same filesystem
     finally:
         tmp.unlink(missing_ok=True)
+    counts["universities"] = len(doc["universities"])
+    counts["programmes"] = sum(len(u["programmes"]) for u in doc["universities"])
+    counts["career_roles"] = len(careers_doc["roles"])
     return counts
 
 
@@ -457,7 +462,8 @@ def ensure_database(path: Path | str = SQLITE_PATH, seed_dir: Path | str = SEED_
 # Loaders (read API used by pages and the agent)
 # ---------------------------------------------------------------------------
 
-_SOURCE_COLS = "s.name AS source_name, s.url AS source_url, s.verified AS source_verified"
+_SOURCE_COLS = ("s.name AS source_name, s.url AS source_url, s.verified AS source_verified, "
+                "s.recorded_on AS source_recorded_on")
 
 
 def _query(sql: str, params: dict | tuple = (), path: Path | str = SQLITE_PATH) -> pd.DataFrame:
@@ -480,16 +486,21 @@ def load_fields(path: Path | str = SQLITE_PATH) -> pd.DataFrame:
     """All career fields, one row each, sorted by name.
 
     Columns: id, slug, name, summary, key_skills (list of str, in order),
-    salary_min_lpa, salary_max_lpa, demand_trend, difficulty (1-5),
-    source_id, source_name, source_url, source_verified (0/1).
+    salary_min_lpa, salary_max_lpa, demand_trend, difficulty (O*NET Job
+    Zone, 1-5), roadmap_url, source_id, source_name, source_url,
+    source_verified (0/1), source_recorded_on, source_notes. Salary, trend,
+    difficulty and roadmap_url may be missing (NaN/None) when unsourced.
     """
     df = _query(
-        f"SELECT f.*, {_SOURCE_COLS} FROM fields f "
+        f"SELECT f.*, {_SOURCE_COLS}, s.notes AS source_notes FROM fields f "
         "JOIN sources s ON s.id = f.source_id ORDER BY f.name",
         path=path,
     )
     skills = _skills_by_field(path)
     df.insert(4, "key_skills", df["id"].map(lambda i: skills.get(i, [])))
+    # Optional text columns: None (not NaN) when blank, so `if f["roadmap_url"]:` works.
+    for col in ("roadmap_url", "demand_trend", "source_url", "source_notes"):
+        df[col] = df[col].astype(object).where(df[col].notna(), None)
     return df
 
 
@@ -505,23 +516,19 @@ def load_programs(
     country: str | None = None,
     path: Path | str = SQLITE_PATH,
 ) -> pd.DataFrame:
-    """Higher-studies programmes, optionally filtered by field slug and/or country.
+    """Master's programmes from programmes.json as a flat table, optionally filtered.
 
-    Columns: id, slug, field_slug, field_name, university, program, degree,
-    country, duration_months, fee_amount, fee_currency, fee_period,
-    fee_year, eligibility, deadline_typical, intake, source_id, source_name,
-    source_url, source_verified. Sorted by field, then country, then university.
+    One row per (programme, field), so counting rows per ``field_slug`` gives
+    programmes per field. Columns are those of :func:`core.programmes.flat_table`.
+    ``path`` is the SQLite file used for field names.
     """
-    sql = (
-        "SELECT p.id, p.slug, f.slug AS field_slug, f.name AS field_name, p.university, "
-        "p.program, p.degree, p.country, p.duration_months, p.fee_amount, p.fee_currency, "
-        "p.fee_period, p.fee_year, p.eligibility, p.deadline_typical, p.intake, p.source_id, "
-        f"{_SOURCE_COLS} FROM programs p "
-        "JOIN fields f ON f.id = p.field_id JOIN sources s ON s.id = p.source_id "
-        "WHERE (:field IS NULL OR f.slug = :field) AND (:country IS NULL OR p.country = :country) "
-        "ORDER BY f.name, p.country, p.university"
-    )
-    return _query(sql, {"field": field, "country": country}, path)
+    names = dict(_query("SELECT slug, name FROM fields", path=path).itertuples(index=False))
+    df = programmes.flat_table(programmes.load(field_slugs=set(names)), names)
+    if field:
+        df = df[df["field_slug"] == field]
+    if country:
+        df = df[df["country"] == country]
+    return df.sort_values(["field_name", "country", "university"]).reset_index(drop=True)
 
 
 def load_career_paths(
@@ -578,7 +585,6 @@ def load_sources(path: Path | str = SQLITE_PATH) -> pd.DataFrame:
     return _query(
         "SELECT s.*, "
         "(SELECT COUNT(*) FROM fields WHERE source_id = s.id) + "
-        "(SELECT COUNT(*) FROM programs WHERE source_id = s.id) + "
         "(SELECT COUNT(*) FROM career_paths WHERE source_id = s.id) + "
         "(SELECT COUNT(*) FROM field_demand WHERE source_id = s.id) AS record_count "
         "FROM sources s ORDER BY s.verified DESC, s.name",
@@ -598,4 +604,4 @@ if __name__ == "__main__":
     with connection() as c:
         unverified = c.execute("SELECT COUNT(*) FROM sources WHERE verified = 0").fetchone()[0]
     if unverified:
-        print(f"  note: {unverified} source(s) are unverified estimates")
+        print(f"  note: {unverified} source(s) are unverified (estimates, or sourced with figures missing)")

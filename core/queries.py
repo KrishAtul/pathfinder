@@ -13,12 +13,14 @@ import math
 import pandas as pd
 import streamlit as st
 
-from core import data
+from core import careers, data, programmes
 
 
 def _db_version() -> float:
+    """Changes when the database is rebuilt or programmes.json / careers.json is edited."""
     data.ensure_database()
-    return data.SQLITE_PATH.stat().st_mtime
+    return max(data.SQLITE_PATH.stat().st_mtime, programmes.PROGRAMMES_PATH.stat().st_mtime,
+               careers.CAREERS_PATH.stat().st_mtime)
 
 
 def db_version() -> float:
@@ -61,8 +63,28 @@ def field(slug: str | None) -> dict | None:
 
 
 def programs() -> pd.DataFrame:
-    """All programmes (see core.data.load_programs). Cached; filter with pandas."""
+    """All programmes, one row per (programme, field) (see core.data.load_programs). Cached."""
     return _programs(_db_version())
+
+
+@st.cache_data(show_spinner=False)
+def _programmes_doc(version: float) -> dict:
+    return programmes.load(field_slugs=set(data.load_fields()["slug"]))
+
+
+@st.cache_data(show_spinner=False)
+def _careers_doc(version: float) -> dict:
+    return careers.load(field_slugs=set(data.load_fields()["slug"]))
+
+
+def careers_doc() -> dict:
+    """The validated careers.json document (roles per field). Cached."""
+    return _careers_doc(_db_version())
+
+
+def programmes_doc() -> dict:
+    """The validated programmes.json document (universities with their programmes). Cached."""
+    return _programmes_doc(_db_version())
 
 
 def career_paths() -> pd.DataFrame:
@@ -94,10 +116,25 @@ def _missing(v) -> bool:
     return v is None or (isinstance(v, float) and math.isnan(v))
 
 
-def format_lpa_range(lo, hi) -> str:
-    """Salary range in lakh per annum, e.g. '₹8–25 L'. 'Varies' if unknown."""
+# O*NET Job Zones (stored in fields.difficulty): how much preparation an occupation needs.
+JOB_ZONES = {1: "Little or no", 2: "Some", 3: "Medium", 4: "Considerable", 5: "Extensive"}
+TREND_LABEL = {"rising": "Rising", "stable": "Stable", "declining": "Declining"}
+
+
+def job_zone_label(zone) -> str | None:
+    """'Considerable' for Job Zone 4, or None when the zone is unknown."""
+    return None if _missing(zone) else JOB_ZONES.get(int(zone))
+
+
+def trend_label(trend) -> str | None:
+    """'Rising' / 'Stable' / 'Declining', or None when the trend is unknown."""
+    return None if _missing(trend) else TREND_LABEL.get(trend)
+
+
+def format_lpa_range(lo, hi, missing: str = "Varies") -> str:
+    """Salary range in lakh per annum, e.g. '₹8–25 L'; ``missing`` if unknown."""
     if _missing(lo) or _missing(hi):
-        return "Varies"
+        return missing
     fmt = lambda x: f"{x:g}"
     return f"₹{fmt(lo)}–{fmt(hi)} L"
 
@@ -117,6 +154,20 @@ def format_fee(amount, currency: str, period: str) -> str:
     if _missing(amount):
         return "—"
     return f"{format_money(amount, currency)} {_PERIODS.get(period, '')}".strip()
+
+
+def format_tuition(t: dict, with_year: bool = True) -> str | None:
+    """A programmes.json tuition object as text, or None when the amount is unconfirmed.
+
+    'No tuition fee' for an explicit 0; otherwise e.g. '€6,000 / semester (2027-28)'.
+    """
+    amount = t.get("amount")
+    if _missing(amount):
+        return None
+    if amount == 0:
+        return "No tuition fee"
+    text = format_fee(amount, t["currency"], t["period"])
+    return f"{text} ({t['year']})" if with_year and t.get("year") else text
 
 
 def format_duration(months) -> str:

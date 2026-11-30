@@ -17,12 +17,21 @@ from core.theme import setup_page
 
 setup_page()
 
+careers = st.Page("views/careers.py", title="Careers", icon=":material/work:", url_path="careers")
+
+
+def compare_redirect() -> None:
+    """Old /compare links (the page was renamed to Careers) forward to /careers, keeping ?field=."""
+    st.switch_page(careers, query_params=st.query_params.to_dict())
+
+
 nav = st.navigation(
     {
         "": [
             st.Page("views/home.py", title="Home", icon=":material/home:", default=True),
             st.Page("views/explore.py", title="Explore", icon=":material/explore:"),
-            st.Page("views/compare.py", title="Compare", icon=":material/compare_arrows:"),
+            careers,
+            st.Page(compare_redirect, title="Careers", url_path="compare", visibility="hidden"),
             st.Page("views/programs.py", title="Programmes", icon=":material/school:", url_path="programs"),
             st.Page("views/ask.py", title="Ask", icon=":material/chat_bubble:"),
         ],
