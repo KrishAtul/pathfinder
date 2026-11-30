@@ -1,12 +1,9 @@
 """Compare: a job now vs. higher studies first, side by side, for one field."""
 
-import plotly.graph_objects as go
 import streamlit as st
 
 from core import queries as q
-from core.theme import (
-    COLORS, FONTS, card, note, plotly_chart, section_title, source_badge_html, badges, stat, steps,
-)
+from core.theme import badges, card, note, range_bars, section_title, source_badge_html, steps
 
 section_title(
     "Job or higher studies?",
@@ -34,46 +31,30 @@ if not job or not studies:
 
 field_programs = q.programs().query("field_slug == @slug")
 
-# -- At a glance -----------------------------------------------------------
-section_title("At a glance", eyebrow="Numbers", divider=True)
+
+def has_pay(p: dict) -> bool:
+    return p["salary_min_lpa"] == p["salary_min_lpa"]  # False for NaN (pay varies by country)
+
+
+# -- The two routes ------------------------------------------------------------
+section_title("The two routes", divider=True)
 left, right = st.columns(2, gap="large")
 for col, p, head, icon_name in ((left, job, "Start working", "briefcase"),
                                 (right, studies, "Study further", "graduation-cap")):
+    pay = q.format_lpa_range(p["salary_min_lpa"], p["salary_max_lpa"]) if has_pay(p) else "pay varies by country"
     with col:
-        card(p["title"], p["summary"], icon_name=icon_name, eyebrow=head)
-        a, b = st.columns(2, gap="small")
-        with a:
-            stat("To senior level", f"{p['years_to_senior']} yrs", caption="typical", icon_name="clock")
-        with b:
-            stat("Pay range", q.format_lpa_range(p["salary_min_lpa"], p["salary_max_lpa"]),
-                 caption="per year, India" if p["salary_min_lpa"] == p["salary_min_lpa"] else "depends on country",
-                 icon_name="wallet")
+        card(p["title"], p["summary"], icon_name=icon_name, eyebrow=head,
+             footer=f"{p['years_to_senior']} yrs to senior · {pay}")
 
 # -- Pay -------------------------------------------------------------------
-section_title("Pay range", eyebrow="Pay", subtitle="Early-career to senior, lakh rupees per year.", divider=True)
-rows = [(p["title"], p["salary_min_lpa"], p["salary_max_lpa"]) for p in (studies, job)
-        if p["salary_min_lpa"] == p["salary_min_lpa"]]  # skip NaN (pay varies by country)
-if rows:
-    fig = go.Figure()
-    for i, (title, lo, hi) in enumerate(rows):
-        color = COLORS["ink"] if title == job["title"] else COLORS["muted"]
-        fig.add_bar(y=[title], x=[hi - lo], base=[lo], orientation="h", width=0.28,
-                    marker=dict(color=color, line=dict(width=0)), showlegend=False,
-                    hovertemplate=f"{title}: ₹{lo:g}–{hi:g} L<extra></extra>")
-        for x, anchor, shift in ((lo, "right", -8), (hi, "left", 8)):
-            fig.add_annotation(x=x, y=title, text=f"₹{x:g} L", showarrow=False, xanchor=anchor, xshift=shift,
-                               font=dict(family=FONTS["mono"], size=12, color=COLORS["ink_2"]))
-    hi_all = max(r[2] for r in rows)
-    fig.update_xaxes(range=[0, hi_all * 1.15], showticklabels=False, showline=False)
-    fig.update_yaxes(showline=False, ticksuffix="  ",
-                     tickfont=dict(family=FONTS["body"], size=13, color=COLORS["ink_2"]))
-    fig.update_layout(hovermode="closest")
-    plotly_chart(fig, height=40 + 56 * len(rows), end_labels=False)
-if len(rows) < 2:
-    note(f"{studies['title']}: pay depends on the country you work in, so no INR range is shown.")
+section_title("Pay range", subtitle="From early career to senior, in lakh rupees per year.", divider=True)
+rows = [(p["title"], p["salary_min_lpa"], p["salary_max_lpa"]) for p in (job, studies) if has_pay(p)]
+range_bars(rows, fmt=lambda v: f"₹{v:g} L", scale_label="per year")
+if not has_pay(studies):
+    note(f"{studies['title']}: pay depends on the country you work in, so no rupee range is shown.")
 
 # -- Roadmap ---------------------------------------------------------------
-section_title("The road", eyebrow="Path", subtitle="The usual steps from first role to senior.", divider=True)
+section_title("The road", subtitle="The usual steps from first role to senior.", divider=True)
 left, right = st.columns(2, gap="large")
 with left:
     steps(job["stages"], title="Start working", icon_name="briefcase")
@@ -81,7 +62,7 @@ with right:
     steps(studies["stages"], title="Study further", icon_name="graduation-cap")
 
 # -- Requirements ----------------------------------------------------------
-section_title("What it takes", eyebrow="Entry", divider=True)
+section_title("What it takes", divider=True)
 left, right = st.columns(2, gap="large")
 with left:
     card("To get hired", job["entry_requirements"], icon_name="briefcase")

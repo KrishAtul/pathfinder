@@ -5,7 +5,7 @@ import streamlit as st
 
 from core import queries as q
 from core.theme import (
-    back_link, badge_html, badges, card, chips, note, plotly_chart, section_title,
+    back_link, badges, card, chips, note, plotly_chart, section_title,
     source_badge_html, stat, steps,
 )
 
@@ -43,14 +43,10 @@ def detail(f: dict) -> None:
 
     # -- Overview ---------------------------------------------------------
     section_title(f["name"], eyebrow="Field", icon_name=FIELD_ICONS.get(f["slug"], "layers"), subtitle=f["summary"])
-    badges(
-        badge_html(f"{TREND_LABEL[f['demand_trend']]} demand", "solid"),
-        badge_html(f"Difficulty {f['difficulty']} / 5"),
-        source_badge_html(f["source_verified"]),
-    )
+    badges(source_badge_html(f["source_verified"]))
 
     # -- Pay and effort ---------------------------------------------------
-    section_title("At a glance", eyebrow="Numbers", divider=True)
+    section_title("At a glance", divider=True)
     c1, c2, c3 = st.columns(3, gap="medium")
     with c1:
         stat("Early-career pay", q.format_lpa_range(f["salary_min_lpa"], f["salary_max_lpa"]),
@@ -62,25 +58,25 @@ def detail(f: dict) -> None:
         stat("Difficulty", f"{f['difficulty']} / 5", caption="learning curve to a first job", icon_name="target")
 
     # -- Skills -----------------------------------------------------------
-    section_title("Key skills", eyebrow="Learn", subtitle="What employers look for, roughly in the order to learn it.", divider=True)
+    section_title("Key skills", subtitle="What employers look for, roughly in the order to learn it.", divider=True)
     chips(f["key_skills"])
 
     # -- Demand -----------------------------------------------------------
-    section_title("Demand over time", eyebrow="Trend",
+    section_title("Demand over time",
                   subtitle=f"{f['name']} against the other fields. Index: 2020 = 100.", divider=True)
     demand = q.demand()
     fig = go.Figure()
     for slug, rows in demand.groupby("field_slug", sort=False):
         fig.add_scatter(x=rows["year"], y=rows["demand_index"], name=rows["field_name"].iloc[0],
                         mode="lines", hovertemplate="%{y:.0f}<extra>%{fullData.name}</extra>")
-    fig.update_xaxes(dtick=1, range=[demand["year"].min() - 0.15, demand["year"].max() + 0.15])
+    fig.update_xaxes(dtick=2, tickangle=0, range=[demand["year"].min() - 0.15, demand["year"].max() + 0.15])
     plotly_chart(fig, height=320, highlight=f["name"])
     verified = bool(demand.loc[demand["field_slug"] == f["slug"], "source_verified"].all())
     note("Source: " + ("verified." if verified else
          "illustrative estimate, not measured hiring data. Replace data/field_demand.csv with a published series."))
 
     # -- Roadmap ----------------------------------------------------------
-    section_title("Roadmap", eyebrow="Path", subtitle="Two ways in. Compare them side by side on the Compare page.", divider=True)
+    section_title("Roadmap", subtitle="Two ways in. Compare them side by side on the Compare page.", divider=True)
     job, studies = q.path_for(f["slug"], "job"), q.path_for(f["slug"], "higher_studies")
     left, right = st.columns(2, gap="large")
     with left:
@@ -91,7 +87,7 @@ def detail(f: dict) -> None:
             steps(studies["stages"], title="Study further", icon_name="graduation-cap")
 
     # -- Next steps -------------------------------------------------------
-    section_title("Go further", eyebrow="Next", divider=True)
+    section_title("Go further", divider=True)
     n_prog = int((q.programs()["field_slug"] == f["slug"]).sum())
     a, b = st.columns(2, gap="medium")
     with a:

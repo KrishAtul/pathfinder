@@ -346,6 +346,29 @@ a.pf-card:hover {{ opacity: 1; transform: translateY(-1px); }}
 .pf-back:hover .pf-icon {{ transform: translateX(-3px); }}
 
 .pf-note {{ font-size: .82rem; color: var(--pf-muted); line-height: 1.6; }}
+.pf-stat-word {{ font-family: var(--pf-heading) !important; font-weight: 400; font-size: 2.1rem; letter-spacing: -0.01em; }}
+
+.pf-ranges {{ display: flex; flex-direction: column; gap: 1.25rem; margin-bottom: .75rem; }}
+.pf-range-head {{ display: flex; justify-content: space-between; align-items: baseline; gap: 1rem; margin-bottom: .5rem; }}
+.pf-range-label {{ font-size: .95rem; color: var(--pf-ink); }}
+.pf-range-value {{ font: 500 .9rem/1.2 var(--pf-mono); color: var(--pf-ink); white-space: nowrap; }}
+.pf-range-track {{ position: relative; height: 8px; border-radius: 4px; background: var(--pf-surface-3); }}
+.pf-range-fill {{ position: absolute; top: 0; bottom: 0; border-radius: 4px; background: var(--pf-ink); }}
+.pf-range.pf-secondary .pf-range-fill {{ background: var(--pf-subtle); }}
+.pf-range-scale {{ display: flex; justify-content: space-between; margin-top: .35rem;
+  font: .72rem/1 var(--pf-mono); color: var(--pf-muted); }}
+
+/* ---- Phones ---- */
+@media (max-width: 640px) {{
+  .block-container, [data-testid="stMainBlockContainer"] {{ padding: 2.5rem 1.25rem 5rem; }}
+  [data-testid="stVerticalBlock"] {{ gap: 1rem; }}
+  h1 {{ font-size: 2.4rem !important; }}
+  .pf-section {{ margin: 1rem 0 1.25rem; }}
+  .pf-section.pf-divider {{ padding-top: 1.75rem; }}
+  .pf-section-title {{ font-size: 1.8rem; }}
+  .pf-card, .pf-stat {{ padding: 1.15rem 1.25rem; }}
+  .pf-stat-value {{ font-size: 1.7rem; }}
+}}
 
 /* ---- Chat ---- */
 [data-testid="stChatMessage"] {{ background: transparent !important; padding: 1rem 0; gap: 1rem; }}
@@ -497,6 +520,8 @@ def stat_html(
         d = delta.strip()
         direction = "down" if d.startswith(("-", "−")) else "flat" if d.lstrip("+").startswith("0") else "up"
     label_icon = icon(icon_name, 15) if icon_name else ""
+    # JetBrains Mono is for numbers only; a word value ("Rising") uses the heading serif.
+    value_cls = "pf-stat-value" if any(ch.isdigit() for ch in str(value)) else "pf-stat-value pf-stat-word"
     meta = []
     if delta:
         arrow = {"up": "arrow-up-right", "down": "arrow-down-right", "flat": "minus"}[direction]
@@ -508,7 +533,7 @@ def stat_html(
     meta_html = f'<div class="pf-stat-meta">{"".join(meta)}</div>' if meta else ""
     return (
         f'<div class="pf-stat"><div class="pf-stat-label">{label_icon}{e(label)}</div>'
-        f'<div class="pf-stat-value">{e(str(value))}</div>{meta_html}</div>'
+        f'<div class="{value_cls}">{e(str(value))}</div>{meta_html}</div>'
     )
 
 
@@ -588,6 +613,34 @@ def note(text: str) -> None:
     _render(f'<p class="pf-note">{html.escape(text)}</p>')
 
 
+def range_bars(rows: list[tuple[str, float, float]], fmt=lambda v: f"{v:g}", scale_label=None) -> None:
+    """Low-to-high ranges on one shared scale, e.g. pay ranges. Responsive HTML.
+
+    ``rows`` is ``[(label, low, high), ...]``; the first row is drawn in ink,
+    the rest in grey. ``fmt`` formats a number for display. The scale runs
+    from 0 to the largest ``high``; ``scale_label`` (e.g. "lakh / year")
+    is shown at its right end.
+    """
+    if not rows:
+        return
+    top = max(hi for _, _, hi in rows) or 1
+    parts = []
+    for i, (label, lo, hi) in enumerate(rows):
+        left, width = 100 * lo / top, max(100 * (hi - lo) / top, 1.5)
+        value = f"{fmt(lo)} – {fmt(hi)}"
+        parts.append(
+            f'<div class="pf-range{"" if i == 0 else " pf-secondary"}" role="img" '
+            f'aria-label="{html.escape(label, quote=True)}: {html.escape(value, quote=True)}">'
+            f'<div class="pf-range-head"><span class="pf-range-label">{html.escape(label)}</span>'
+            f'<span class="pf-range-value">{html.escape(value)}</span></div>'
+            f'<div class="pf-range-track"><span class="pf-range-fill" style="left:{left:.1f}%;width:{width:.1f}%"></span></div>'
+            f'</div>'
+        )
+    scale = (f'<div class="pf-range-scale"><span>{html.escape(fmt(0))}</span>'
+             f'<span>{html.escape(fmt(top))}{" " + html.escape(scale_label) if scale_label else ""}</span></div>')
+    _render(f'<div class="pf-ranges">{"".join(parts)}{scale}</div>')
+
+
 # ---------------------------------------------------------------------------
 # Plotly
 # ---------------------------------------------------------------------------
@@ -662,8 +715,11 @@ def _apply_highlight(fig: go.Figure, name: str) -> None:
 
 
 def _add_end_labels(fig: go.Figure, highlight: str | None) -> None:
-    """Name each line at its last point, so identity never relies on shade."""
-    longest = 0
+    """Name each line just above its last point, inside the plot.
+
+    Inside rather than in a right margin, so narrow (mobile) charts keep
+    their full width for the data.
+    """
     for t in _series_traces(fig):
         if t.type != "scatter" or "lines" not in (t.mode or "lines") or t.x is None or t.y is None:
             continue
@@ -673,12 +729,10 @@ def _add_end_labels(fig: go.Figure, highlight: str | None) -> None:
         x, y = points[-1]
         muted = highlight is not None and t.name != highlight
         fig.add_annotation(
-            x=x, y=y, text=html.escape(str(t.name)), showarrow=False, xanchor="left", xshift=10,
+            x=x, y=y, text=html.escape(str(t.name)), showarrow=False,
+            xanchor="right", yanchor="bottom", yshift=6, bgcolor="rgba(255,255,255,0.85)",
             font=dict(size=12, color=COLORS["muted"] if muted else COLORS["ink_2"]),
         )
-        longest = max(longest, len(str(t.name)))
-    if longest:
-        fig.update_layout(margin_r=max(fig.layout.margin.r or 0, 7 * longest + 24))
 
 
 def plotly_chart(
