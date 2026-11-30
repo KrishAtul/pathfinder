@@ -124,6 +124,27 @@ Open http://localhost:8501. Everything except the Ask page works without an API 
 - **After editing a data file in `data/`:** run `python -m core.data`. It validates everything, rebuilds the database, and lists the India figures still missing or stale. The search index rebuilds itself.
 - **After editing `core/` files:** if a change doesn't show after a reload, restart `streamlit run`. Streamlit sometimes keeps an old copy of a shared module.
 
+## Check everything works
+
+`scripts/check_e2e.py` drives a real browser through every feature and fails on
+any error:
+- **Home:** the four cards and Back to Home.
+- **Explore:** search, a field page and its info badge, and Back to Explore.
+- **Careers:** the field picker and role tabs.
+- **Programmes:** the steps, both dialogs, Back and Start over.
+- **Ask:** two real questions, with sources, and Clear conversation.
+- **Elsewhere:** the light/dark button and the old `/compare` link.
+
+```powershell
+pip install -r requirements-dev.txt          # once; then: python -m playwright install chromium
+python scripts/check_e2e.py                                       # the local app on :8501
+python scripts/check_e2e.py https://pathfinder-t6dy.onrender.com  # the live site
+```
+
+It prints one PASS/FAIL line per check (18 in all) and exits non-zero if any fail. The
+Ask checks send two real questions, so they use the Gemini key's quota. Last run:
+18 of 18 passed, locally and on the live site.
+
 ## Deploy (Render)
 
 `render.yaml` describes the whole service, so Render can set it up from the repo:
@@ -158,7 +179,7 @@ core/          Data loading and validation, cached queries, the RAG advisor, the
 data/          Sources of truth: CSVs and JSON files (pathfinder.db and chroma/ are generated, git-ignored)
 assets/icons/  Lucide SVG line icons used by icon(name)
 docs/          README images (docs/screenshots/) and evaluation reports (docs/eval/)
-scripts/       Developer tools: take_screenshots.py (README images), eval_retrieval.py (retrieval evaluation)
+scripts/       Developer tools: check_e2e.py (end-to-end check), take_screenshots.py (README images), eval_retrieval.py (retrieval evaluation)
 tests/eval/    Evaluation questions with the records each should retrieve
 render.yaml    Render deployment Blueprint
 requirements.txt / requirements-dev.txt   App dependencies / extra developer tools (Playwright)
@@ -181,6 +202,7 @@ core/
   search.py       Keyword (BM25) ranking and rank fusion, used by the evaluation baselines
   theme.py        Design system: light and dark tokens, CSS, components, icons, chart templates
 scripts/
+  check_e2e.py         Clicks through every feature in a real browser, local or live
   take_screenshots.py  Retakes the README screenshots (desktop, --mobile, --dark)
   eval_retrieval.py    Scores retrieval on tests/eval/*.json and writes docs/eval/
 tests/eval/
@@ -602,7 +624,7 @@ likelihood.
 **Maintenance**
 
 13. **The styling depends on Streamlit's internals.** The CSS targets Streamlit's `data-testid` attributes, which change between versions. Pin the version and check the Design System page in light and dark mode after every upgrade; `python scripts/take_screenshots.py --dark` makes that quick.
-14. **No automated test suite in the repo.** There's a retrieval evaluation (see Evaluation), but the page and data checks used during development ran from a scratch folder. Moving them into `tests/` with CI would catch regressions.
+14. **Checks run by hand, not on every push.** `scripts/check_e2e.py` (every feature, in a browser) and the retrieval evaluation are in the repo, but nothing runs them automatically. Running them in CI on each push would catch regressions before Render deploys.
 
 ## License
 
