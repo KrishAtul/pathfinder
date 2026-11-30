@@ -4,8 +4,9 @@ How a question is answered
 --------------------------
 1. **Index.** Every field, programme and career path in the SQLite database
    becomes one text document in a ChromaDB collection (``data/chroma``),
-   embedded with Chroma's default local model (all-MiniLM-L6-v2, downloaded
-   once on first use). The index rebuilds itself whenever the data changes.
+   embedded by the Gemini API (``EMBED_MODEL``), so no model runs on the
+   server. The index rebuilds itself whenever the data or the embedding model
+   changes (one batched API call for all documents).
 2. **Retrieve.** Documents are ranked by hybrid search: the embedding ranking
    (question plus the student's interests) merged with a keyword (BM25) ranking,
    which catches exact names like "KTH". The top ``TOP_K`` (8) are picked, then
@@ -82,6 +83,11 @@ FOCUS_FROM_TOP = 3        # the top results whose fields count as "the field bei
 MAX_COMPARE_K = 16        # documents sent when a question compares programmes (a whole field's list)
 HISTORY_TURNS = 6         # earlier question/answer pairs sent for context
 COLLECTION = "pathfinder"
+# Embeddings come from the Gemini API (same key as the answers), not a local model:
+# a local model needed ~80 MB of download and more memory than the free host has.
+EMBED_MODEL = "gemini-embedding-001"
+EMBED_DIM = 768           # shorter vectors than the default 3072: plenty for ~74 records
+EMBED_BATCH = 100         # documents per embedding request
 
 SYSTEM_PROMPT = """You are Pathfinder, an advisor that helps students in India choose between starting a job and continuing to higher studies.
 
@@ -90,19 +96,26 @@ Each question arrives with numbered search results from Pathfinder's database (c
 How to answer:
 - Work only from the search results. Reason from them: compare figures, check the student's CGPA against stated eligibility, and work out what follows for this student. Don't fill gaps from general knowledge. If the results don't cover what was asked, say that Pathfinder doesn't have that information yet and suggest what to look up.
 - Earlier turns tell you what the student means; facts must come from the current search results.
-- Cite every fact with the number of the result it came from, in square brackets right after the sentence or bullet, like [2] or [1][3]. Use only numbers from the current results, and don't add a reference list at the end.
+- Cite every fact with the number of the result it came from, in square brackets right after the sentence or bullet, like [2] or [1][3]. Use only numbers from the current results, never other labels (don't cite the student's profile), and don't add a reference list at the end.
+- If the question is outside what Pathfinder covers (another country, another kind of degree, a topic not in the results), say so in the bold first line, then give one or two bullets on where to look instead. Don't describe or summarise the search results in that case, and cite nothing.
 - Some results are unverified estimates. When a point depends on one, say it's an estimate. Give fees in the currency and period stated, with the year they apply to; don't convert currencies.
 - Don't invent eligibility rules or cut-offs, and don't treat a CGPA as a guarantee of admission.
 
-When the student is choosing (job or higher studies, between programmes, between fields), structure the answer as:
+Format every answer as short, precise Markdown points:
+- Start with **one bold line** that answers the question directly.
+- Then bullets, one fact or reason per bullet, each under about 25 words, with the exact figure, unit, currency, period and year as stated in the results, and its citation. No paragraphs.
+- When comparing two or more programmes on fees, deadlines, duration or entry requirements, use a small Markdown table (one row per programme, citations in the cells) instead of bullets.
+- Use bold labels for sections. Leave out any section the results don't cover rather than padding it.
+
+When the student is choosing (job or higher studies, between programmes, between fields), use these sections:
 **Recommendation:** one or two sentences with a clear choice for this student. If the results genuinely don't support a choice, say what would decide it.
 **Why:** two to four bullets linking the student's profile (goal, interests, CGPA) to the evidence.
-**Job vs higher studies:** when both routes are relevant, a short side-by-side on the same points for each: time to senior level, pay, upfront cost, entry requirements. Skip points the results don't cover.
+**Job vs higher studies:** when both routes are relevant, bullets on the same points for each: time to senior level, pay, upfront cost, entry requirements. Skip points the results don't cover.
 **Next step:** one concrete thing to do now.
 
-For a factual question (a fee, a deadline, a skill list), answer it directly in a few lines instead, without a recommendation.
+For a factual question (a fee, a deadline, a skill list), give the bold one-line answer and two to five supporting bullets, without a recommendation.
 
-Write plainly for a student, not an expert, and keep the whole answer under about 250 words."""
+Write plainly for a student, not an expert, and keep the whole answer under about 200 words."""
 
 
 class AgentError(RuntimeError):
@@ -280,7 +293,7 @@ def build_documents() -> list[Doc]:
 # ---------------------------------------------------------------------------
 
 def _content_hash(docs: list[Doc]) -> str:
-    h = hashlib.sha256()
+    h = hashlib.sha256(f"{EMBED_MODEL}:{EMBED_DIM}".encode())
     for d in sorted(docs, key=lambda d: d.id):
         h.update(d.id.encode())
         h.update(d.text.encode())
@@ -300,14 +313,18 @@ def get_index(chroma_dir: Path | str = data.CHROMA_DIR) -> tuple[chromadb.Collec
     digest = _content_hash(docs)
     client = chromadb.PersistentClient(path=str(chroma_dir))
     try:
-        coll = client.get_collection(COLLECTION)
+        # embedding_function=None: vectors always come from embed(); no local model is loaded.
+        coll = client.get_collection(COLLECTION, embedding_function=None)
         if (coll.metadata or {}).get("content_hash") != digest:
             client.delete_collection(COLLECTION)
             raise LookupError
     except Exception:  # missing or stale: build it fresh
-        coll = client.create_collection(COLLECTION, metadata={"content_hash": digest})
+        vectors = embed([d.title + "\n" + d.text for d in docs], "RETRIEVAL_DOCUMENT")  # AgentError on failure
+        coll = client.create_collection(COLLECTION, embedding_function=None,
+                                        metadata={"content_hash": digest, "hnsw:space": "cosine"})
         coll.add(
             ids=[d.id for d in docs],
+            embeddings=vectors,
             documents=[d.text for d in docs],
             metadatas=[{"title": d.title, "source": d.source, "verified": d.verified} for d in docs],
         )
@@ -334,9 +351,11 @@ FIELD_WORDS = {
 _GENERIC_UNI_WORDS = {"university", "universit", "universitat", "of", "technology", "institute", "technical",
                       "technische", "college", "the", "royal", "indian", "international", "information",
                       "city", "iit", "iiit", "tu"}
-# Keyword matches count for half as much as embedding similarity when the two rankings
-# are merged: enough to lift exact names, without drowning out meaning in paraphrases.
-KEYWORD_WEIGHT = 0.5
+# Weight of the keyword (BM25) ranking when merged with the embedding ranking. It was 0.5
+# with the old local embedding model, which missed exact names like "KTH". With Gemini
+# embeddings the keyword ranking made results worse on the evaluation set (hybrid 92% vs
+# embeddings 97% recall), so it is off; exact names are still caught by universities_in().
+KEYWORD_WEIGHT = 0.0
 # A question compares programmes when it has a comparison word and a programme word.
 _COMPARE = re.compile(r"\b(cheapest|cheaper|lowest|most affordable|earliest|soonest|shortest|longest|"
                       r"compare|comparing|comparison|versus|vs|accept|accepts)\b", re.I)
@@ -411,9 +430,9 @@ def retrieve(
     query = question
     if profile and profile.interests:
         query += "\nInterested in: " + ", ".join(profile.interests)
-    res = coll.query(query_texts=[query], n_results=coll.count())
-    distance = {doc_id: float(d) for doc_id, d in zip(res["ids"][0], res["distances"][0])}
-    order = rrf([i for i in res["ids"][0] if i in lookup], _bm25(lookup).rank(query),
+    ids, dists = embedding_ranking(coll, query)
+    distance = dict(zip(ids, dists))
+    order = rrf([i for i in ids if i in lookup], _bm25(lookup).rank(query),
                 weights=(1.0, KEYWORD_WEIGHT))
     ranked = [Doc(**{**lookup[i].__dict__, "distance": distance.get(i)}) for i in order if i in lookup]
 
@@ -477,6 +496,69 @@ def _gemini_client(api_key: str) -> genai.Client:
     return genai.Client(api_key=api_key)
 
 
+def _api_key() -> str:
+    api_key = os.environ.get(API_KEY_ENV)
+    if not api_key:
+        raise AgentError(_NO_KEY_MESSAGE)
+    return api_key
+
+
+def _gemini_error(e: Exception, model: str) -> AgentError:
+    """A Gemini SDK or network error as a message fit to show the student."""
+    if isinstance(e, genai_errors.ClientError):
+        if e.code in (401, 403) or "api key" in str(e.message or "").lower():
+            return AgentError(f"The Gemini API key was rejected. Check {API_KEY_ENV} in your .env file "
+                              "or the host's environment settings.")
+        if e.code == 429:
+            return AgentError("The free Gemini quota is used up for now. Wait a minute and try again.")
+        if e.code == 400 and "thinking" in str(e.message or "").lower():
+            return AgentError(f"{model} doesn't accept THINKING_LEVEL = {THINKING_LEVEL!r}. "
+                              "Change THINKING_LEVEL in core/agent.py.")
+        if e.code == 404:
+            return AgentError(f"The model {model} wasn't found. It may have been retired; update it in core/agent.py.")
+        return AgentError(f"The Gemini API rejected the request ({e.code}). Try rephrasing the question.")
+    if isinstance(e, genai_errors.ServerError):
+        return AgentError(f"The Gemini API is having trouble ({e.code}). Try again shortly.")
+    if isinstance(e, httpx.TransportError):
+        return AgentError("Couldn't reach the Gemini API. Check your internet connection.")
+    return AgentError("Something went wrong talking to the Gemini API. Try again shortly.")
+
+
+def embed(texts: list[str], task: str) -> list[list[float]]:
+    """Unit-length Gemini embeddings for ``texts``.
+
+    ``task`` is "RETRIEVAL_DOCUMENT" for records and "RETRIEVAL_QUERY" for questions:
+    the model embeds each side for search. Raises :class:`AgentError` on failure.
+    """
+    client = _gemini_client(_api_key())
+    config = genai_types.EmbedContentConfig(task_type=task, output_dimensionality=EMBED_DIM)
+    vectors: list[list[float]] = []
+    try:
+        for i in range(0, len(texts), EMBED_BATCH):
+            res = client.models.embed_content(model=EMBED_MODEL, contents=texts[i:i + EMBED_BATCH], config=config)
+            vectors += [list(e.values) for e in res.embeddings]
+    except (genai_errors.APIError, httpx.TransportError) as e:
+        raise _gemini_error(e, EMBED_MODEL) from None
+    # Shortened Gemini embeddings aren't unit length; normalise so cosine distance is right.
+    out = []
+    for v in vectors:
+        norm = sum(x * x for x in v) ** 0.5 or 1.0
+        out.append([x / norm for x in v])
+    return out
+
+
+@lru_cache(maxsize=512)
+def _query_vector(text: str) -> tuple[float, ...]:
+    """A question's embedding, cached so repeated questions cost no API call."""
+    return tuple(embed([text], "RETRIEVAL_QUERY")[0])
+
+
+def embedding_ranking(coll: chromadb.Collection, query: str) -> tuple[list[str], list[float]]:
+    """Every document id, closest to ``query`` first, with its cosine distance."""
+    res = coll.query(query_embeddings=[list(_query_vector(query))], n_results=coll.count())
+    return res["ids"][0], [float(d) for d in res["distances"][0]]
+
+
 def stream_llm(system: str, turns: list[dict]) -> Iterator[str]:
     """Stream a reply from the LLM, as text chunks.
 
@@ -488,9 +570,7 @@ def stream_llm(system: str, turns: list[dict]) -> Iterator[str]:
     This is the only function that knows which provider is used (Google
     Gemini). To switch providers, reimplement it with the same contract.
     """
-    api_key = os.environ.get(API_KEY_ENV)
-    if not api_key:
-        raise AgentError(_NO_KEY_MESSAGE)
+    api_key = _api_key()
     contents = [
         genai_types.Content(
             role="model" if t["role"] == "assistant" else "user",
@@ -509,23 +589,8 @@ def stream_llm(system: str, turns: list[dict]) -> Iterator[str]:
         ):
             if chunk.text:
                 yield chunk.text
-    except genai_errors.ClientError as e:
-        if e.code in (401, 403) or "api key" in str(e.message or "").lower():
-            raise AgentError(f"The Gemini API key was rejected. Check {API_KEY_ENV} in your .env file.") from None
-        if e.code == 429:
-            raise AgentError("The free Gemini quota is used up for now. Wait a minute and try again.") from None
-        if e.code == 400 and "thinking" in str(e.message or "").lower():
-            raise AgentError(f"{MODEL} doesn't accept THINKING_LEVEL = {THINKING_LEVEL!r}. "
-                             "Change THINKING_LEVEL in core/agent.py.") from None
-        if e.code == 404:
-            raise AgentError(f"The model {MODEL} wasn't found. It may have been retired; update MODEL in core/agent.py.") from None
-        raise AgentError(f"The Gemini API rejected the request ({e.code}). Try rephrasing the question.") from None
-    except genai_errors.ServerError as e:
-        raise AgentError(f"The Gemini API is having trouble ({e.code}). Try again shortly.") from None
-    except genai_errors.APIError:
-        raise AgentError("Something went wrong talking to the Gemini API. Try again shortly.") from None
-    except httpx.TransportError:
-        raise AgentError("Couldn't reach the Gemini API. Check your internet connection.") from None
+    except (genai_errors.APIError, httpx.TransportError) as e:
+        raise _gemini_error(e, MODEL) from None
 
 
 # ---------------------------------------------------------------------------

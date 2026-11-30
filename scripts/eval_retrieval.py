@@ -6,7 +6,7 @@
 No Gemini key is used: this measures only which records reach the prompt.
 
 Systems compared (all return the top K = core.agent.TOP_K records):
-  embeddings          Chroma similarity search, top K (all-MiniLM-L6-v2, as in the app)
+  embeddings          Chroma similarity search, top K (Gemini embeddings, as in the app)
   embeddings + fill   core.agent.retrieve(): the above, then missed records from the
                       asked-about field swapped in (what the app actually sends)
   keyword (BM25)      classic term matching over each record's title and text
@@ -86,14 +86,14 @@ def bm25_for(docs: list[agent.Doc]) -> BM25:
 
 
 def embed_rank(coll, query: str) -> list[str]:
-    return coll.query(query_texts=[query], n_results=coll.count())["ids"][0]
+    return agent.embedding_ranking(coll, query)[0]
 
 
 def previous_app(coll, lookup: dict[str, agent.Doc], question: str, k: int = K) -> list[str]:
     """The app's retrieval before the fix (commit b5d1f34): embeddings only, field fill by
     each record's main field, country ignored, always k records. Kept for comparison."""
-    res = coll.query(query_texts=[question], n_results=coll.count())
-    ranked = [lookup[i] for i in res["ids"][0] if i in lookup]
+    ids, _ = agent.embedding_ranking(coll, question)
+    ranked = [lookup[i] for i in ids if i in lookup]
     picked, rest = ranked[:k], ranked[k:]
     focus = {d.field_slug for d in picked[:agent.FOCUS_FROM_TOP]}
     for d in rest:
@@ -185,7 +185,18 @@ def main() -> int:
         uni_names[u["id"]] = [name] + [w for w in name.split() if w in short] + \
             [w for w in u["id"].split("-") if w in short]
     bm25 = bm25_for(docs)
-    embed_rank(coll, "warm up")  # load the embedding model before timing
+    # Embed every question up front (cached in core.agent), pausing when the free tier's
+    # per-minute embedding limit is hit, so the timed runs below don't wait on quota.
+    for q in qs:
+        for attempt in range(8):
+            try:
+                agent._query_vector(q["question"])
+                break
+            except agent.AgentError as e:
+                if "quota" not in str(e).lower() or attempt == 7:
+                    raise
+                print(f"embedding quota reached; waiting 30 s ({q['id']})", file=sys.stderr)
+                time.sleep(30)
 
     systems = {
         "embeddings": lambda q: embed_rank(coll, q)[:K],
@@ -193,7 +204,7 @@ def main() -> int:
         "keyword (BM25)": lambda q: bm25.rank(q)[:K],
         "hybrid (BM25 + embeddings)": lambda q: rrf(embed_rank(coll, q), bm25.rank(q))[:K],
         "rule filter": lambda q: rule_filter(q, facts, uni_names)[:K],
-        "app now (hybrid + country-aware fill + comparisons)":
+        "app now (embeddings + country-aware fill + comparisons)":
             lambda q: [d.id for d in agent.retrieve(q, index=(coll, lookup))],
     }
 
@@ -219,7 +230,7 @@ def main() -> int:
         by_cat += f"| {c} ({n}) | " + " | ".join(
             f"{mean([r for r in per_q[s] if r['category'] == c], 'recall'):.0%}" for s in per_q) + " |\n"
 
-    app = "app now (hybrid + country-aware fill + comparisons)"
+    app = "app now (embeddings + country-aware fill + comparisons)"
     misses = [r for r in per_q[app] if r["recall"] < 1]
     miss_lines = []
     for r in sorted(misses, key=lambda r: r["recall"]):

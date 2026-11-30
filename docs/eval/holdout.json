@@ -4,45 +4,45 @@
  "overall": {
   "embeddings": {
    "hit": 1.0,
-   "recall": 0.8766666666666666,
-   "mrr": 0.7916666666666667,
+   "recall": 1.0,
+   "mrr": 1.0,
    "sent": 8.0,
-   "ms": 179.68270999845117
+   "ms": 9.22282999381423
   },
   "previous app (embeddings + fill)": {
    "hit": 1.0,
-   "recall": 0.835,
-   "mrr": 0.7916666666666667,
+   "recall": 0.975,
+   "mrr": 1.0,
    "sent": 8.0,
-   "ms": 171.89980999100953
+   "ms": 3.1571899773553014
   },
   "keyword (BM25)": {
    "hit": 0.9,
    "recall": 0.7666666666666667,
    "mrr": 0.75,
    "sent": 8.0,
-   "ms": 0.12336003128439188
+   "ms": 0.10258005931973457
   },
   "hybrid (BM25 + embeddings)": {
    "hit": 1.0,
-   "recall": 0.8550000000000001,
-   "mrr": 0.7283333333333333,
+   "recall": 0.9333333333333333,
+   "mrr": 0.8833333333333334,
    "sent": 8.0,
-   "ms": 265.1492100208998
+   "ms": 3.193530021235347
   },
   "rule filter": {
    "hit": 0.8,
    "recall": 0.8,
    "mrr": 0.675,
    "sent": 5.6,
-   "ms": 0.06431997753679752
+   "ms": 0.056589976884424686
   },
-  "app now (hybrid + country-aware fill + comparisons)": {
+  "app now (embeddings + country-aware fill + comparisons)": {
    "hit": 1.0,
-   "recall": 0.9666666666666666,
-   "mrr": 0.825,
+   "recall": 1.0,
+   "mrr": 1.0,
    "sent": 7.3,
-   "ms": 184.1251499718055
+   "ms": 4.602220025844872
   }
  },
  "per_question": {
@@ -52,7 +52,7 @@
     "recall": 1.0,
     "mrr": 1.0,
     "sent": 8.0,
-    "ms": 233.75519993714988,
+    "ms": 64.05960000120103,
     "id": "h1",
     "category": "field + country",
     "question": "Which universities in Sweden teach cybersecurity?",
@@ -61,21 +61,21 @@
     ],
     "top": [
      "program:kth-msc-cyber",
-     "program:galway-msc-cs-cyber",
-     "program:ul-meng-cyber",
-     "field:cybersecurity",
-     "path:security-specialist-ms",
-     "program:uu-msc-embedded",
      "program:uu-msc-cs",
-     "program:dcu-msc-ect"
+     "program:kth-msc-cs",
+     "program:uu-msc-embedded",
+     "program:tuda-msc-itsec",
+     "program:chalmers-msc-computing-systems",
+     "program:kth-msc-embedded",
+     "program:chalmers-msc-cs"
     ]
    },
    {
     "hit": 1.0,
-    "recall": 0.5,
+    "recall": 1.0,
     "mrr": 1.0,
     "sent": 8.0,
-    "ms": 166.79659998044372,
+    "ms": 4.414499970152974,
     "id": "h2",
     "category": "field + country",
     "question": "Lowest tuition for a data science master's in Germany",
@@ -86,14 +86,14 @@
      "program:tum-msc-informatics"
     ],
     "top": [
-     "program:tum-msc-informatics",
      "program:kit-msc-cds",
+     "program:rwth-msc-ds",
+     "program:tuda-msc-cs",
+     "program:tum-msc-informatics",
+     "program:kit-msc-cs",
      "program:tum-msc-ai-in-society",
      "program:ul-msc-dssl",
-     "program:ul-msc-se",
-     "program:tub-msc-cs",
-     "program:tcd-msc-cs-ds",
-     "program:kit-msc-eeit"
+     "program:tub-msc-cs"
     ]
    },
    {
@@ -101,7 +101,7 @@
     "recall": 1.0,
     "mrr": 1.0,
     "sent": 8.0,
-    "ms": 187.5130000989884,
+    "ms": 3.753799945116043,
     "id": "h3",
     "category": "field + country",
     "question": "Deadlines for machine learning master's in Sweden",
@@ -115,19 +115,19 @@
      "program:kth-msc-ml",
      "program:uu-msc-ds-mls",
      "program:lu-ml-systems-control",
-     "program:kth-msc-cs",
-     "program:ul-msc-aiml",
-     "field:ai-ml",
      "program:chalmers-msc-ai",
-     "program:uu-msc-cs"
+     "program:uu-msc-cs",
+     "program:chalmers-msc-cs",
+     "program:chalmers-msc-computing-systems",
+     "program:chalmers-msc-msds"
     ]
    },
    {
     "hit": 1.0,
     "recall": 1.0,
-    "mrr": 0.3333333333333333,
+    "mrr": 1.0,
     "sent": 8.0,
-    "ms": 181.9647999946028,
+    "ms": 3.6472000647336245,
     "id": "h4",
     "category": "named university",
     "question": "What does Trinity College Dublin offer?",
@@ -138,14 +138,14 @@
      "program:tcd-msc-eie"
     ],
     "top": [
-     "program:dcu-msc-baai",
-     "program:dcu-msc-computing",
+     "program:tcd-msc-eie",
      "program:tcd-msc-cs-ds",
      "program:tcd-msc-cs-fns",
-     "program:dcu-msc-ect",
-     "program:galway-msc-cs-ai",
      "program:tcd-msc-cs-is",
-     "program:tcd-msc-eie"
+     "program:dcu-msc-ect",
+     "program:dcu-msc-baai",
+     "program:dcu-msc-computing",
+     "program:dcu-meng-ece"
     ]
    },
    {
@@ -153,7 +153,7 @@
     "recall": 1.0,
     "mrr": 1.0,
     "sent": 8.0,
-    "ms": 171.77619994618,
+    "ms": 2.689699875190854,
     "id": "h5",
     "category": "named university",
     "question": "Which programmes at Lund University might suit me?",
@@ -164,12 +164,12 @@
     "top": [
      "program:lu-ml-systems-control",
      "program:lu-embedded-electronics",
+     "program:uu-msc-embedded",
+     "program:uu-msc-cs",
+     "program:chalmers-msc-cs",
      "program:uu-msc-ds-mls",
-     "program:kth-msc-embedded",
-     "program:ul-msc-dssl",
-     "program:galway-msc-cs-ai",
-     "program:kth-msc-cs",
-     "program:kth-msc-ml"
+     "program:chalmers-msc-ai",
+     "program:chalmers-msc-computing-systems"
     ]
    },
    {
@@ -177,7 +177,7 @@
     "recall": 1.0,
     "mrr": 1.0,
     "sent": 8.0,
-    "ms": 175.80560012720525,
+    "ms": 2.778999973088503,
     "id": "h6",
     "category": "job vs study",
     "question": "What's the route into becoming a security engineer?",
@@ -189,34 +189,11 @@
      "path:security-analyst",
      "path:security-specialist-ms",
      "field:cybersecurity",
-     "path:embedded-engineer",
-     "path:software-engineer-graduate",
-     "path:ml-engineer",
-     "program:galway-msc-cs-cyber",
-     "program:ul-meng-cyber"
-    ]
-   },
-   {
-    "hit": 1.0,
-    "recall": 1.0,
-    "mrr": 0.3333333333333333,
-    "sent": 8.0,
-    "ms": 181.00930005311966,
-    "id": "h7",
-    "category": "field overview",
-    "question": "Is data science a good career choice?",
-    "relevant": [
-     "field:data-science"
-    ],
-    "top": [
-     "path:data-analyst-to-scientist",
-     "path:data-scientist-ms",
-     "field:data-science",
-     "field:ai-ml",
+     "path:sysadmin-to-cloud-engineer",
+     "path:cloud-architect-ms",
      "field:software-engineering",
-     "field:cybersecurity",
-     "field:iot-embedded",
-     "program:galway-msc-cs-da"
+     "path:software-engineer-graduate",
+     "path:embedded-engineer"
     ]
    },
    {
@@ -224,7 +201,30 @@
     "recall": 1.0,
     "mrr": 1.0,
     "sent": 8.0,
-    "ms": 166.2959000095725,
+    "ms": 2.8908001258969307,
+    "id": "h7",
+    "category": "field overview",
+    "question": "Is data science a good career choice?",
+    "relevant": [
+     "field:data-science"
+    ],
+    "top": [
+     "field:data-science",
+     "path:data-scientist-ms",
+     "path:data-analyst-to-scientist",
+     "field:ai-ml",
+     "path:ml-engineer",
+     "program:tcd-msc-cs-ds",
+     "program:uu-msc-ds-mls",
+     "program:ul-msc-dssl"
+    ]
+   },
+   {
+    "hit": 1.0,
+    "recall": 1.0,
+    "mrr": 1.0,
+    "sent": 8.0,
+    "ms": 2.5936998426914215,
     "id": "h8",
     "category": "paraphrase",
     "question": "I want to keep companies safe from data breaches.",
@@ -236,20 +236,20 @@
     "top": [
      "field:cybersecurity",
      "path:security-specialist-ms",
-     "program:ul-meng-cyber",
      "path:security-analyst",
+     "program:tuda-msc-itsec",
      "program:iiith-mtech-csis",
-     "path:data-analyst-to-scientist",
+     "field:cloud-devops",
      "field:data-science",
-     "program:tuda-msc-itsec"
+     "program:iitd-mtech-cyber"
     ]
    },
    {
     "hit": 1.0,
-    "recall": 0.6,
-    "mrr": 0.25,
+    "recall": 1.0,
+    "mrr": 1.0,
     "sent": 8.0,
-    "ms": 169.768099905923,
+    "ms": 2.5736000388860703,
     "id": "h9",
     "category": "comparison",
     "question": "Which DevOps or cloud master's programmes are there, and which is cheapest?",
@@ -261,22 +261,22 @@
      "program:tum-msc-informatics"
     ],
     "top": [
-     "path:cloud-architect-ms",
-     "path:sysadmin-to-cloud-engineer",
-     "field:cloud-devops",
-     "program:tum-msc-informatics",
-     "program:ul-msc-se",
      "program:chalmers-msc-computing-systems",
-     "field:software-engineering",
-     "program:tub-msc-cs"
+     "program:tcd-msc-cs-fns",
+     "path:cloud-architect-ms",
+     "program:tub-msc-cs",
+     "program:tuda-msc-cs",
+     "program:tum-msc-informatics",
+     "program:dcu-msc-ect",
+     "path:sysadmin-to-cloud-engineer"
     ]
    },
    {
     "hit": 1.0,
-    "recall": 0.6666666666666666,
+    "recall": 1.0,
     "mrr": 1.0,
     "sent": 8.0,
-    "ms": 162.1423999313265,
+    "ms": 2.826400101184845,
     "id": "h10",
     "category": "paraphrase",
     "question": "I like tinkering with Arduino and sensors. What path fits me?",
@@ -286,14 +286,14 @@
      "path:embedded-systems-ms"
     ],
     "top": [
-     "field:iot-embedded",
-     "field:data-science",
-     "path:ml-engineer",
-     "field:cybersecurity",
      "path:embedded-engineer",
+     "path:embedded-systems-ms",
+     "field:iot-embedded",
+     "path:ml-engineer",
+     "field:software-engineering",
      "field:cloud-devops",
-     "path:ai-research-scientist",
-     "field:ai-ml"
+     "path:sysadmin-to-cloud-engineer",
+     "path:cloud-architect-ms"
     ]
    }
   ],
@@ -303,7 +303,7 @@
     "recall": 1.0,
     "mrr": 1.0,
     "sent": 8.0,
-    "ms": 178.08220000006258,
+    "ms": 3.6789998412132263,
     "id": "h1",
     "category": "field + country",
     "question": "Which universities in Sweden teach cybersecurity?",
@@ -312,21 +312,21 @@
     ],
     "top": [
      "program:kth-msc-cyber",
-     "program:galway-msc-cs-cyber",
-     "program:ul-meng-cyber",
-     "field:cybersecurity",
-     "path:security-specialist-ms",
+     "program:uu-msc-cs",
+     "program:kth-msc-cs",
      "program:tuda-msc-itsec",
-     "path:security-analyst",
-     "program:iiith-mtech-csis"
+     "program:chalmers-msc-cs",
+     "program:ul-meng-cyber",
+     "program:iitd-mtech-cyber",
+     "program:galway-msc-cs-cyber"
     ]
    },
    {
     "hit": 1.0,
-    "recall": 0.5,
+    "recall": 1.0,
     "mrr": 1.0,
     "sent": 8.0,
-    "ms": 166.7361999861896,
+    "ms": 3.5691000521183014,
     "id": "h2",
     "category": "field + country",
     "question": "Lowest tuition for a data science master's in Germany",
@@ -337,14 +337,14 @@
      "program:tum-msc-informatics"
     ],
     "top": [
-     "program:tum-msc-informatics",
      "program:kit-msc-cds",
-     "program:tum-msc-ai-in-society",
+     "program:rwth-msc-ds",
+     "program:tuda-msc-cs",
+     "program:tum-msc-informatics",
+     "program:kit-msc-cs",
      "program:ul-msc-dssl",
-     "program:ul-msc-se",
      "program:tub-msc-cs",
-     "program:tcd-msc-cs-ds",
-     "program:rwth-msc-sse"
+     "program:chalmers-msc-msds"
     ]
    },
    {
@@ -352,7 +352,7 @@
     "recall": 1.0,
     "mrr": 1.0,
     "sent": 8.0,
-    "ms": 167.01360000297427,
+    "ms": 3.612400032579899,
     "id": "h3",
     "category": "field + country",
     "question": "Deadlines for machine learning master's in Sweden",
@@ -366,19 +366,19 @@
      "program:kth-msc-ml",
      "program:uu-msc-ds-mls",
      "program:lu-ml-systems-control",
-     "program:ul-msc-aiml",
-     "field:ai-ml",
      "program:chalmers-msc-ai",
+     "program:chalmers-msc-msds",
+     "program:ul-msc-aiml",
      "program:tuda-msc-aiml",
-     "program:kit-msc-cds"
+     "program:dcu-msc-baai"
     ]
    },
    {
     "hit": 1.0,
-    "recall": 0.25,
-    "mrr": 0.3333333333333333,
+    "recall": 0.75,
+    "mrr": 1.0,
     "sent": 8.0,
-    "ms": 176.79729987867177,
+    "ms": 3.553899936378002,
     "id": "h4",
     "category": "named university",
     "question": "What does Trinity College Dublin offer?",
@@ -389,14 +389,14 @@
      "program:tcd-msc-eie"
     ],
     "top": [
-     "program:dcu-msc-baai",
-     "program:dcu-msc-computing",
+     "program:tcd-msc-eie",
      "program:tcd-msc-cs-ds",
+     "program:tcd-msc-cs-fns",
+     "program:dcu-msc-ect",
+     "program:dcu-msc-baai",
+     "program:dcu-meng-ece",
      "program:ul-msc-dssl",
-     "program:galway-msc-sdd",
-     "program:galway-msc-cs-da",
-     "program:tum-msc-informatics",
-     "program:ul-msc-se"
+     "program:galway-msc-cs-da"
     ]
    },
    {
@@ -404,7 +404,7 @@
     "recall": 1.0,
     "mrr": 1.0,
     "sent": 8.0,
-    "ms": 162.6834999769926,
+    "ms": 2.9307000804692507,
     "id": "h5",
     "category": "named university",
     "question": "Which programmes at Lund University might suit me?",
@@ -415,12 +415,12 @@
     "top": [
      "program:lu-ml-systems-control",
      "program:lu-embedded-electronics",
-     "program:uu-msc-ds-mls",
+     "program:uu-msc-embedded",
+     "program:chalmers-msc-ai",
      "program:kth-msc-embedded",
-     "program:ul-msc-dssl",
-     "program:galway-msc-cs-ai",
+     "program:ul-msc-aiml",
      "program:kth-msc-ml",
-     "program:tum-msc-ai-in-society"
+     "program:tuda-msc-aiml"
     ]
    },
    {
@@ -428,7 +428,7 @@
     "recall": 1.0,
     "mrr": 1.0,
     "sent": 8.0,
-    "ms": 184.1526001226157,
+    "ms": 3.140100045129657,
     "id": "h6",
     "category": "job vs study",
     "question": "What's the route into becoming a security engineer?",
@@ -440,9 +440,9 @@
      "path:security-analyst",
      "path:security-specialist-ms",
      "field:cybersecurity",
-     "program:galway-msc-cs-cyber",
      "program:ul-meng-cyber",
      "program:iiith-mtech-csis",
+     "program:iitd-mtech-cyber",
      "program:tuda-msc-itsec",
      "program:kth-msc-cyber"
     ]
@@ -450,9 +450,9 @@
    {
     "hit": 1.0,
     "recall": 1.0,
-    "mrr": 0.3333333333333333,
+    "mrr": 1.0,
     "sent": 8.0,
-    "ms": 172.24649991840124,
+    "ms": 3.140999935567379,
     "id": "h7",
     "category": "field overview",
     "question": "Is data science a good career choice?",
@@ -460,14 +460,14 @@
      "field:data-science"
     ],
     "top": [
-     "path:data-analyst-to-scientist",
-     "path:data-scientist-ms",
      "field:data-science",
-     "program:galway-msc-cs-da",
+     "path:data-scientist-ms",
+     "path:data-analyst-to-scientist",
      "program:tcd-msc-cs-ds",
+     "program:uu-msc-ds-mls",
      "program:ul-msc-dssl",
-     "program:kit-msc-cds",
-     "program:dcu-msc-baai"
+     "program:chalmers-msc-msds",
+     "program:rwth-msc-ds"
     ]
    },
    {
@@ -475,7 +475,7 @@
     "recall": 1.0,
     "mrr": 1.0,
     "sent": 8.0,
-    "ms": 171.41730012372136,
+    "ms": 2.532700076699257,
     "id": "h8",
     "category": "paraphrase",
     "question": "I want to keep companies safe from data breaches.",
@@ -487,20 +487,20 @@
     "top": [
      "field:cybersecurity",
      "path:security-specialist-ms",
-     "program:ul-meng-cyber",
      "path:security-analyst",
-     "program:iiith-mtech-csis",
      "program:tuda-msc-itsec",
-     "program:galway-msc-cs-cyber",
-     "program:iith-mtech-nis"
+     "program:iiith-mtech-csis",
+     "program:iitd-mtech-cyber",
+     "program:iith-mtech-nis",
+     "program:kth-msc-cyber"
     ]
    },
    {
     "hit": 1.0,
-    "recall": 0.6,
-    "mrr": 0.25,
+    "recall": 1.0,
+    "mrr": 1.0,
     "sent": 8.0,
-    "ms": 170.1678999233991,
+    "ms": 2.453399822115898,
     "id": "h9",
     "category": "comparison",
     "question": "Which DevOps or cloud master's programmes are there, and which is cheapest?",
@@ -512,14 +512,14 @@
      "program:tum-msc-informatics"
     ],
     "top": [
-     "path:cloud-architect-ms",
-     "path:sysadmin-to-cloud-engineer",
-     "field:cloud-devops",
-     "program:tum-msc-informatics",
-     "program:ul-msc-se",
      "program:chalmers-msc-computing-systems",
-     "field:software-engineering",
-     "program:tcd-msc-cs-fns"
+     "program:tcd-msc-cs-fns",
+     "path:cloud-architect-ms",
+     "program:tub-msc-cs",
+     "program:tuda-msc-cs",
+     "program:tum-msc-informatics",
+     "program:dcu-msc-ect",
+     "path:sysadmin-to-cloud-engineer"
     ]
    },
    {
@@ -527,7 +527,7 @@
     "recall": 1.0,
     "mrr": 1.0,
     "sent": 8.0,
-    "ms": 169.7009999770671,
+    "ms": 2.9595999512821436,
     "id": "h10",
     "category": "paraphrase",
     "question": "I like tinkering with Arduino and sensors. What path fits me?",
@@ -537,14 +537,14 @@
      "path:embedded-systems-ms"
     ],
     "top": [
-     "field:iot-embedded",
-     "field:data-science",
-     "path:ml-engineer",
      "path:embedded-engineer",
-     "path:ai-research-scientist",
-     "field:ai-ml",
      "path:embedded-systems-ms",
-     "path:data-scientist-ms"
+     "field:iot-embedded",
+     "program:dcu-meng-ece",
+     "program:kit-msc-eeit",
+     "program:iitd-mtech-iec",
+     "program:tcd-msc-eie",
+     "program:lu-embedded-electronics"
     ]
    }
   ],
@@ -554,7 +554,7 @@
     "recall": 1.0,
     "mrr": 1.0,
     "sent": 8.0,
-    "ms": 0.09010010398924351,
+    "ms": 0.09750016033649445,
     "id": "h1",
     "category": "field + country",
     "question": "Which universities in Sweden teach cybersecurity?",
@@ -577,7 +577,7 @@
     "recall": 1.0,
     "mrr": 1.0,
     "sent": 8.0,
-    "ms": 0.18550013191998005,
+    "ms": 0.16280007548630238,
     "id": "h2",
     "category": "field + country",
     "question": "Lowest tuition for a data science master's in Germany",
@@ -603,7 +603,7 @@
     "recall": 1.0,
     "mrr": 1.0,
     "sent": 8.0,
-    "ms": 0.1829999964684248,
+    "ms": 0.1379000023007393,
     "id": "h3",
     "category": "field + country",
     "question": "Deadlines for machine learning master's in Sweden",
@@ -629,7 +629,7 @@
     "recall": 1.0,
     "mrr": 1.0,
     "sent": 8.0,
-    "ms": 0.09690015576779842,
+    "ms": 0.0684000551700592,
     "id": "h4",
     "category": "named university",
     "question": "What does Trinity College Dublin offer?",
@@ -655,7 +655,7 @@
     "recall": 1.0,
     "mrr": 1.0,
     "sent": 8.0,
-    "ms": 0.09620003402233124,
+    "ms": 0.0863000750541687,
     "id": "h5",
     "category": "named university",
     "question": "Which programmes at Lund University might suit me?",
@@ -679,7 +679,7 @@
     "recall": 1.0,
     "mrr": 1.0,
     "sent": 8.0,
-    "ms": 0.11769984848797321,
+    "ms": 0.10040006600320339,
     "id": "h6",
     "category": "job vs study",
     "question": "What's the route into becoming a security engineer?",
@@ -703,7 +703,7 @@
     "recall": 0.0,
     "mrr": 0.0,
     "sent": 8.0,
-    "ms": 0.12350012548267841,
+    "ms": 0.108000123873353,
     "id": "h7",
     "category": "field overview",
     "question": "Is data science a good career choice?",
@@ -726,7 +726,7 @@
     "recall": 0.3333333333333333,
     "mrr": 1.0,
     "sent": 8.0,
-    "ms": 0.10320008732378483,
+    "ms": 0.08529983460903168,
     "id": "h8",
     "category": "paraphrase",
     "question": "I want to keep companies safe from data breaches.",
@@ -751,7 +751,7 @@
     "recall": 1.0,
     "mrr": 0.25,
     "sent": 8.0,
-    "ms": 0.13739988207817078,
+    "ms": 0.10700011625885963,
     "id": "h9",
     "category": "comparison",
     "question": "Which DevOps or cloud master's programmes are there, and which is cheapest?",
@@ -778,7 +778,7 @@
     "recall": 0.3333333333333333,
     "mrr": 0.25,
     "sent": 8.0,
-    "ms": 0.10009994730353355,
+    "ms": 0.07220008410513401,
     "id": "h10",
     "category": "paraphrase",
     "question": "I like tinkering with Arduino and sensors. What path fits me?",
@@ -805,7 +805,7 @@
     "recall": 1.0,
     "mrr": 1.0,
     "sent": 8.0,
-    "ms": 500.79690013080835,
+    "ms": 4.072000039741397,
     "id": "h1",
     "category": "field + country",
     "question": "Which universities in Sweden teach cybersecurity?",
@@ -814,21 +814,21 @@
     ],
     "top": [
      "program:kth-msc-cyber",
-     "program:galway-msc-cs-cyber",
-     "path:security-specialist-ms",
-     "field:cybersecurity",
-     "program:ul-meng-cyber",
+     "program:uu-msc-cs",
      "program:uu-msc-embedded",
-     "path:security-analyst",
-     "program:uu-msc-cs"
+     "program:ul-meng-cyber",
+     "program:galway-msc-cs-cyber",
+     "program:kth-msc-cs",
+     "program:lu-embedded-electronics",
+     "program:chalmers-msc-computing-systems"
     ]
    },
    {
     "hit": 1.0,
-    "recall": 0.75,
+    "recall": 1.0,
     "mrr": 1.0,
     "sent": 8.0,
-    "ms": 475.94440006650984,
+    "ms": 4.3987000826746225,
     "id": "h2",
     "category": "field + country",
     "question": "Lowest tuition for a data science master's in Germany",
@@ -840,13 +840,13 @@
     ],
     "top": [
      "program:kit-msc-cds",
-     "program:tum-msc-informatics",
      "program:rwth-msc-ds",
+     "program:tum-msc-informatics",
+     "program:tuda-msc-cs",
+     "program:kit-msc-cs",
      "program:tum-msc-ai-in-society",
      "program:tub-msc-cs",
-     "program:kit-msc-cs",
-     "program:kit-msc-eeit",
-     "program:ul-msc-dssl"
+     "program:chalmers-msc-msds"
     ]
    },
    {
@@ -854,7 +854,7 @@
     "recall": 1.0,
     "mrr": 1.0,
     "sent": 8.0,
-    "ms": 171.53150006197393,
+    "ms": 3.6493001971393824,
     "id": "h3",
     "category": "field + country",
     "question": "Deadlines for machine learning master's in Sweden",
@@ -868,19 +868,19 @@
      "program:kth-msc-ml",
      "program:lu-ml-systems-control",
      "program:uu-msc-ds-mls",
-     "program:ul-msc-aiml",
      "program:chalmers-msc-ai",
      "program:tuda-msc-aiml",
-     "field:ai-ml",
-     "program:tum-msc-informatics"
+     "program:ul-msc-aiml",
+     "program:uu-msc-cs",
+     "program:chalmers-msc-cs"
     ]
    },
    {
     "hit": 1.0,
     "recall": 1.0,
-    "mrr": 0.5,
+    "mrr": 1.0,
     "sent": 8.0,
-    "ms": 226.6667999792844,
+    "ms": 3.1451000832021236,
     "id": "h4",
     "category": "named university",
     "question": "What does Trinity College Dublin offer?",
@@ -891,13 +891,13 @@
      "program:tcd-msc-eie"
     ],
     "top": [
-     "program:dcu-msc-baai",
+     "program:tcd-msc-eie",
+     "program:tcd-msc-cs-is",
      "program:tcd-msc-cs-fns",
      "program:tcd-msc-cs-ds",
-     "program:tcd-msc-cs-is",
-     "program:dcu-msc-computing",
-     "program:tcd-msc-eie",
      "program:dcu-msc-ect",
+     "program:dcu-msc-baai",
+     "program:dcu-msc-computing",
      "program:dcu-meng-ece"
     ]
    },
@@ -906,7 +906,7 @@
     "recall": 1.0,
     "mrr": 1.0,
     "sent": 8.0,
-    "ms": 413.604199886322,
+    "ms": 2.710399916395545,
     "id": "h5",
     "category": "named university",
     "question": "Which programmes at Lund University might suit me?",
@@ -917,12 +917,12 @@
     "top": [
      "program:lu-ml-systems-control",
      "program:lu-embedded-electronics",
-     "program:ul-msc-dssl",
+     "program:uu-msc-embedded",
+     "program:uu-msc-cs",
      "program:uu-msc-ds-mls",
-     "program:tum-msc-ai-in-society",
-     "program:galway-msc-cs-ai",
-     "program:galway-msc-sdd",
-     "program:uu-msc-cs"
+     "program:ul-msc-aiml",
+     "program:ul-msc-se",
+     "program:chalmers-msc-cs"
     ]
    },
    {
@@ -930,7 +930,7 @@
     "recall": 1.0,
     "mrr": 1.0,
     "sent": 8.0,
-    "ms": 182.7085001859814,
+    "ms": 2.7679000049829483,
     "id": "h6",
     "category": "job vs study",
     "question": "What's the route into becoming a security engineer?",
@@ -942,19 +942,19 @@
      "path:security-analyst",
      "path:security-specialist-ms",
      "path:software-engineer-graduate",
-     "path:embedded-engineer",
-     "path:ml-engineer",
+     "path:sysadmin-to-cloud-engineer",
+     "path:cloud-architect-ms",
      "field:cybersecurity",
-     "program:ul-meng-cyber",
-     "path:sysadmin-to-cloud-engineer"
+     "path:embedded-engineer",
+     "path:software-engineer-ms-abroad"
     ]
    },
    {
     "hit": 1.0,
     "recall": 1.0,
-    "mrr": 0.2,
+    "mrr": 0.3333333333333333,
     "sent": 8.0,
-    "ms": 168.76809997484088,
+    "ms": 3.227100009098649,
     "id": "h7",
     "category": "field overview",
     "question": "Is data science a good career choice?",
@@ -962,14 +962,14 @@
      "field:data-science"
     ],
     "top": [
-     "path:data-analyst-to-scientist",
      "path:data-scientist-ms",
-     "program:galway-msc-cs-da",
-     "path:software-engineer-graduate",
+     "path:data-analyst-to-scientist",
      "field:data-science",
      "path:ml-engineer",
-     "path:security-specialist-ms",
-     "path:cloud-architect-ms"
+     "path:ai-research-scientist",
+     "path:cloud-architect-ms",
+     "program:galway-msc-cs-da",
+     "program:tcd-msc-cs-ds"
     ]
    },
    {
@@ -977,7 +977,7 @@
     "recall": 0.3333333333333333,
     "mrr": 1.0,
     "sent": 8.0,
-    "ms": 171.09069996513426,
+    "ms": 2.584100002422929,
     "id": "h8",
     "category": "paraphrase",
     "question": "I want to keep companies safe from data breaches.",
@@ -988,21 +988,21 @@
     ],
     "top": [
      "field:cybersecurity",
-     "path:data-analyst-to-scientist",
      "field:data-science",
+     "path:data-analyst-to-scientist",
      "path:data-scientist-ms",
-     "program:galway-msc-cs-da",
-     "program:ul-msc-dssl",
-     "program:ul-msc-se",
-     "field:cloud-devops"
+     "field:cloud-devops",
+     "field:ai-ml",
+     "field:software-engineering",
+     "field:iot-embedded"
     ]
    },
    {
     "hit": 1.0,
-    "recall": 0.8,
-    "mrr": 0.25,
+    "recall": 1.0,
+    "mrr": 0.5,
     "sent": 8.0,
-    "ms": 170.74219998903573,
+    "ms": 2.644999884068966,
     "id": "h9",
     "category": "comparison",
     "question": "Which DevOps or cloud master's programmes are there, and which is cheapest?",
@@ -1015,21 +1015,21 @@
     ],
     "top": [
      "path:cloud-architect-ms",
-     "path:sysadmin-to-cloud-engineer",
-     "field:cloud-devops",
-     "program:tum-msc-informatics",
      "program:chalmers-msc-computing-systems",
-     "field:software-engineering",
+     "program:tcd-msc-cs-fns",
+     "path:sysadmin-to-cloud-engineer",
+     "program:tum-msc-informatics",
+     "program:tuda-msc-cs",
      "program:tub-msc-cs",
-     "program:tuda-msc-cs"
+     "field:cloud-devops"
     ]
    },
    {
     "hit": 1.0,
-    "recall": 0.6666666666666666,
-    "mrr": 0.3333333333333333,
+    "recall": 1.0,
+    "mrr": 1.0,
     "sent": 8.0,
-    "ms": 169.6387999691069,
+    "ms": 2.7356999926269054,
     "id": "h10",
     "category": "paraphrase",
     "question": "I like tinkering with Arduino and sensors. What path fits me?",
@@ -1039,14 +1039,14 @@
      "path:embedded-systems-ms"
     ],
     "top": [
-     "path:ml-engineer",
-     "path:ai-research-scientist",
      "path:embedded-engineer",
-     "path:security-specialist-ms",
-     "field:iot-embedded",
-     "field:data-science",
+     "path:ml-engineer",
+     "path:embedded-systems-ms",
+     "path:sysadmin-to-cloud-engineer",
      "path:security-analyst",
-     "path:software-engineer-graduate"
+     "path:security-specialist-ms",
+     "path:cloud-architect-ms",
+     "field:iot-embedded"
     ]
    }
   ],
@@ -1056,7 +1056,7 @@
     "recall": 1.0,
     "mrr": 1.0,
     "sent": 4.0,
-    "ms": 0.06989995017647743,
+    "ms": 0.07160007953643799,
     "id": "h1",
     "category": "field + country",
     "question": "Which universities in Sweden teach cybersecurity?",
@@ -1075,7 +1075,7 @@
     "recall": 1.0,
     "mrr": 1.0,
     "sent": 7.0,
-    "ms": 0.07069995626807213,
+    "ms": 0.0646000262349844,
     "id": "h2",
     "category": "field + country",
     "question": "Lowest tuition for a data science master's in Germany",
@@ -1100,7 +1100,7 @@
     "recall": 1.0,
     "mrr": 1.0,
     "sent": 7.0,
-    "ms": 0.07459986954927444,
+    "ms": 0.06069988012313843,
     "id": "h3",
     "category": "field + country",
     "question": "Deadlines for machine learning master's in Sweden",
@@ -1125,7 +1125,7 @@
     "recall": 1.0,
     "mrr": 1.0,
     "sent": 4.0,
-    "ms": 0.05830009467899799,
+    "ms": 0.04870002157986164,
     "id": "h4",
     "category": "named university",
     "question": "What does Trinity College Dublin offer?",
@@ -1147,7 +1147,7 @@
     "recall": 1.0,
     "mrr": 1.0,
     "sent": 2.0,
-    "ms": 0.05530007183551788,
+    "ms": 0.04979991354048252,
     "id": "h5",
     "category": "named university",
     "question": "Which programmes at Lund University might suit me?",
@@ -1165,7 +1165,7 @@
     "recall": 1.0,
     "mrr": 0.5,
     "sent": 8.0,
-    "ms": 0.06939982995390892,
+    "ms": 0.059900106862187386,
     "id": "h6",
     "category": "job vs study",
     "question": "What's the route into becoming a security engineer?",
@@ -1189,7 +1189,7 @@
     "recall": 1.0,
     "mrr": 1.0,
     "sent": 8.0,
-    "ms": 0.06680004298686981,
+    "ms": 0.060999998822808266,
     "id": "h7",
     "category": "field overview",
     "question": "Is data science a good career choice?",
@@ -1212,7 +1212,7 @@
     "recall": 0.0,
     "mrr": 0.0,
     "sent": 8.0,
-    "ms": 0.06580003537237644,
+    "ms": 0.056499848142266273,
     "id": "h8",
     "category": "paraphrase",
     "question": "I want to keep companies safe from data breaches.",
@@ -1237,7 +1237,7 @@
     "recall": 1.0,
     "mrr": 0.25,
     "sent": 8.0,
-    "ms": 0.07429998368024826,
+    "ms": 0.05830009467899799,
     "id": "h9",
     "category": "comparison",
     "question": "Which DevOps or cloud master's programmes are there, and which is cheapest?",
@@ -1264,7 +1264,7 @@
     "recall": 0.0,
     "mrr": 0.0,
     "sent": 0.0,
-    "ms": 0.03809994086623192,
+    "ms": 0.03479979932308197,
     "id": "h10",
     "category": "paraphrase",
     "question": "I like tinkering with Arduino and sensors. What path fits me?",
@@ -1276,13 +1276,13 @@
     "top": []
    }
   ],
-  "app now (hybrid + country-aware fill + comparisons)": [
+  "app now (embeddings + country-aware fill + comparisons)": [
    {
     "hit": 1.0,
     "recall": 1.0,
     "mrr": 1.0,
     "sent": 8.0,
-    "ms": 183.3576001226902,
+    "ms": 10.512700071558356,
     "id": "h1",
     "category": "field + country",
     "question": "Which universities in Sweden teach cybersecurity?",
@@ -1291,12 +1291,12 @@
     ],
     "top": [
      "program:kth-msc-cyber",
-     "program:galway-msc-cs-cyber",
+     "program:uu-msc-cs",
+     "program:kth-msc-cs",
+     "program:uu-msc-embedded",
+     "program:tuda-msc-itsec",
      "path:security-specialist-ms",
      "field:cybersecurity",
-     "program:ul-meng-cyber",
-     "program:uu-msc-embedded",
-     "program:uu-msc-cs",
      "path:security-analyst"
     ]
    },
@@ -1305,7 +1305,7 @@
     "recall": 1.0,
     "mrr": 1.0,
     "sent": 4.0,
-    "ms": 202.41919998079538,
+    "ms": 5.8836000971496105,
     "id": "h2",
     "category": "field + country",
     "question": "Lowest tuition for a data science master's in Germany",
@@ -1316,10 +1316,10 @@
      "program:tum-msc-informatics"
     ],
     "top": [
-     "program:tum-msc-informatics",
      "program:kit-msc-cds",
      "program:rwth-msc-ds",
-     "program:tuda-msc-cs"
+     "program:tuda-msc-cs",
+     "program:tum-msc-informatics"
     ]
    },
    {
@@ -1327,7 +1327,7 @@
     "recall": 1.0,
     "mrr": 1.0,
     "sent": 8.0,
-    "ms": 162.45780000463128,
+    "ms": 5.522700026631355,
     "id": "h3",
     "category": "field + country",
     "question": "Deadlines for machine learning master's in Sweden",
@@ -1339,21 +1339,21 @@
     ],
     "top": [
      "program:kth-msc-ml",
-     "program:lu-ml-systems-control",
      "program:uu-msc-ds-mls",
-     "program:ul-msc-aiml",
+     "program:lu-ml-systems-control",
      "program:chalmers-msc-ai",
-     "field:ai-ml",
+     "program:uu-msc-cs",
      "path:ml-engineer",
+     "field:ai-ml",
      "path:ai-research-scientist"
     ]
    },
    {
     "hit": 1.0,
     "recall": 1.0,
-    "mrr": 0.5,
+    "mrr": 1.0,
     "sent": 8.0,
-    "ms": 172.62799991294742,
+    "ms": 3.373699961230159,
     "id": "h4",
     "category": "named university",
     "question": "What does Trinity College Dublin offer?",
@@ -1364,14 +1364,14 @@
      "program:tcd-msc-eie"
     ],
     "top": [
-     "program:dcu-msc-baai",
-     "program:tcd-msc-cs-fns",
-     "program:tcd-msc-cs-ds",
-     "program:dcu-msc-computing",
-     "program:tcd-msc-cs-is",
      "program:tcd-msc-eie",
-     "program:ul-msc-dssl",
-     "program:galway-msc-cs-da"
+     "program:tcd-msc-cs-ds",
+     "program:tcd-msc-cs-fns",
+     "program:tcd-msc-cs-is",
+     "program:dcu-msc-ect",
+     "program:dcu-msc-baai",
+     "program:dcu-msc-computing",
+     "program:dcu-meng-ece"
     ]
    },
    {
@@ -1379,7 +1379,7 @@
     "recall": 1.0,
     "mrr": 1.0,
     "sent": 8.0,
-    "ms": 267.3146000597626,
+    "ms": 3.634300082921982,
     "id": "h5",
     "category": "named university",
     "question": "Which programmes at Lund University might suit me?",
@@ -1390,12 +1390,12 @@
     "top": [
      "program:lu-ml-systems-control",
      "program:lu-embedded-electronics",
-     "program:uu-msc-ds-mls",
-     "program:ul-msc-dssl",
-     "program:galway-msc-cs-ai",
-     "program:tum-msc-ai-in-society",
      "program:uu-msc-embedded",
-     "program:tum-msc-informatics"
+     "program:uu-msc-ds-mls",
+     "program:chalmers-msc-ai",
+     "program:kth-msc-embedded",
+     "program:ul-msc-aiml",
+     "program:kth-msc-ml"
     ]
    },
    {
@@ -1403,7 +1403,7 @@
     "recall": 1.0,
     "mrr": 1.0,
     "sent": 8.0,
-    "ms": 173.72419987805188,
+    "ms": 3.2192999497056007,
     "id": "h6",
     "category": "job vs study",
     "question": "What's the route into becoming a security engineer?",
@@ -1414,20 +1414,20 @@
     "top": [
      "path:security-analyst",
      "path:security-specialist-ms",
-     "path:software-engineer-graduate",
      "field:cybersecurity",
      "program:ul-meng-cyber",
-     "field:software-engineering",
-     "path:software-engineer-ms-abroad",
-     "program:dcu-msc-ect"
+     "program:iiith-mtech-csis",
+     "program:iitd-mtech-cyber",
+     "program:tuda-msc-itsec",
+     "program:kth-msc-cyber"
     ]
    },
    {
     "hit": 1.0,
     "recall": 1.0,
-    "mrr": 0.25,
+    "mrr": 1.0,
     "sent": 8.0,
-    "ms": 172.2271000035107,
+    "ms": 3.6104999016970396,
     "id": "h7",
     "category": "field overview",
     "question": "Is data science a good career choice?",
@@ -1435,22 +1435,22 @@
      "field:data-science"
     ],
     "top": [
-     "path:data-analyst-to-scientist",
-     "path:data-scientist-ms",
-     "program:galway-msc-cs-da",
      "field:data-science",
+     "path:data-scientist-ms",
+     "path:data-analyst-to-scientist",
      "program:tcd-msc-cs-ds",
+     "program:uu-msc-ds-mls",
      "program:ul-msc-dssl",
-     "program:kit-msc-cds",
-     "program:dcu-msc-computing"
+     "program:chalmers-msc-msds",
+     "program:rwth-msc-ds"
     ]
    },
    {
     "hit": 1.0,
-    "recall": 0.6666666666666666,
+    "recall": 1.0,
     "mrr": 1.0,
     "sent": 8.0,
-    "ms": 174.92299992591143,
+    "ms": 3.1862000469118357,
     "id": "h8",
     "category": "paraphrase",
     "question": "I want to keep companies safe from data breaches.",
@@ -1461,13 +1461,13 @@
     ],
     "top": [
      "field:cybersecurity",
-     "path:data-analyst-to-scientist",
-     "field:data-science",
-     "path:data-scientist-ms",
-     "program:iiith-mtech-csis",
-     "program:ul-meng-cyber",
      "path:security-specialist-ms",
-     "program:ul-msc-se"
+     "path:security-analyst",
+     "program:tuda-msc-itsec",
+     "program:iiith-mtech-csis",
+     "program:iitd-mtech-cyber",
+     "program:iith-mtech-nis",
+     "program:kth-msc-cyber"
     ]
    },
    {
@@ -1475,7 +1475,7 @@
     "recall": 1.0,
     "mrr": 1.0,
     "sent": 5.0,
-    "ms": 167.53089986741543,
+    "ms": 3.881300101056695,
     "id": "h9",
     "category": "comparison",
     "question": "Which DevOps or cloud master's programmes are there, and which is cheapest?",
@@ -1487,19 +1487,19 @@
      "program:tum-msc-informatics"
     ],
     "top": [
-     "program:tum-msc-informatics",
      "program:chalmers-msc-computing-systems",
+     "program:tcd-msc-cs-fns",
      "program:tub-msc-cs",
      "program:tuda-msc-cs",
-     "program:tcd-msc-cs-fns"
+     "program:tum-msc-informatics"
     ]
    },
    {
     "hit": 1.0,
     "recall": 1.0,
-    "mrr": 0.5,
+    "mrr": 1.0,
     "sent": 8.0,
-    "ms": 164.6690999623388,
+    "ms": 3.1979000195860863,
     "id": "h10",
     "category": "paraphrase",
     "question": "I like tinkering with Arduino and sensors. What path fits me?",
@@ -1509,14 +1509,14 @@
      "path:embedded-systems-ms"
     ],
     "top": [
-     "path:ml-engineer",
      "path:embedded-engineer",
-     "path:ai-research-scientist",
-     "field:iot-embedded",
      "path:embedded-systems-ms",
-     "program:iitd-mtech-minds",
-     "program:dcu-msc-ect",
-     "program:galway-msc-cs-ai"
+     "field:iot-embedded",
+     "program:dcu-meng-ece",
+     "program:kit-msc-eeit",
+     "program:iitd-mtech-iec",
+     "program:tcd-msc-eie",
+     "program:lu-embedded-electronics"
     ]
    }
   ]
