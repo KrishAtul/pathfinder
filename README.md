@@ -1,26 +1,97 @@
 # Pathfinder
 
 Pathfinder helps students in India decide between starting a job and going on to
-higher studies. It shows career fields, master's programmes and career paths side
-by side, and has an AI advisor that answers questions from the same data, cites
-its sources and tailors answers to the student's profile.
+higher studies. Pick a field, see what the work involves and what it pays, compare
+the road to a job with the road through a master's, browse universities that offer
+it, and ask an AI advisor that answers only from Pathfinder's data and cites its
+sources.
 
-**Stack:** Streamlit · Plotly · pandas · SQLite · ChromaDB · Google Gemini
+**Live demo:** https://pathfinder-t6dy.onrender.com (free hosting: the first visit
+after a quiet spell takes about a minute to wake up).
 
-## What's in the app
+## Features
 
-| Page | What it does |
+- **Home.** Four cards, one per tool. Home is the hub: there is no sidebar menu,
+  and every other page has a "Back to Home" button and a breadcrumb at the top.
+- **Explore.** A grid of 6 fields (AI/ML, Data Science, Cybersecurity, Cloud &
+  DevOps, IoT & Embedded, Software Engineering) with search and a
+  preparation-level filter. Open a field for:
+  - India fresher pay and India job outlook first, with the US outlook as a small
+    second line. Any figure without a published source shows "Not verified" with
+    a badge you can tap for what's missing.
+  - Preparation level, key technologies, a roadmap.sh link, job and study routes,
+    and a demand-over-time chart where data exists.
+- **Careers.** For one field: a job now vs higher studies (routes, entry
+  requirements, and each road as a timeline in two tabs). Choosing "Start
+  working" reveals "Roles you could land", one tab per role: what you do,
+  entry-level pay in India where published, skills (core, tools, soft) and a day
+  in the role.
+- **Programmes.** Three steps: field, country (India, Germany, Ireland, Sweden),
+  then matching universities as cards with fees, duration and deadline. Details
+  open in a dialog; tick 2–3 universities to compare them side by side. Back and
+  Start over move between steps.
+- **Ask.** An optional three-question profile (interests, CGPA, goal), then a
+  chat with the advisor. Answers come from retrieved Pathfinder records, with
+  numbered citations and a source list.
+- **Honest data.** Unknown values are left empty and shown as "Not verified" or
+  "Check official site". Nothing is estimated to fill a gap.
+- **Black-and-white design system** that works on phones, with line icons and no
+  colour.
+- **Design System page** listing every component, at `/design_system`. It exists
+  only when running locally; the live site doesn't have it.
+
+## Screenshots
+
+| | |
 |---|---|
-| **Home** | Links to the four tools. |
-| **Explore** | A searchable grid of 6 fields with a preparation-level filter; open one for outlook, preparation, key technologies, a roadmap.sh link, career paths and its source. |
-| **Careers** | For one field: a job now vs higher studies (routes, entry requirements, and each road as a timeline in two tabs). Choosing "Start working" reveals "Roles you could land", one tab per role: what you do, entry-level pay in India where published, skills, typical companies (once sourced) and a day in the role. Old `/compare` links show a "Careers has moved" page with an **Open Careers** button. |
-| **Programmes** | Three steps: pick a field, pick a country (India, Germany, Ireland, Sweden), then browse matching universities as cards with fees, duration and deadline. Details open in a dialog; tick 2–3 to compare side by side. |
-| **Ask** | A three-question profile quiz, then a chat with the AI advisor. |
-| **Design System** | Every UI component on one page, for development. |
+| **Home** ![Home](docs/screenshots/home.png) | **Explore** ![Explore](docs/screenshots/explore.png) |
+| **A field: India first** ![Field detail](docs/screenshots/field.png) | **Careers: roles you could land** ![Careers](docs/screenshots/careers.png) |
+| **Programmes: AI/ML in Germany** ![Programmes](docs/screenshots/programmes.png) | **Ask** ![Ask](docs/screenshots/ask.png) |
 
-## Setup
+On a phone (390×844):
 
-Requires **Python 3.12**. ChromaDB has no prebuilt wheels for Python 3.15 yet.
+| | | |
+|---|---|---|
+| ![Home on a phone](docs/screenshots/home-mobile.png) | ![Explore on a phone](docs/screenshots/explore-mobile.png) | ![Field on a phone](docs/screenshots/field-mobile.png) |
+| ![Careers on a phone](docs/screenshots/careers-mobile.png) | ![Programmes on a phone](docs/screenshots/programmes-mobile.png) | ![Ask on a phone](docs/screenshots/ask-mobile.png) |
+
+`docs/screenshots/captured.json` records when the images were taken and from which
+commit, since figures on the pages change with the data. To retake them, with the
+app running:
+
+```powershell
+pip install -r requirements-dev.txt
+python scripts/take_screenshots.py --mobile --channel msedge   # uses Edge, built into Windows: no download
+# or: python -m playwright install chromium  (about 150 MB), then run without --channel
+# options: --only careers ask, --base-url http://localhost:8600
+```
+
+The script clicks through each flow like a visitor (AI/ML; Cybersecurity >
+Start working; AI/ML > Germany), waits for Streamlit to finish drawing, and
+refuses to save a page that is blank or has its key content off screen. If a
+button is renamed, it names the step and selector that broke and still takes
+the other shots. Ask is captured as it opens: nothing is typed and the Gemini
+key is never used.
+
+## Tech stack
+
+| Component | Technology | Purpose |
+|---|---|---|
+| UI and server | Streamlit 1.67 | Pages, navigation, dialogs, chat, caching, all in Python |
+| Charts | Plotly | Demand-over-time chart on Explore, with a monochrome template |
+| Data handling | pandas | Loading and filtering tables between the database and pages |
+| Structured data | SQLite (Python's `sqlite3`) | Fields, career paths, demand and sources, built from the CSVs |
+| Content files | JSON (`programmes.json`, `careers.json`, `field_india.json`) | Universities, roles, India pay and outlook, with validation |
+| Vector search | ChromaDB, all-MiniLM-L6-v2 embeddings | Finds the records most relevant to an Ask question |
+| LLM | Google Gemini via `google-genai` | Writes the advisor's answers, streamed |
+| Config | python-dotenv | Reads `GEMINI_API_KEY` from a git-ignored `.env` locally |
+| Fonts and icons | Instrument Serif, Inter, JetBrains Mono; Lucide SVG | Headings, body, numbers; line icons inlined as SVG |
+| Hosting | Render (`render.yaml` Blueprint) | Runs the Streamlit server; redeploys on every push to `main` |
+| Screenshots (dev only) | Playwright, with Edge, Chrome or Chromium (`requirements-dev.txt`) | Retakes the README screenshots, desktop and phone; not installed on Render |
+
+## Run locally
+
+Requires **Python 3.12**. ChromaDB has no prebuilt wheels for newer versions.
 
 ```powershell
 py -3.12 -m venv .venv
@@ -33,9 +104,12 @@ streamlit run app.py
 Open http://localhost:8501. Everything except the Ask page works without an API key.
 
 - **Gemini key:** free from https://aistudio.google.com/apikey. `.env` is git-ignored; never commit it.
-- **First run:** the database is built from the CSVs automatically, and ChromaDB downloads its embedding model (about 80 MB) to your user cache the first time someone uses Ask.
-- **After editing a CSV in `data/`:** run `python -m core.data`. The app picks up the new database on the next page load, and the search index rebuilds itself.
-- **After editing `core/` files:** if a change doesn't show up after a reload, restart `streamlit run`. Streamlit sometimes keeps an old copy of a shared module.
+- **Environment variables:**
+  - `GEMINI_API_KEY`: the advisor's key.
+  - `PATHFINDER_DEV`: optional. `1` enables the Design System page (`/design_system`) and `0` removes it. By default it exists locally and not on Render.
+- **First run:** the database is built from the CSVs automatically. ChromaDB downloads its embedding model (about 80 MB) to your user cache the first time someone uses Ask.
+- **After editing a data file in `data/`:** run `python -m core.data`. It validates everything, rebuilds the database, and lists the India figures still missing or stale. The search index rebuilds itself.
+- **After editing `core/` files:** if a change doesn't show after a reload, restart `streamlit run`. Streamlit sometimes keeps an old copy of a shared module.
 
 ## Deploy (Render)
 
@@ -43,14 +117,58 @@ Open http://localhost:8501. Everything except the Ask page works without an API 
 
 1. Sign in at [render.com](https://render.com) with GitHub.
 2. **New > Blueprint**, pick this repository, and confirm.
-3. When asked for `GEMINI_API_KEY`, paste your key. It is stored as a secret in Render and never committed. Leave it empty to run without the advisor (the other pages still work).
-4. Render installs `requirements.txt`, builds the database (`python -m core.data`) and starts Streamlit on its port. Every push to `main` redeploys.
+3. When asked for `GEMINI_API_KEY`, paste your key. Render stores it as a secret; it is never committed. Leave it empty to run without the advisor; the other pages still work.
+4. Render installs `requirements.txt`, builds the database (`python -m core.data`) and starts Streamlit on the port it assigns. Every push to `main` redeploys.
 
-Notes:
-- **Free plan:** 512 MB of memory and the service sleeps after 15 minutes without visitors, so the first visit after a pause takes about a minute. The advisor's local embedding model is the largest memory user; if Ask fails with an out-of-memory error, change `plan: free` to `plan: starter` in `render.yaml`.
-- **Python 3.12** is pinned (`PYTHON_VERSION`), because ChromaDB has no wheels for newer versions.
-- The database and search index are rebuilt on each deploy and live only on the instance's temporary disk; nothing needs to persist.
-- **Why not Vercel or GitHub Pages:** Pages only serves static files, and Vercel runs short-lived functions. Streamlit needs a long-running server that holds a live connection to each visitor.
+What the Blueprint sets:
+
+| Setting | Value | Why |
+|---|---|---|
+| `PYTHON_VERSION` | 3.12.10 | ChromaDB has no wheels for newer Pythons |
+| `GEMINI_API_KEY` | entered in the dashboard (`sync: false`) | Keeps the key out of the repo |
+| `STREAMLIT_CLIENT_SHOW_ERROR_DETAILS` | `type` | Visitors see only the error type; full tracebacks stay in the Render logs |
+| `healthCheckPath` | `/_stcore/health` | Render waits for this before sending traffic |
+| `RENDER=true` | set by Render itself | The app leaves out the Design System page when it sees it |
+
+**Free-plan limits:**
+- **Memory:** 512 MB, and the service sleeps after 15 minutes without visitors.
+- **Ask:** during testing on the free plan, the first Ask question restarted the server while it loaded the embedding model, most likely because it ran out of memory. The other pages are unaffected. Render's Starter plan has the same memory, so it won't fix this. Options are a plan with more memory, or switching Ask to Gemini's hosted embeddings so no model runs on the server.
+- **Disk:** the database and search index are rebuilt on each deploy and live only on the instance's temporary disk. Nothing needs to persist.
+
+## Project structure
+
+```
+app.py         Entry point: theme, page registry (no sidebar menu), per-page state reset
+views/         One file per page (home, explore, careers, programs, ask, design_system)
+core/          Data loading and validation, cached queries, the RAG advisor, the design system
+data/          Sources of truth: CSVs and JSON files (pathfinder.db and chroma/ are generated, git-ignored)
+assets/icons/  Lucide SVG line icons used by icon(name)
+docs/          README images (docs/screenshots/) and evaluation reports (docs/eval/)
+scripts/       Developer tools: take_screenshots.py (README images), eval_retrieval.py (retrieval evaluation)
+tests/eval/    Evaluation questions with the records each should retrieve
+render.yaml    Render deployment Blueprint
+requirements.txt / requirements-dev.txt   App dependencies / extra developer tools (Playwright)
+```
+
+`views/` is deliberately not called `pages/`: Streamlit auto-runs a folder named `pages/` on a cold start, which would skip the router in `app.py`.
+
+<details>
+<summary>File-by-file</summary>
+
+```
+core/
+  data.py         SQLite schema, CSV validation and seeding, loaders; python -m core.data rebuilds
+  programmes.py   Load and validate data/programmes.json; derived facts (verified, first deadline)
+  careers.py      Load and validate data/careers.json (roles for the Careers page)
+  india.py        Load, validate and edit data/field_india.json (India pay and outlook per field)
+  catalog.py      Which line icon stands for each field and country
+  queries.py      Cached loaders and display formatting for pages
+  agent.py        RAG advisor: index, retrieval, prompt, LLM call, citations
+  theme.py        Design system: tokens, CSS, components, icons, chart template
+.streamlit/config.toml  Streamlit theme (colours, fonts, radius) and server settings
+.env.example            Template for .env (API key, optional PATHFINDER_DEV)
+```
+</details>
 
 ## Architecture
 
@@ -60,19 +178,18 @@ Notes:
                                    ▼
 ┌──────────────────────────── Streamlit server ────────────────────────────┐
 │                                                                          │
-│  app.py ─ router: page config, theme CSS, sidebar navigation             │
+│  app.py ─ router: page config, theme CSS, pages, state reset             │
 │     │                                                                    │
 │     ├── views/home.py                                                    │
 │     ├── views/explore.py  ─┐                                             │
 │     ├── views/careers.py  ─┼──► core/queries.py ──► core/data.py         │
-│     ├── views/programs.py ─┘    (cached per DB         │                 │
-│     │                            version; money        ▼                 │
-│     │                            formatting)     data/pathfinder.db      │
+│     ├── views/programs.py ─┘    (cached per data       │                 │
+│     │                            version)              ▼                 │
+│     │                                            data/pathfinder.db      │
 │     │                                            (SQLite, generated)     │
-│     │                                                  ▲                 │
-│     └── views/ask.py ──► core/agent.py                 │ built from      │
-│           (quiz, chat)     │                     data/*.csv (git)        │
-│                            ├─ retrieve() ──► ChromaDB  data/chroma/      │
+│     │                                            + data/*.json           │
+│     └── views/ask.py ──► core/agent.py                                   │
+│           (quiz, chat)     ├─ retrieve() ──► ChromaDB  data/chroma/      │
 │                            │                 (MiniLM embeddings, local)  │
 │                            └─ stream_llm() ─────────────────────────┐    │
 │                                                                     │    │
@@ -81,7 +198,6 @@ Notes:
                                                                       │ HTTPS
                                                                       ▼
                                                           Google Gemini API
-                                                       (gemini-3.5-flash-lite)
 ```
 
 **How an Ask question is answered**
@@ -94,38 +210,145 @@ question + profile ─► embed ─► ChromaDB: 8 closest records
                      ─► [n] markers in the answer ─► source list with links + verified badges
 ```
 
-### Project layout
+## Design decisions
 
-```
-app.py                  Entry point and router
-views/                  Page files. Not named pages/: Streamlit auto-runs a folder
-                        called pages/ on a cold start, skipping the router.
-  home.py, explore.py, careers.py, programs.py, ask.py, design_system.py
-core/
-  data.py               SQLite schema, CSV validation and seeding, loaders
-  programmes.py         Load and validate data/programmes.json; derived facts (verified, first deadline)
-  careers.py            Load and validate data/careers.json (roles for the Careers page)
-  india.py              Load and validate data/field_india.json (India pay and outlook per field)
-  catalog.py            Which line icon stands for each field and country
-  queries.py            Cached loaders and display formatting for pages
-  agent.py              RAG advisor: index, retrieval, prompt, LLM call, citations
-  theme.py              Design system: tokens, CSS, components, icons, chart template
-data/                   Seed CSVs and programmes.json (sources of truth). pathfinder.db and chroma/ are generated and git-ignored.
-assets/icons/           Lucide SVG icons used by icon(name)
-.streamlit/config.toml  Streamlit theme (colours, fonts, radius) and server settings
-.env.example            Template for .env (API key)
-```
+Each choice below is what the code does today, with the trade-offs it brings.
 
-## Data
+### Streamlit for the UI and server
+- **Why:** the whole app is Python: pages, data tools and chat UI alike. The code relies on Streamlit's built-ins:
+  - `st.navigation` for pages;
+  - `st.dialog` for programme details and comparison;
+  - `st.chat_message` and `st.chat_input` for Ask;
+  - `st.cache_data` keyed on the data version;
+  - session state for each page's flow.
+- **Why not the alternatives:** a separate frontend (React or similar) with a Python API would mean two codebases and a JavaScript build for a one-person project. Server-rendered Flask or Django pages would need hand-written interactivity for dialogs, tabs and streaming chat.
+- **Advantages:**
+  - Fast to build and change.
+  - Streaming answers and dialogs come built in.
+  - One language end to end.
+- **Disadvantages:**
+  - Every click re-runs the page script on the server.
+  - Choices live in session state, not the URL, so they can't be bookmarked.
+  - The custom look is CSS on top of Streamlit's internal `data-testid`s, which can change between versions.
+  - It needs a long-running server, so static hosts are out.
 
-- **Sources of truth:** `fields.csv`, `career_paths.csv` and `field_demand.csv` (with `sources.csv` saying where each record came from), **`careers.json`** for the roles on the Careers page, and **`programmes.json`** for universities and their master's programmes.
+### SQLite for structured data
+- **Why:** `python -m core.data` builds one SQLite file from the CSVs in `data/`.
+  - Each table uses CHECK constraints and a foreign key to `sources`, so every record must cite a source.
+  - Pages join that source in for badges and links.
+  - The build writes to a temporary file and swaps it in, so a bad edit keeps the old database.
+- **Why not the alternatives:** a server database like PostgreSQL adds a service to run and secure for a small, read-only dataset. Reading the CSVs straight into pandas would lose the constraints and the source joins.
+- **Advantages:**
+  - No server.
+  - Bad data is rejected at build time, with the file, row and column named.
+  - The generated file is git-ignored, so the CSVs stay the reviewable source.
+- **Disadvantages:**
+  - The data lives on one machine.
+  - Each server instance builds its own copy.
+  - Replacing the file can fail on Windows while another process holds it open.
+
+### ChromaDB for the advisor's retrieval (RAG)
+- **Why:** `core/agent.py` turns every field, programme and career path into a text record. It stores them in an embedded ChromaDB collection in `data/chroma/`, using Chroma's default local embedding model, all-MiniLM-L6-v2.
+  - The collection carries a hash of its content and rebuilds itself only when the data changes.
+  - It runs inside the app process: no extra service and no second API key.
+- **Why not the alternatives:**
+  - A hosted vector database adds an account, a key and network calls for about 74 records.
+  - Keyword search misses questions phrased differently from the data.
+  - Sending all the data with every question would make prompts large and slow.
+- **Advantages:**
+  - Self-contained.
+  - Rebuilds automatically.
+  - Retrieval works offline once the model has been downloaded.
+- **Disadvantages:**
+  - The 80 MB model downloads on first use, which is slow on a fresh server.
+  - Loading it is the app's biggest memory cost, and it restarted the free Render instance in testing.
+  - The model is English-only.
+  - ChromaDB pins the project to Python 3.12.
+
+### Gemini API for answers
+- **Why:** the advisor uses `google-genai` with `gemini-3.5-flash-lite` (the `MODEL` constant): a fast model on the free tier, with adjustable thinking (`THINKING_LEVEL`) and streaming, so answers appear as they're written. All provider code sits in one function, `stream_llm()`.
+- **Why not the alternatives:**
+  - The advisor first used the Anthropic API and was moved to Gemini; a free tier suits a student project in development.
+  - A local open-source model would need far more memory and CPU than the app's server has.
+- **Advantages:**
+  - No cost while developing.
+  - Streamed answers.
+  - Swapping providers means rewriting one function; retrieval, prompts and citations stay the same.
+- **Disadvantages:**
+  - One key's rate limit is shared by every visitor.
+  - On the free tier Google may use prompts, including quiz answers.
+  - Model IDs get retired, so `MODEL` needs occasional updates.
+
+### JSON data files for nested content
+- **Why:** universities, roles and India figures are nested, and each comes with its own provenance, so they live in JSON:
+  - `programmes.json`: universities → programmes → tuition, intakes, eligibility;
+  - `careers.json`: roles → skills, companies, pay levels;
+  - `field_india.json`: pay and outlook, each with source, period and date.
+
+  Each file has a hand-written validator (`core/programmes.py`, `careers.py`, `india.py`). It names the exact path of a bad value, rejects a figure without a source and date, and treats `null` as "not verified". `python -m core.india` edits `field_india.json` safely from the command line.
+- **Why not the alternatives:**
+  - Flat CSVs would need dozens of columns or many linked files for this shape.
+  - Putting it in SQLite tables would make every edit a SQL statement.
+  - A spreadsheet or CMS would lose review in git and validation on rebuild.
+- **Advantages:**
+  - Readable and reviewable in git.
+  - A bad edit fails loudly with its exact location.
+  - Gaps stay visible instead of being estimated.
+- **Disadvantages:**
+  - Edited by hand, so keeping fees, deadlines and pay current is manual.
+  - Two storage styles in one project: CSV built into SQLite, and JSON read directly.
+
+### `render.yaml` for deployment
+- **Why:** the Render Blueprint keeps the whole deployment in the repo:
+  - build and start commands;
+  - the pinned Python version;
+  - the health check and auto-deploy on push;
+  - the key declared as a dashboard secret;
+  - short error messages for visitors.
+
+  Render runs a long-lived web service, which Streamlit needs for its live connection to each visitor.
+- **Why not the alternatives:**
+  - GitHub Pages serves only static files, and Vercel runs short-lived serverless functions; neither can run Streamlit.
+  - Streamlit Community Cloud would also work. Render was the host chosen for this project, and its Blueprint keeps the settings versioned.
+- **Advantages:**
+  - Reproducible setup.
+  - Deploys on every push.
+  - The key never touches git.
+  - Developer-only pages and error details are hidden from visitors automatically.
+- **Disadvantages:**
+  - The free plan sleeps after 15 minutes idle.
+  - 512 MB is too little for Ask's local embedding model.
+  - The disk is temporary, so data is rebuilt on every deploy.
+
+## Data sources and disclaimer
+
+> **Disclaimer.** Fees, deadlines, pay and job outlook in Pathfinder are
+> **indicative only**. They were copied from public pages on the dates shown and
+> change often. Always confirm on the university's or employer's official site
+> before applying or deciding. Values marked "Not verified" or "Check official
+> site" could not be confirmed.
+
+Where the data comes from:
+
+| Data | Source |
+|---|---|
+| Field summaries, key technologies, US job outlook, preparation level | O*NET (US Department of Labor), via each field's closest occupation |
+| Learning roadmaps | roadmap.sh |
+| Role descriptions and daily tasks | My Next Move (US Department of Labor), paraphrased |
+| Role skills and tools | O*NET OnLine (Knowledge, "In Demand" technologies, Essential Skills) |
+| Role entry-level pay in India | PayScale India (self-reported salaries) |
+| India job outlook | Naukri JobSpeak (AI/ML, October 2026, via Staffing Industry Analysts) |
+| Universities and programmes | Each university's official programme pages |
+| Career-path stages, demand-over-time chart | Pathfinder's own estimates, labelled as such |
+
 - **Every record cites a source.** The database rejects any record without one.
-- **`verified = 1`** means the key figures were checked on the publisher's own page on the recorded date; the source's notes say what was checked. **`verified = 0`** marks estimates, and the app labels them "Estimate · unverified".
+- **Verified sources:** `verified = 1` means the key figures were checked on the publisher's own page on the recorded date. `verified = 0` marks estimates, labelled "Estimate · unverified" in the app.
 - **Fees** are stored in their own currency, with the period and the year they apply to. They are never converted.
-- **Salaries** are early-career pay in India, in lakh rupees per year.
-- **Validated rebuilds:** `python -m core.data` checks every row. A bad value, unknown field or missing source is reported by file, row and column, and the old database is kept.
+- **Pay** is in lakh rupees per year.
 
-**Fields** (`fields.csv`). Each field cites its closest O*NET occupation in `sources.csv` (the Explore page itself shows only "Compiled from public career data"); that row's `url` is the source link, `recorded_on` the date it was last checked and `verified` its status.
+### Fields (`data/fields.csv`)
+
+Each field cites its closest O*NET occupation in `sources.csv`. The Explore page itself shows only "Compiled from public career data".
 
 | Field | O*NET occupation | roadmap.sh |
 |---|---|---|
@@ -136,74 +359,83 @@ assets/icons/           Lucide SVG icons used by icon(name)
 | IoT & Embedded Systems | 17-2061.00 Computer Hardware Engineers | none exists |
 | Software Engineering | 15-1252.00 Software Developers | /software-design-architecture |
 
-- `demand_trend` is O*NET's **US** job outlook ("Bright, will grow rapidly" is stored as `rising`).
+- `demand_trend` is O*NET's **US** job outlook ("Bright, will grow rapidly" is stored as `rising`), shown as the small "United States" line.
 - `difficulty` is the O*NET **Job Zone** (1–5, how much preparation is needed), shown as "Preparation".
-- `key_skills` are technologies O*NET lists for the occupation.
-- **Field salaries in `fields.csv` are no longer shown.** The Explore field page reads India pay and outlook from `data/field_india.json` (below).
-- A field with any blank figure stays `verified = 0` and is labelled "Unverified · some figures missing".
-
-Current state:
-- **Fields:** 6, all sourced from O*NET and roadmap.sh on 2026-11-30, all unverified because pay is missing. Three map to an imperfect O*NET match (AI/ML, Cloud & DevOps, IoT & Embedded); the source notes say how.
-- **Programmes:** see below.
-- **Career paths:** a job route and a higher-studies route for all 6 fields. Stages are qualitative early-planning guides (`seed-estimate`); years-to-senior and pay are blank ("Not verified") because no source covers them.
-- **Demand-over-time figures:** illustrative estimates for AI/ML and Cybersecurity. Replace them with published data before relying on them.
+- Three fields map to an imperfect O*NET match (AI/ML, Cloud & DevOps, IoT & Embedded); the source notes say how.
+- **Career paths** (`career_paths.csv`): a job route and a higher-studies route for all 6 fields. Stages are qualitative early-planning guides; years-to-senior and pay are blank ("Not verified").
+- **Demand over time** (`field_demand.csv`): illustrative estimates for AI/ML and Cybersecurity only. Replace them with published data before relying on them.
 
 ### India pay and outlook (`data/field_india.json`)
 
-- One record per field:
+- **One record per field:**
   - `pay`: a fresher range in INR lakh per year for one named `role` (salary sites list job titles, not fields), with `experience` band, `year`, `source_name`, `source_url` and `last_checked`.
-  - `outlook`: `level` Rising / Steady / Declining, a one-line `reason`, `period`, source, `source_kind` (`primary` = the publisher's own page, `secondary` = a report quoting it) and `last_checked`.
-- `null` means not verified: the tile shows "Not verified" with its own badge, and tapping the badge's (i) explains what is missing. Filled-in figures clear their badges automatically.
-- Secondary sources carry a "Secondary report" badge. Figures older than 120 days (outlook) or 365 days (pay) carry a "Check again" badge.
-- **Edit from the command line** (validates before saving; writes today's date):
+  - `outlook`: `level` (Rising / Steady / Declining), a one-line `reason`, `period`, source, `source_kind` (`primary` = the publisher's own page, `secondary` = a report quoting it) and `last_checked`.
+- **Empty values:** `null` shows as "Not verified" with a badge. Filled-in figures clear their badges automatically.
+- **Other badges:** secondary sources carry a "Secondary report" badge. Figures older than 120 days (outlook) or 365 days (pay) carry a "Check again" badge.
+- **Editing:** use the command line, which validates before saving and writes today's date:
   ```
   python -m core.india                                   # status: missing / stale / secondary, per field
-  python -m core.india set-pay ai-ml --role "Machine Learning Engineer" --min 6 --max 12       --experience "0-1 years" --year 2026 --source-name AmbitionBox --url https://www.ambitionbox.com/...
-  python -m core.india set-outlook ai-ml --level Rising --reason "..." --period "November 2026"       --source-name "Naukri JobSpeak" --url https://... --kind primary
+  python -m core.india set-pay ai-ml --role "Machine Learning Engineer" --min 6 --max 12 \
+      --experience "0-1 years" --year 2026 --source-name AmbitionBox --url https://www.ambitionbox.com/...
+  python -m core.india set-outlook ai-ml --level Rising --reason "..." --period "November 2026" \
+      --source-name "Naukri JobSpeak" --url https://... --kind primary
   python -m core.india clear-pay ai-ml                   # back to Not verified
   python -m core.data                                    # rebuild; prints what is still missing or stale
   ```
-- Today: AI/ML outlook is **Rising** (Naukri JobSpeak, October 2026, via Staffing Industry Analysts: secondary). All pay and the other outlooks are null. AmbitionBox, Naukri and Glassdoor block automated reading, so ranges are entered by hand.
-- The advisor (Ask) reads the same file, so its answers give India pay and outlook first and the US outlook second.
-- The old `salary_min_lpa` / `salary_max_lpa` columns were removed from `fields.csv` (database schema v6).
+- **Today:** the AI/ML outlook is **Rising** (secondary source). All pay figures and the other outlooks are empty. AmbitionBox, Naukri and Glassdoor block automated reading, so ranges are entered by hand.
+- **The advisor** reads the same file, so its answers give India pay and outlook first.
 
 ### Careers roles (`data/careers.json`)
 
 - **16 roles across the 6 fields** (2–3 per field), each tied to one US occupation profile.
-- `what_you_do` and `day` (3 tasks) paraphrase the occupation's **My Next Move** page; `skills.core` / `tools` / `soft` are names copied from its **O*NET OnLine** page (Knowledge; the technologies O*NET flags **In Demand** in job postings for that occupation, with generic office apps dropped and capped at 8; Essential Skills). Both links are in `sources`.
-- `pay` (entry / mid / senior, INR lakh per year): each level is a range `{min, max}`, a published average `{avg, basis}`, or null. 15 of 16 roles have an **entry-level average from PayScale India** (self-reported, under 1 year of experience; the `year` field holds the page's "updated" date, some from 2023). Mid and senior are null: PayScale's page text doesn't show them. A pay figure is rejected on rebuild unless it has a year, a source URL and a `last_checked` date.
-- `companies` (product / service / startup / government) stay **null** until a published source exists. Empty pay levels and company groups collapse into one short line on the page instead of empty slots.
+- **Descriptions:** `what_you_do` and `day` (3 tasks) paraphrase the occupation's My Next Move page.
+- **Skills:** `skills.core`, `tools` and `soft` are copied from O*NET OnLine. Tools are the technologies O*NET flags "In Demand" in job postings, with generic office apps dropped and capped at 8.
+- **Pay:** `pay` covers entry, mid and senior. 15 of 16 roles have an entry-level average from PayScale India (under 1 year of experience; some pages were last updated in 2023). Mid and senior are empty. A pay figure is rejected unless it has a year, a source URL and a `last_checked` date.
+- **Companies:** `companies` stay empty until a published source exists. Empty pay levels and company groups collapse into one short line on the page.
 
 ### Programmes (`data/programmes.json`)
 
-- **One file, read directly.** Universities, each with programmes: fields (Explore slugs), degree, duration, language, tuition (amount, currency, period, who it applies to, year), intakes and deadlines, eligibility (degree, minimum grade, IELTS, TOEFL, entrance exam), official programme URL, source URL, `last_checked`.
-- **Validated on every load and every `python -m core.data`.** A bad edit fails with the exact path, e.g. `universities[3].programmes[1].tuition.currency: must be a 3-letter ISO code`.
-- **`null` means not confirmed.** The app shows "Check official site" and a "Not verified" badge. Values are copied as the official page words them (durations, deadlines, grades) and never converted or estimated.
+- **What's stored:** universities, each with programmes, with these details for each programme:
+  - fields, degree, duration, language;
+  - tuition: amount, currency, period, who pays it, year;
+  - intakes and deadlines;
+  - eligibility: degree, minimum grade, IELTS, TOEFL, entrance exam;
+  - the official programme URL, a source URL and `last_checked`.
+- **Validated on every load and every rebuild.** A bad edit fails with the exact path, e.g. `universities[3].programmes[1].tuition.currency: must be a 3-letter ISO code`.
+- **`null` means not confirmed.** The app shows "Check official site" and a "Not verified" badge. Values are copied as the official page words them, and never converted or estimated.
 - **Coverage (checked 2026-11-30): 18 universities, 56 programmes.**
-  - India: IIT Delhi, IIT Bombay, IIT Madras, IIT Hyderabad, IIIT Hyderabad. Only IIIT Hyderabad publishes a readable fee; 2027 deadlines are not yet out. The NIRF ranking site refused access, so no ranks are recorded.
+  - India: IIT Delhi, IIT Bombay, IIT Madras, IIT Hyderabad, IIIT Hyderabad. Only IIIT Hyderabad publishes a readable fee, and 2027 deadlines are not yet out.
   - Germany: TUM, KIT, TU Darmstadt, TU Berlin, RWTH Aachen.
-  - Ireland: Trinity College Dublin, DCU, University of Limerick, University of Galway. UCD blocks automated access, so it is not listed.
-  - Sweden: KTH, Chalmers, Uppsala, Lund. Linköping's programme list could not be read.
+  - Ireland: Trinity College Dublin, DCU, University of Limerick, University of Galway.
+  - Sweden: KTH, Chalmers, Uppsala, Lund.
 - **Adding a university:** copy an existing entry, fill only what the official page states, leave the rest `null`, then run `python -m core.data`.
 
 ## Design system
 
 - **Look:** strictly black, white and greys; generous whitespace; 1px borders; no shadows; subtle rounded corners.
 - **Fonts:** Instrument Serif for headings, Inter for body text, JetBrains Mono for numbers only. A stat whose value is a word, like "Rising", uses the serif.
+- **Interaction:** only things that do something react to hover: click cards, buttons and links. Stats, chips, badges and info cards stay still.
 - **Components** (import from `core.theme`):
-  - Layout: `section_title`, `card`, `card_grid` (`with card_grid(key):` a responsive 3/2/1-column grid of `choice_card`s), `choice_card` (a whole card that acts as a button, no page reload; the only card with a hover state), `page_header` (Back to Home, optional in-page Back / Start over, and a text breadcrumb), `stat`, `badges`, `breadcrumb`
-  - Facts: `fact_html` / `facts` (icon, label, value; a `None` value shows "Check official site" with a "Not verified" badge)
-  - Text: `chips`, `steps`, `note` (none of these react to hover or clicks)
-  - Data: `range_bars`, `plotly_chart`
-  - Icons: `icon(name)`, which inlines a Lucide line icon
-  - See them all on the **Design System** page.
+  - **Layout:**
+    - `section_title`, `card`, `stat`, `badges`, `breadcrumb`;
+    - `card_grid`: a responsive 3/2/1-column grid of click cards;
+    - `choice_card`: a whole card that acts as a button, with no page reload;
+    - `page_header`: Back to Home, an optional Back or Start over, and the breadcrumb.
+  - **Facts and badges:**
+    - `fact_html` / `facts`: icon, label, value; an empty value shows "Check official site" with a "Not verified" badge;
+    - `info_badge_html`: a badge with a tap-to-open note;
+    - `stat_line_html`: a small second line inside a stat.
+  - **Text:** `chips`, `steps`, `note`.
+  - **Charts:** `plotly_chart`, `range_bars`.
+  - **Icons:** `icon(name)`, which inlines a Lucide line icon.
+  - See them all on the Design System page, at `/design_system` (local only).
 - **Charts:**
-  - No gridlines. Lines are named inside the plot, so charts keep their width on phones.
-  - Keep to **4 series or fewer**. For more, use `plotly_chart(fig, highlight="Name")`.
-  - Always use `plotly_chart()` rather than `st.plotly_chart`, or Streamlit's own chart theme overrides the style.
+  - No gridlines; lines are named inside the plot.
+  - At most 4 series; for more, use `plotly_chart(fig, highlight="Name")`.
+  - Always use `plotly_chart()`, not `st.plotly_chart`, or Streamlit's own chart theme overrides the style.
 - **Phones:** below 640px the layout switches to one column, with tighter margins, section gaps and heading sizes.
 
-**Adding a page:** create `views/my_page.py` (no `set_page_config`; `app.py` handles it), then add `st.Page("views/my_page.py", title="My page")` to the navigation in `app.py`.
+**Adding a page:** create `views/my_page.py`, without `set_page_config` (`app.py` handles it). Then add `st.Page("views/my_page.py", title="My page")` to the navigation in `app.py`.
 
 ## AI advisor
 
@@ -212,61 +444,64 @@ Settings are constants at the top of `core/agent.py`:
 | Constant | Default | Meaning |
 |---|---|---|
 | `MODEL` | `gemini-3.5-flash-lite` | Stable, fast, on the Gemini free tier (checked 2026-11-30). |
-| `THINKING_LEVEL` | `"medium"` | How much the model reasons first. For this model: `minimal`, `low`, `medium`, `high`. |
+| `THINKING_LEVEL` | `"medium"` | How much the model reasons first: `minimal`, `low`, `medium`, `high`. |
 | `TOP_K` | `8` | Records sent per question. |
 | `MAX_OUTPUT_TOKENS` | `8192` | Includes thinking tokens. |
 
-- **Grounded answers:** the system prompt tells the model to answer only from the retrieved records and to cite every fact with `[n]`. For a decision it gives a recommendation, the reasons, a job-vs-studies comparison and a next step.
-- **Swapping the LLM:** all provider code is in one function, `stream_llm(system, turns)`. Rewrite that function to use another provider; retrieval, prompting and citations don't change.
-- **Free-tier caveats:** Google may use prompts and answers, including the student's quiz answers, to improve its products, and requests per minute are capped. A paid key removes both; use one before real students do.
+- **Grounded answers:** the system prompt tells the model to answer only from the retrieved records and to cite every fact with `[n]`. For a decision, it gives a recommendation, the reasons, a job-vs-studies comparison and a next step.
+- **Swapping the LLM:** all provider code is in `stream_llm(system, turns)`. Rewrite that one function to use another provider.
+- **Free-tier caveats:** Google may use prompts and answers, including the student's quiz answers, to improve its products, and requests per minute are capped. Use a paid key before real students do.
 
-## Why each technology
+## Evaluation
 
-**Streamlit (UI and server)**
-- The whole app, data tools and chat UI included, is Python, so one person can build and change it quickly.
-- Built-in chat elements, forms, tables and caching covered most of what this app needed.
-- Trade-off: layout control is limited. The custom look is CSS on top of Streamlit's internals (see risks below).
+How well does the advisor find the right records? `tests/eval/questions.json` has
+40 questions in six kinds, each with the records that should come back. Where
+possible those are chosen by rule from the data, e.g. "every cybersecurity programme
+in Germany". `scripts/eval_retrieval.py` scores five ways of finding records on the
+same 8 slots the app uses. No LLM and no API key are involved: this measures only
+what reaches the prompt. The full report, with every question, is in
+[docs/eval/retrieval.md](docs/eval/retrieval.md).
 
-**Plotly (charts)**
-- Interactive hover tooltips with no extra work.
-- A custom template keeps every chart monochrome.
-- Works natively in Streamlit.
-- Simple charts (pay ranges) are plain HTML instead, because they reflow better on phones.
+| System | Hit@8 | Recall@8 | MRR |
+|---|---|---|---|
+| Embeddings (all-MiniLM-L6-v2) | 100% | 84% | 0.82 |
+| **Embeddings + field fill (what the app does)** | 100% | **87%** | 0.82 |
+| Keyword (BM25) | 100% | 81% | 0.79 |
+| Hybrid (BM25 + embeddings, rank fusion) | 100% | 85% | **0.88** |
+| Rule filter (field, country and university names) | 82% | 78% | 0.66 |
 
-**pandas (tables)**
-- Filtering and formatting tables of programmes is a few lines.
-- `st.dataframe` takes DataFrames directly.
+*Hit@8: at least one right record in the 8 sent. Recall@8: share of the right records
+sent. MRR: how high the first right one ranks (1.0 = first).*
 
-**SQLite (structured data)**
-- No server to run: one file, built from CSVs that stay readable and reviewable in git.
-- Constraints catch bad data, and SQL joins attach each record's source.
-- More than fast enough for a read-only dataset this size.
+Recall by question type:
 
-**ChromaDB (vector search for the advisor)**
-- Runs inside the app process and stores to a local folder, so there's no extra service.
-- Comes with a small embedding model that runs locally, so retrieval needs no second API key.
+| Question type | App | Keyword | Hybrid | Rule filter |
+|---|---|---|---|---|
+| Field overview, job vs study (12) | 100% | 100% | 100% | 100% |
+| Field + country (10) | 84% | 85% | 96% | 96% |
+| Named university (6) | 92% | 100% | 100% | 100% |
+| Paraphrase, no field named (7) | **81%** | 48% | 50% | 0% |
+| Comparison: cheapest, earliest... (5) | 68% | 52% | 60% | 70% |
 
-**Google Gemini, via `google-genai` (answers)**
-- Free tier for development.
-- A fast model with adjustable thinking.
-- Google's official SDK supports streaming, so answers appear as they're written.
-- Kept behind one function so the provider can change.
+**What this shows:**
+- **On this small dataset, plain keyword search is nearly as good overall** (81% vs 87%) and takes 0.1 ms instead of about 0.2 s per question.
+- **Embeddings earn their place on paraphrases.** "I like protecting networks from hackers" never names a field: the app finds 81% of the right records, keyword search 48%, and the rule filter nothing.
+- **Exact names favour keyword search.** Universities like "KTH" and country-plus-field questions score 96–100% with keyword-based methods.
 
-**CSV files as the data source**
-- People who aren't developers can review and edit data.
-- Git shows exactly what changed.
-- Validation on rebuild stops bad edits.
+**Where the app falls short** (14 of 40 questions below full recall):
+1. **Comparisons don't fit in 8 slots.** "Which cybersecurity master's has the earliest deadline?" needs every cybersecurity programme, but a field has more than 8, and 3 slots go to the field overview and career paths. A comparison should filter by field first and send all matching programmes in a compact form.
+2. **The fill step ignores the country.** It swaps in same-field programmes from other countries and pushes out the right ones, so on field-plus-country questions the app (84%) does worse than plain embeddings (90%).
+3. **Embeddings miss exact names.** "What master's programmes does KTH offer?" finds 2 of 4.
+4. **Vocabulary gaps.** "Robots and smart devices" pulls in AI records instead of embedded systems.
 
-**Instrument Serif, Inter, JetBrains Mono (fonts)**
-- A serif for character in headings, a highly legible sans for body text, and a monospace with even-width digits so numbers line up.
-- All free Google Fonts.
+**Likely next step:** hybrid search, which ranks best overall, with a country-aware fill and a "send the whole field" path for comparisons. Measure it with the same script before switching.
 
-**Lucide icons, inlined as SVG**
-- Consistent line icons that take the text colour.
-- No icon font or extra requests; only the icons used are in `assets/icons/`.
+Not yet measured: whether the answers stay faithful to the records they cite (needs the Gemini API), and the cost and latency of whole answers.
 
-**python-dotenv**
-- Keeps the API key in a git-ignored `.env` file, not in code.
+```powershell
+python scripts/eval_retrieval.py           # print the results
+python scripts/eval_retrieval.py --write   # also update docs/eval/retrieval.md and .json
+```
 
 ## What could break at scale
 
@@ -276,32 +511,35 @@ likelihood.
 
 **Users and traffic**
 
-1. **One Gemini key for everyone.** All students share one key's rate limit. The free tier is capped at a low number of requests per minute (see Google's rate-limit page for current numbers), so a classroom using Ask at once would hit "quota used up" errors. There are also no per-user limits, so one user can exhaust it for all.
-2. **Streamlit's model is one process with a live connection per user.** Every click re-runs the page script on the server, and each session's chat and quiz answers live in that process's memory.
+1. **One Gemini key for everyone.** All students share one key's rate limit. A classroom using Ask at once would hit "quota used up" errors, and there are no per-user limits.
+2. **One process holds every session.** Every click re-runs the page script on the server, and each session's chat and quiz answers live in that process's memory.
    - CPU becomes the limit as users grow.
    - A restart wipes every session.
-   - Running several servers needs a load balancer with sticky sessions.
-3. **Navigation is deliberately narrow.** Only the sidebar, the four Home cards and labelled buttons (Back to Home, Back, Start over, Open Careers) change what you see; nothing redirects on its own. Choices live in session state, not the URL, so a field or country can't be bookmarked or shared. `app.py` clears each page's flow (`explore_*`, `careers_*`, `prog_*`, `cmp-*`) when the user switches page, so every page starts fresh; Ask keeps its chat and profile on purpose.
+   - Several servers would need a load balancer with sticky sessions.
+3. **Memory on small hosts.** Ask's local embedding model doesn't fit comfortably in 512 MB; see Deploy.
 4. **Streaming answers hold a worker per question.** Long answers at medium thinking keep the server busy for several seconds each.
 
 **Data and search**
 
-5. **Local files don't share across servers.** SQLite and ChromaDB live on one machine's disk. With several servers, each builds its own copy, and they can drift apart or race while rebuilding. Rebuilding replaces the database file, which on Windows can fail while another process has it open.
-6. **The retrieval tricks assume a tiny dataset.** Sending 8 of 68 records works now, and "complete the field's set" relies on a field having only a few programmes.
-   - With hundreds of programmes per field, the set won't fit in the prompt, so retrieval needs metadata filters (field, country, fee) and ranking.
-   - Each record is embedded whole, with no chunking. The embedding model reads only the start of long text, and it's English-only.
-7. **The first Ask request downloads the 80 MB embedding model.** That's slow on a fresh deploy, and it fails completely without internet access.
-8. **The data goes stale.** Fees and deadlines change every year, and they're kept up to date by hand in CSVs and JSON. The demand-over-time figures are still estimates.
+5. **Local files don't share across servers.** SQLite and ChromaDB live on one machine's disk. With several servers, each builds its own copy, and the copies can drift apart.
+6. **Retrieval assumes a tiny dataset.** Sending 8 of 74 records works now.
+   - With hundreds of programmes per field, retrieval would need metadata filters (field, country, fee) and ranking.
+   - Records are embedded whole, with no chunking, and the embedding model is English-only.
+7. **The first Ask request downloads the 80 MB embedding model.** That's slow on a fresh deploy, and it fails without internet access.
+8. **The data goes stale.** Fees, deadlines and pay change every year and are updated by hand. `python -m core.india` flags stale India figures; the rest has no automatic reminder.
 
 **Answer quality and safety**
 
-9. **Citations are only as good as the model's `[n]` markers.** A wrong or missing number isn't detected, and the cited text isn't checked against the answer.
+9. **Citations are only as good as the model's `[n]` markers.** A wrong or missing number isn't detected.
 10. **Prompt injection.** Students type free text into the prompt. The system prompt asks the model to stay on the data, but nothing enforces it.
-11. **Model churn.** Google retires and reroutes model IDs; `gemini-2.5-flash` is rerouted to another model from 2026-12-01. When `MODEL` stops working, the app says so, but someone has to update it.
+11. **Model churn.** Google retires model IDs. When `MODEL` stops working, the app says so, but someone has to update it.
 12. **Privacy.** On the free tier, student questions and quiz answers (including CGPA) may be used by Google. That isn't acceptable for real students without a paid key and a privacy notice.
 
 **Maintenance**
 
-13. **The styling depends on Streamlit's internals.** The CSS targets Streamlit's `data-testid` attributes, which have already changed once (the old `data-baseweb` selectors stopped working in 1.67). A Streamlit upgrade can silently undo parts of the design. Pin the version and check the Design System page after every upgrade.
-14. **No automated test suite in the repo.** The checks during development ran from a scratch folder. Moving them into `tests/` with CI would catch regressions.
-15. **Big tables on phones.** The programme table scrolls sideways. With more columns or rows it needs a card layout on phones instead.
+13. **The styling depends on Streamlit's internals.** The CSS targets Streamlit's `data-testid` attributes, which change between versions. Pin the version and check the Design System page after every upgrade.
+14. **No automated test suite in the repo.** There's a retrieval evaluation (see Evaluation), but the page and data checks used during development ran from a scratch folder. Moving them into `tests/` with CI would catch regressions.
+
+## License
+
+MIT. See [LICENSE](LICENSE).
