@@ -5,7 +5,8 @@ import plotly.graph_objects as go
 import streamlit as st
 
 from core.theme import (
-    COLORS, FONTS, available_icons, card, icon, plotly_chart, section_title, stat,
+    COLORS, FONTS, available_icons, back_link, badge_html, badges, card, chips, icon, note,
+    plotly_chart, section_title, source_badge_html, stat, steps,
 )
 
 # ---- Hero --------------------------------------------------------------
@@ -97,6 +98,20 @@ with s3:
     stat("Avg. course length", "2.0 yrs", delta="0%", caption="flat", icon_name="clock")
 with s4:
     stat("Fields tracked", "48", icon_name="layers")
+
+# ---- Badges, chips, steps, back link -----------------------------------
+section_title("Badges, chips and steps", eyebrow="Component",
+              subtitle="badge_html() + badges(), source_badge_html(), chips(), steps(), back_link(), note()", divider=True)
+badges(badge_html("Rising demand", "solid"), badge_html("Difficulty 3 / 5"),
+       source_badge_html(True), source_badge_html(False))
+chips(["Python", "Linear algebra", "SQL", "Deep learning", "Git"])
+s1, s2 = st.columns(2, gap="large")
+with s1:
+    steps(["Junior Developer", "Software Engineer", "Senior Engineer", "Tech Lead"],
+          title="Start working", icon_name="briefcase")
+with s2:
+    back_link("#", "Back link")
+    note("note(): small muted text for sources and caveats.")
 
 # ---- Charts ------------------------------------------------------------
 section_title("Charts", eyebrow="Plotly", subtitle="Template 'pathfinder': up to 4 grey series, each with its own dash "

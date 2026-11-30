@@ -3,8 +3,12 @@
 Run with:  streamlit run app.py
 
 This file runs before every page: it applies the theme once and defines the
-sidebar navigation. Page content lives in pages/. To add a page, create the
-file there and add an st.Page(...) line below.
+sidebar navigation. To add a page, create the file in views/ and add an
+st.Page(...) line below.
+
+Page files live in views/, deliberately not pages/: Streamlit auto-runs files
+in a folder named pages/ on a cold start, bypassing this router (no theme,
+raw sidebar).
 """
 
 import streamlit as st
@@ -16,10 +20,13 @@ setup_page()
 nav = st.navigation(
     {
         "": [
-            st.Page("pages/home.py", title="Home", icon=":material/home:", default=True),
+            st.Page("views/home.py", title="Home", icon=":material/home:", default=True),
+            st.Page("views/explore.py", title="Explore", icon=":material/explore:"),
+            st.Page("views/compare.py", title="Compare", icon=":material/compare_arrows:"),
+            st.Page("views/programs.py", title="Programmes", icon=":material/school:", url_path="programs"),
         ],
         "Developer": [
-            st.Page("pages/design_system.py", title="Design System", icon=":material/palette:"),
+            st.Page("views/design_system.py", title="Design System", icon=":material/palette:"),
         ],
     }
 )

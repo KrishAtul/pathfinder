@@ -301,6 +301,50 @@ a.pf-card:hover {{ opacity: 1; transform: translateY(-1px); }}
   font: 500 .75rem/1.2 var(--pf-mono); color: var(--pf-ink);
 }}
 .pf-delta.pf-down {{ color: var(--pf-muted); border-style: dashed; }}
+
+.pf-badge {{
+  display: inline-flex; align-items: center; gap: .3rem; padding: .2rem .55rem;
+  border: 1px solid var(--pf-ink); border-radius: 999px;
+  font: 500 .72rem/1.2 var(--pf-body); color: var(--pf-ink); white-space: nowrap;
+}}
+.pf-badge.pf-solid {{ background: var(--pf-ink); color: var(--pf-surface); }}
+.pf-badge.pf-muted {{ border-color: var(--pf-border-strong); border-style: dashed; color: var(--pf-muted); }}
+.pf-badges {{ display: flex; flex-wrap: wrap; gap: .5rem; margin-bottom: .5rem; }}
+
+.pf-chips {{ display: flex; flex-wrap: wrap; gap: .5rem; }}
+.pf-chip {{
+  padding: .4rem .85rem; border: 1px solid var(--pf-border); border-radius: 999px;
+  font-size: .9rem; color: var(--pf-ink); background: var(--pf-surface);
+  transition: border-color var(--pf-ease);
+}}
+.pf-chip:hover {{ border-color: var(--pf-ink); }}
+
+.pf-steps {{ list-style: none; margin: 0; padding: 0; }}
+.pf-steps-title {{ display: flex; align-items: center; gap: .5rem; margin-bottom: 1rem;
+  font: 500 .72rem/1 var(--pf-body); letter-spacing: .14em; text-transform: uppercase; color: var(--pf-muted); }}
+.pf-step {{ position: relative; display: flex; gap: 1rem; padding-bottom: 1.25rem; }}
+.pf-step:last-child {{ padding-bottom: 0; }}
+.pf-step::before {{
+  content: ""; position: absolute; left: 13px; top: 28px; bottom: 0; width: 1px; background: var(--pf-border);
+}}
+.pf-step:last-child::before {{ display: none; }}
+.pf-step-num {{
+  flex: 0 0 28px; height: 28px; display: inline-flex; align-items: center; justify-content: center;
+  border: 1px solid var(--pf-ink); border-radius: 999px; background: var(--pf-surface);
+  font: 500 .75rem/1 var(--pf-mono); color: var(--pf-ink);
+}}
+.pf-step:last-child .pf-step-num {{ background: var(--pf-ink); color: var(--pf-surface); }}
+.pf-step-label {{ padding-top: .2rem; font-size: .95rem; color: var(--pf-ink); }}
+
+.pf-back {{
+  display: inline-flex; align-items: center; gap: .4rem; font-size: .88rem;
+  color: var(--pf-muted) !important; text-decoration: none !important; transition: color var(--pf-ease);
+}}
+.pf-back:hover {{ color: var(--pf-ink) !important; opacity: 1; }}
+.pf-back .pf-icon {{ transition: transform var(--pf-ease); }}
+.pf-back:hover .pf-icon {{ transform: translateX(-3px); }}
+
+.pf-note {{ font-size: .82rem; color: var(--pf-muted); line-height: 1.6; }}
 </style>
 """
 
@@ -392,7 +436,10 @@ def card_html(
         parts.append(f'<span class="pf-card-footer"><span>{e(footer or "")}</span>{arrow}</span>')
     inner = "".join(parts)
     if href:
-        return f'<a class="pf-card" href="{e(href, quote=True)}" target="_self">{inner}</a>'
+        # Other sites open in a new tab; in-app links replace the page.
+        external = href.startswith(("http://", "https://"))
+        target = 'target="_blank" rel="noopener noreferrer"' if external else 'target="_self"'
+        return f'<a class="pf-card" href="{e(href, quote=True)}" {target}>{inner}</a>'
     return f'<span class="pf-card">{inner}</span>'
 
 
@@ -457,15 +504,76 @@ def stat(
     _render(stat_html(label, value, delta, caption, icon_name, direction))
 
 
+def badge_html(
+    text: str,
+    variant: Literal["outline", "solid", "muted"] = "outline",
+    icon_name: str | None = None,
+) -> str:
+    """A small pill label. `solid` for emphasis, `muted` (dashed) for caveats."""
+    cls = {"outline": "pf-badge", "solid": "pf-badge pf-solid", "muted": "pf-badge pf-muted"}[variant]
+    ico = icon(icon_name, 12, 2) if icon_name else ""
+    return f'<span class="{cls}">{ico}{html.escape(text)}</span>'
+
+
+def source_badge_html(verified: bool | int) -> str:
+    """'Verified' (solid outline) or 'Estimate' (dashed) for a record's source."""
+    if verified:
+        return badge_html("Verified source", "outline", "badge-check")
+    return badge_html("Estimate · unverified", "muted", "circle-alert")
+
+
+def badges(*badge_markup: str) -> None:
+    """Render several badge_html() strings in one wrapping row."""
+    _render(f'<div class="pf-badges">{"".join(badge_markup)}</div>')
+
+
+def chips(items: list[str]) -> None:
+    """A wrapping row of plain-text chips, e.g. a list of skills."""
+    inner = "".join(f'<span class="pf-chip">{html.escape(str(i))}</span>' for i in items)
+    _render(f'<div class="pf-chips">{inner}</div>')
+
+
+def steps_html(stages: list[str], title: str | None = None, icon_name: str | None = None) -> str:
+    head = ""
+    if title:
+        head = f'<div class="pf-steps-title">{icon(icon_name, 14) if icon_name else ""}{html.escape(title)}</div>'
+    items = "".join(
+        f'<li class="pf-step"><span class="pf-step-num">{n}</span>'
+        f'<span class="pf-step-label">{html.escape(s)}</span></li>'
+        for n, s in enumerate(stages, start=1)
+    )
+    return f'<div>{head}<ol class="pf-steps">{items}</ol></div>'
+
+
+def steps(stages: list[str], title: str | None = None, icon_name: str | None = None) -> None:
+    """A numbered vertical roadmap. The last stage (the goal) is filled in."""
+    _render(steps_html(stages, title, icon_name))
+
+
+def back_link(href: str, label: str = "Back") -> None:
+    """A quiet 'back' link with an arrow that nudges left on hover."""
+    _render(
+        f'<a class="pf-back" href="{html.escape(href, quote=True)}" target="_self">'
+        f'{icon("arrow-left", 15)}{html.escape(label)}</a>'
+    )
+
+
+def note(text: str) -> None:
+    """Small muted footnote text, for sources and caveats."""
+    _render(f'<p class="pf-note">{html.escape(text)}</p>')
+
+
 # ---------------------------------------------------------------------------
 # Plotly
 # ---------------------------------------------------------------------------
 
 def _plotly_template() -> go.layout.Template:
     c = COLORS
+    # No gridlines: one baseline on x, unlined y with a few ticks. Values that
+    # matter are labelled directly (end labels, text on bars) instead.
     axis = dict(
-        showgrid=True, gridcolor=c["grid"], gridwidth=1, zeroline=False, automargin=True,
-        showline=True, linecolor=c["border"], linewidth=1, ticks="",
+        showgrid=False, zeroline=False, automargin=True,
+        showline=True, linecolor=c["border_strong"], linewidth=1, ticks="",
         tickfont=dict(family=FONTS["mono"], size=11, color=c["muted"]),
         title=dict(font=dict(family=FONTS["body"], size=12, color=c["muted"]), standoff=12),
     )
@@ -476,13 +584,13 @@ def _plotly_template() -> go.layout.Template:
                    x=0, xanchor="left", xref="paper", y=1, yanchor="top", yref="container", pad=dict(t=4)),
         paper_bgcolor=c["surface"], plot_bgcolor=c["surface"],
         colorway=SERIES,
-        xaxis=axis, yaxis={**axis, "showline": False},
+        xaxis=axis, yaxis={**axis, "showline": False, "nticks": 4},
         legend=dict(orientation="h", yanchor="bottom", y=1.02, xanchor="left", x=0,
                     font=dict(size=12, color=c["ink_2"]), bgcolor="rgba(0,0,0,0)"),
         hoverlabel=dict(bgcolor=c["surface"], bordercolor=c["ink"],
                         font=dict(family=FONTS["mono"], size=12, color=c["ink"])),
         hovermode="x unified",
-        margin=dict(l=8, r=8, t=84, b=8),
+        margin=dict(l=8, r=8, t=16, b=8),  # plotly_chart() adds room for a title/legend
         bargap=0.35,
         barcornerradius=4,
     )
@@ -570,8 +678,8 @@ def plotly_chart(
     n = len(_series_traces(fig))
     if highlight:
         _apply_highlight(fig, highlight)
-        if n > MAX_SERIES:
-            fig.update_layout(showlegend=False)  # pale greys in a legend are noise; end labels carry names
+        if end_labels or n > MAX_SERIES:
+            fig.update_layout(showlegend=False)  # end labels name every line; a legend repeats them
     elif n > MAX_SERIES:
         _log.warning(
             "Chart has %d series but the monochrome palette distinguishes %d. "
@@ -580,6 +688,11 @@ def plotly_chart(
         )
     if end_labels:
         _add_end_labels(fig, highlight)
+    # Top margin only as tall as what sits above the plot.
+    has_title = bool(fig.layout.title.text)
+    has_legend = fig.layout.showlegend is not False and n >= 2
+    top = 16 + (44 if has_title else 0) + (28 if has_legend else 0)
+    fig.update_layout(margin_t=max(fig.layout.margin.t or 0, top))
     if height:
         fig.update_layout(height=height)
     st.plotly_chart(

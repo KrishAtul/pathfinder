@@ -13,6 +13,7 @@ sources        Where each record came from, and whether it has been verified.
 fields         Career fields (AI/ML, Cybersecurity, ...): summary, salary
                range, demand trend, difficulty.
 field_skills   The key skills for each field, in display order.
+field_demand   A yearly demand index per field (2020 = 100), for trend charts.
 programs       Higher-studies programmes: university, country, fees,
                eligibility, typical deadline.
 career_paths   Routes into each field, marked ``job`` or ``higher_studies``.
@@ -67,7 +68,7 @@ SEED_DIR = DATA_DIR                     # where the seed CSVs live
 SQLITE_PATH = DATA_DIR / "pathfinder.db"
 CHROMA_DIR = DATA_DIR / "chroma"
 
-SCHEMA_VERSION = 2  # v2: programs.fee_year
+SCHEMA_VERSION = 3  # v2: programs.fee_year; v3: field_demand
 
 # ---------------------------------------------------------------------------
 # Schema
@@ -101,6 +102,14 @@ CREATE TABLE IF NOT EXISTS field_skills (
     skill      TEXT NOT NULL,
     position   INTEGER NOT NULL,                    -- display order, 1-based
     PRIMARY KEY (field_id, skill)
+);
+
+CREATE TABLE IF NOT EXISTS field_demand (
+    field_id      INTEGER NOT NULL REFERENCES fields(id) ON DELETE CASCADE,
+    year          INTEGER NOT NULL CHECK (year BETWEEN 1990 AND 2100),
+    demand_index  REAL NOT NULL CHECK (demand_index >= 0),   -- 2020 = 100
+    source_id     TEXT NOT NULL REFERENCES sources(id),
+    PRIMARY KEY (field_id, year)
 );
 
 CREATE TABLE IF NOT EXISTS programs (
@@ -143,7 +152,7 @@ CREATE INDEX IF NOT EXISTS idx_paths_field      ON career_paths(field_id);
 """
 
 # Child tables first, so deletes respect foreign keys.
-_SEED_TABLES = ["career_paths", "programs", "field_skills", "fields", "sources"]
+_SEED_TABLES = ["career_paths", "programs", "field_demand", "field_skills", "fields", "sources"]
 
 
 class SeedError(ValueError):
@@ -252,6 +261,9 @@ _CSV_SPECS: dict[str, dict[str, Callable[[str], Any]]] = {
         "demand_trend": _choice("rising", "stable", "declining"),
         "difficulty": _int, "source_id": _text,
     },
+    "field_demand.csv": {
+        "field_slug": _text, "year": _int, "demand_index": _float, "source_id": _text,
+    },
     "programs.csv": {
         "slug": _text, "field_slug": _text, "university": _text, "program": _text,
         "degree": _text, "country": _text, "duration_months": _opt_int,
@@ -318,14 +330,17 @@ def seed_from_csv(conn: sqlite3.Connection, seed_dir: Path | str = SEED_DIR) -> 
     fields = read_seed_csv("fields.csv", seed_dir)
     programs = read_seed_csv("programs.csv", seed_dir)
     paths = read_seed_csv("career_paths.csv", seed_dir)
+    demand = read_seed_csv("field_demand.csv", seed_dir)
 
     # Every record must cite a known source; name the offender rather than
     # relying on SQLite's generic "FOREIGN KEY constraint failed".
     source_ids = {s["id"] for s in sources}
-    for file, rows in (("fields.csv", fields), ("programs.csv", programs), ("career_paths.csv", paths)):
+    for file, rows in (("fields.csv", fields), ("programs.csv", programs),
+                       ("career_paths.csv", paths), ("field_demand.csv", demand)):
         for r in rows:
             if r["source_id"] not in source_ids:
-                raise SeedError(f"{file}: '{r['slug']}' cites unknown source_id '{r['source_id']}'")
+                label = r.get("slug") or f"{r['field_slug']} {r['year']}"
+                raise SeedError(f"{file}: '{label}' cites unknown source_id '{r['source_id']}'")
 
     init_schema(conn)
     try:
@@ -359,9 +374,16 @@ def seed_from_csv(conn: sqlite3.Connection, seed_dir: Path | str = SEED_DIR) -> 
                 out = []
                 for r in rows:
                     if r["field_slug"] not in field_ids:
-                        raise SeedError(f"{file}: '{r['slug']}' has unknown field_slug '{r['field_slug']}'")
+                        label = r.get("slug") or f"{r['field_slug']} {r.get('year', '')}".strip()
+                        raise SeedError(f"{file}: '{label}' has unknown field_slug '{r['field_slug']}'")
                     out.append({**r, "field_id": field_ids[r["field_slug"]]})
                 return out
+
+            conn.executemany(
+                "INSERT INTO field_demand (field_id, year, demand_index, source_id) "
+                "VALUES (:field_id, :year, :demand_index, :source_id)",
+                with_field_id(demand, "field_demand.csv"),
+            )
 
             conn.executemany(
                 "INSERT INTO programs (slug, field_id, university, program, degree, country, "
@@ -385,7 +407,7 @@ def seed_from_csv(conn: sqlite3.Connection, seed_dir: Path | str = SEED_DIR) -> 
 
     return {
         "sources": len(sources), "fields": len(fields), "field_skills": skill_count,
-        "programs": len(programs), "career_paths": len(paths),
+        "field_demand": len(demand), "programs": len(programs), "career_paths": len(paths),
     }
 
 
@@ -532,6 +554,21 @@ def load_career_paths(
     return df
 
 
+def load_demand(field: str | None = None, path: Path | str = SQLITE_PATH) -> pd.DataFrame:
+    """Yearly demand index per field (2020 = 100), optionally for one field slug.
+
+    Columns: field_slug, field_name, year, demand_index, source_id,
+    source_name, source_url, source_verified. Sorted by field, then year.
+    """
+    sql = (
+        "SELECT f.slug AS field_slug, f.name AS field_name, d.year, d.demand_index, "
+        f"d.source_id, {_SOURCE_COLS} FROM field_demand d "
+        "JOIN fields f ON f.id = d.field_id JOIN sources s ON s.id = d.source_id "
+        "WHERE (:field IS NULL OR f.slug = :field) ORDER BY f.name, d.year"
+    )
+    return _query(sql, {"field": field}, path)
+
+
 def load_sources(path: Path | str = SQLITE_PATH) -> pd.DataFrame:
     """All sources, with how many records cite each one.
 
@@ -542,7 +579,8 @@ def load_sources(path: Path | str = SQLITE_PATH) -> pd.DataFrame:
         "SELECT s.*, "
         "(SELECT COUNT(*) FROM fields WHERE source_id = s.id) + "
         "(SELECT COUNT(*) FROM programs WHERE source_id = s.id) + "
-        "(SELECT COUNT(*) FROM career_paths WHERE source_id = s.id) AS record_count "
+        "(SELECT COUNT(*) FROM career_paths WHERE source_id = s.id) + "
+        "(SELECT COUNT(*) FROM field_demand WHERE source_id = s.id) AS record_count "
         "FROM sources s ORDER BY s.verified DESC, s.name",
         path=path,
     )
