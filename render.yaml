@@ -20,3 +20,7 @@ services:
         value: 3.12.10    # ChromaDB has no wheels for newer Pythons; matches the local .venv
       - key: GEMINI_API_KEY
         sync: false       # entered in the Render dashboard, never committed
+      - key: STREAMLIT_CLIENT_SHOW_ERROR_DETAILS
+        value: type       # visitors see only the error type; full tracebacks stay in the Render logs
+      # The Design System page is hidden automatically here (Render sets RENDER=true).
+      # To show it on Render, add PATHFINDER_DEV=1 in the dashboard.

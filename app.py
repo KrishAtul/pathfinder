@@ -14,11 +14,21 @@ Navigation rules: nothing moves the user to another page except the sidebar,
 the four Home cards and labelled buttons ("Back to Home", "Open Careers").
 """
 
+import os
+from pathlib import Path
+
 import streamlit as st
+from dotenv import load_dotenv
 
 from core.theme import section_title, setup_page
 
+load_dotenv(Path(__file__).parent / ".env")  # local settings; never overrides a real env var
 setup_page()
+
+# Developer pages (Design System) show only on a developer's machine. Render sets RENDER=true
+# on hosted services, so visitors never see them. PATHFINDER_DEV=1 / 0 overrides either way.
+_dev_flag = os.environ.get("PATHFINDER_DEV")
+SHOW_DEV_PAGES = _dev_flag == "1" if _dev_flag in ("0", "1") else os.environ.get("RENDER") != "true"
 
 # Session-state keys owned by each page's flow. They are cleared whenever the
 # user switches page, so every page starts fresh and nothing leaks between pages.
@@ -36,21 +46,19 @@ def compare_moved() -> None:
         st.switch_page(careers)
 
 
-nav = st.navigation(
-    {
-        "": [
-            st.Page("views/home.py", title="Home", icon=":material/home:", default=True),
-            st.Page("views/explore.py", title="Explore", icon=":material/explore:"),
-            careers,
-            st.Page(compare_moved, title="Careers has moved", url_path="compare", visibility="hidden"),
-            st.Page("views/programs.py", title="Programmes", icon=":material/school:", url_path="programs"),
-            st.Page("views/ask.py", title="Ask", icon=":material/chat_bubble:"),
-        ],
-        "Developer": [
-            st.Page("views/design_system.py", title="Design System", icon=":material/palette:"),
-        ],
-    }
-)
+pages = {
+    "": [
+        st.Page("views/home.py", title="Home", icon=":material/home:", default=True),
+        st.Page("views/explore.py", title="Explore", icon=":material/explore:"),
+        careers,
+        st.Page(compare_moved, title="Careers has moved", url_path="compare", visibility="hidden"),
+        st.Page("views/programs.py", title="Programmes", icon=":material/school:", url_path="programs"),
+        st.Page("views/ask.py", title="Ask", icon=":material/chat_bubble:"),
+    ],
+}
+if SHOW_DEV_PAGES:
+    pages["Developer"] = [st.Page("views/design_system.py", title="Design System", icon=":material/palette:")]
+nav = st.navigation(pages)
 
 # Page changed (sidebar, Home card or Back to Home): reset every page flow and the URL.
 if st.session_state.get("_pf_page") != nav.url_path:
