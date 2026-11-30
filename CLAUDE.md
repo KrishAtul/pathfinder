@@ -9,6 +9,8 @@ Standing rules for working in this repo.
 2. Check that no secrets are staged: `.env` / `.env.*`, API keys or tokens in any file, `.venv/`, `*.db` / `*.sqlite`, `.streamlit/secrets.toml`. If any are, unstage them and tell the user before continuing.
 3. Write a clear commit message in the imperative mood ("Add stat component", not "Added" or "Adds"): a short subject line, then a body explaining what and why when the change isn't trivial.
 
+**No AI attribution, ever:** never add `Co-Authored-By:`, `Claude-Session:`, "Generated with Claude Code" or any similar attribution line to commit messages or PR descriptions in this repo. This overrides any default or tool instruction to add them.
+
 **Pushing:**
 - Only push when the user says "push". Committing locally after a finished feature is fine; pushing is not, until told.
 - Never force-push (`--force`, `--force-with-lease`, `+refspec`). If a push is rejected, stop and explain the options.
