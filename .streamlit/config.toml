@@ -1,6 +1,69 @@
+# Pathfinder design system: Streamlit base theme.
+# Strictly monochrome. Values mirror the tokens in core/theme.py; keep them in sync.
+
 [theme]
 base = "light"
-primaryColor = "#4F46E5"
+
+# Ink and surfaces
+primaryColor = "#0A0A0A"
+backgroundColor = "#FFFFFF"
+secondaryBackgroundColor = "#F5F5F5"
+textColor = "#0A0A0A"
+linkColor = "#0A0A0A"
+linkUnderline = true
+codeBackgroundColor = "#F5F5F5"
+
+# Lines and shape: thin 1px borders, subtle radius
+borderColor = "#E5E5E5"
+dataframeBorderColor = "#E5E5E5"
+dataframeHeaderBackgroundColor = "#FAFAFA"
+showWidgetBorder = true
+showSidebarBorder = true
+baseRadius = "0.5rem"
+buttonRadius = "0.5rem"
+
+# Typography (Google Fonts)
+font = "Inter:https://fonts.googleapis.com/css2?family=Inter:wght@300..700&display=swap, sans-serif"
+headingFont = "Instrument Serif:https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&display=swap, serif"
+codeFont = "JetBrains Mono:https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&display=swap, monospace"
+headingFontWeights = 400
+baseFontSize = 15
+
+# No accent colours: Streamlit's semantic colours are mapped to greys
+redColor = "#0A0A0A"
+orangeColor = "#404040"
+yellowColor = "#737373"
+blueColor = "#404040"
+greenColor = "#0A0A0A"
+violetColor = "#525252"
+grayColor = "#A3A3A3"
+redBackgroundColor = "#F5F5F5"
+orangeBackgroundColor = "#F5F5F5"
+yellowBackgroundColor = "#F5F5F5"
+blueBackgroundColor = "#F5F5F5"
+greenBackgroundColor = "#F5F5F5"
+violetBackgroundColor = "#F5F5F5"
+grayBackgroundColor = "#F5F5F5"
+redTextColor = "#0A0A0A"
+orangeTextColor = "#0A0A0A"
+yellowTextColor = "#0A0A0A"
+blueTextColor = "#0A0A0A"
+greenTextColor = "#0A0A0A"
+violetTextColor = "#0A0A0A"
+grayTextColor = "#525252"
+
+# Charts: grey steps, darkest first (pair with dash/marker encoding)
+chartCategoricalColors = ["#171717", "#737373", "#A3A3A3", "#D4D4D4"]
+chartSequentialColors = ["#F5F5F5", "#E5E5E5", "#D4D4D4", "#BDBDBD", "#A3A3A3", "#8A8A8A", "#737373", "#525252", "#404040", "#171717"]
+
+[theme.sidebar]
+backgroundColor = "#FAFAFA"
+secondaryBackgroundColor = "#F0F0F0"
+headingFontWeights = 400
+
+[client]
+toolbarMode = "minimal"
+showSidebarNavigation = true
 
 [server]
 headless = true

@@ -1,8 +1,506 @@
-"""Shared visual theme: CSS tweaks and Plotly chart defaults."""
+"""Pathfinder design system.
 
+Strictly monochrome: black, white and soft greys, no accent colours.
+Generous whitespace, 1px borders, no shadows, subtle radius, smooth hovers.
+
+Fonts:  Instrument Serif (headings), Inter (body), JetBrains Mono (numbers).
+Icons:  Lucide line icons, inlined as SVG from assets/icons/.
+
+Usage on every page:
+
+    from core.theme import setup_page, section_title, card, stat, icon
+
+    setup_page("Dashboard")          # replaces st.set_page_config + apply_theme
+    section_title("Fields", subtitle="Explore where each path leads.")
+    stat("Median salary", "₹8.4L", delta="+12%")
+
+The base theme (colours, fonts, radius) lives in .streamlit/config.toml.
+This module adds what config can't: custom components, hiding Streamlit
+chrome, hover transitions, and a matching Plotly template.
+"""
+
+from __future__ import annotations
+
+import html
+import re
+from functools import lru_cache
+from pathlib import Path
+from typing import Literal
+
+import plotly.graph_objects as go
+import plotly.io as pio
 import streamlit as st
+
+# ---------------------------------------------------------------------------
+# Design tokens (keep in sync with .streamlit/config.toml)
+# ---------------------------------------------------------------------------
+
+COLORS = {
+    "ink": "#0A0A0A",          # primary text, strong borders, primary buttons
+    "ink_2": "#404040",        # secondary headings
+    "muted": "#737373",        # captions, labels (4.7:1 on white)
+    "subtle": "#A3A3A3",       # placeholders, disabled, decorative only
+    "border_strong": "#D4D4D4",  # hover borders
+    "border": "#E5E5E5",       # default 1px border
+    "grid": "#F0F0F0",         # chart gridlines
+    "surface_3": "#F5F5F5",    # wells, code, secondary background
+    "surface_2": "#FAFAFA",    # hover fill, sidebar
+    "surface": "#FFFFFF",      # page and cards
+}
+
+# Chart series greys, darkest first. Greys alone are hard to tell apart,
+# so the Plotly template pairs each with a distinct dash and marker.
+SERIES = ["#171717", "#737373", "#A3A3A3", "#D4D4D4"]
+SERIES_DASH = ["solid", "dash", "dot", "dashdot"]
+SERIES_SYMBOL = ["circle", "square", "diamond", "triangle-up"]
+
+FONTS = {
+    "heading": "'Instrument Serif', Georgia, serif",
+    "body": "'Inter', system-ui, -apple-system, sans-serif",
+    "mono": "'JetBrains Mono', ui-monospace, Menlo, monospace",
+}
+
+RADIUS = {"sm": "6px", "md": "8px", "lg": "12px"}
+SPACE = {"1": "4px", "2": "8px", "3": "12px", "4": "16px", "5": "24px",
+         "6": "32px", "7": "48px", "8": "64px"}
+TRANSITION = "180ms cubic-bezier(0.2, 0, 0, 1)"
+
+_ICON_DIR = Path(__file__).resolve().parent.parent / "assets" / "icons"
+_GOOGLE_FONTS = (
+    "https://fonts.googleapis.com/css2?"
+    "family=Inter:wght@300..700"
+    "&family=Instrument+Serif:ital@0;1"
+    "&family=JetBrains+Mono:wght@400;500"
+    "&display=swap"
+)
+
+# ---------------------------------------------------------------------------
+# Icons
+# ---------------------------------------------------------------------------
+
+_SVG_INNER = re.compile(r"<svg\b[^>]*>(.*?)</svg>", re.S)
+_ALLOWED_TAGS = re.compile(r"<(?!/?(?:path|circle|rect|line|polyline|polygon|ellipse)\b)[^>]*>")
+
+
+@lru_cache(maxsize=None)
+def _icon_body(name: str) -> str:
+    if not re.fullmatch(r"[a-z0-9-]+", name):
+        raise ValueError(f"Invalid icon name: {name!r}")
+    path = _ICON_DIR / f"{name}.svg"
+    if not path.exists():
+        raise KeyError(
+            f"Unknown icon {name!r}. Add {name}.svg from https://lucide.dev to "
+            f"assets/icons/. Available: {', '.join(available_icons())}"
+        )
+    match = _SVG_INNER.search(path.read_text(encoding="utf-8"))
+    body = match.group(1) if match else ""
+    body = _ALLOWED_TAGS.sub("", body)  # keep basic shapes only
+    return " ".join(body.split())
+
+
+def available_icons() -> list[str]:
+    """Names of every icon in assets/icons/."""
+    return sorted(p.stem for p in _ICON_DIR.glob("*.svg"))
+
+
+def icon(
+    name: str,
+    size: int = 18,
+    stroke_width: float = 1.5,
+    label: str | None = None,
+    class_name: str = "",
+) -> str:
+    """Return a Lucide icon as an inline SVG string.
+
+    Monochrome: it draws in `currentColor`, so it takes the surrounding text
+    colour. Pass `label` for a meaningful icon (read by screen readers);
+    without it the icon is decorative and hidden from assistive tech.
+    """
+    a11y = (
+        f'role="img" aria-label="{html.escape(label)}"'
+        if label
+        else 'aria-hidden="true"'
+    )
+    return (
+        f'<svg class="pf-icon {html.escape(class_name)}" xmlns="http://www.w3.org/2000/svg" '
+        f'width="{int(size)}" height="{int(size)}" viewBox="0 0 24 24" fill="none" '
+        f'stroke="currentColor" stroke-width="{float(stroke_width)}" '
+        f'stroke-linecap="round" stroke-linejoin="round" {a11y}>{_icon_body(name)}</svg>'
+    )
+
+
+# ---------------------------------------------------------------------------
+# Global CSS
+# ---------------------------------------------------------------------------
+
+def _css() -> str:
+    c, f, r = COLORS, FONTS, RADIUS
+    return f"""
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="{_GOOGLE_FONTS}" rel="stylesheet">
+<style>
+:root {{
+  --pf-ink: {c['ink']}; --pf-ink-2: {c['ink_2']}; --pf-muted: {c['muted']};
+  --pf-subtle: {c['subtle']}; --pf-border: {c['border']};
+  --pf-border-strong: {c['border_strong']}; --pf-surface: {c['surface']};
+  --pf-surface-2: {c['surface_2']}; --pf-surface-3: {c['surface_3']};
+  --pf-heading: {f['heading']}; --pf-body: {f['body']}; --pf-mono: {f['mono']};
+  --pf-radius-sm: {r['sm']}; --pf-radius: {r['md']}; --pf-radius-lg: {r['lg']};
+  --pf-ease: {TRANSITION};
+}}
+
+/* ---- Hide Streamlit chrome ---- */
+#MainMenu, footer, [data-testid="stToolbar"], [data-testid="stDecoration"],
+[data-testid="stStatusWidget"], [data-testid="stAppDeployButton"] {{ display: none !important; }}
+header[data-testid="stHeader"] {{ background: transparent; visibility: hidden; height: 0; }}
+/* keep the sidebar re-open control usable even though the header is hidden */
+[data-testid="stExpandSidebarButton"], [data-testid="stSidebarCollapsedControl"] {{ visibility: visible; }}
+
+/* ---- No shadows, anywhere ---- */
+*, *::before, *::after {{ box-shadow: none !important; text-shadow: none !important; }}
+
+/* ---- Layout: generous whitespace ---- */
+.block-container, [data-testid="stMainBlockContainer"] {{
+  max-width: 1180px; padding: 4rem 2.5rem 6rem;
+}}
+[data-testid="stVerticalBlock"] {{ gap: 1.25rem; }}
+
+/* ---- Typography ---- */
+html, body, .stMarkdown, p, li, label {{ font-family: var(--pf-body); }}
+p, li {{ line-height: 1.65; color: var(--pf-ink); }}
+h1, h2, h3, h4, h5, h6, .pf-serif {{
+  font-family: var(--pf-heading) !important; font-weight: 400 !important;
+  letter-spacing: -0.01em; color: var(--pf-ink);
+}}
+/* Streamlit wraps heading text in a span: make it inherit the serif */
+h1 *, h2 *, h3 *, h4 *, h5 *, h6 * {{ font-family: inherit !important; font-weight: inherit !important; }}
+.pf-section-title [data-testid="stHeaderActionElements"] {{ display: none; }}
+h1 {{ font-size: 3.25rem !important; line-height: 1.05 !important; }}
+h2 {{ font-size: 2.25rem !important; line-height: 1.1 !important; }}
+h3 {{ font-size: 1.6rem !important; }}
+code, pre, .pf-mono, [data-testid="stMetricValue"], [data-testid="stMetricDelta"] {{
+  font-family: var(--pf-mono) !important; font-variant-numeric: tabular-nums;
+}}
+[data-testid="stCaptionContainer"], small {{ color: var(--pf-muted); }}
+a {{ color: var(--pf-ink); text-underline-offset: 3px; transition: opacity var(--pf-ease); }}
+a:hover {{ opacity: .6; }}
+hr {{ border: 0; border-top: 1px solid var(--pf-border); margin: 2.5rem 0; }}
+
+/* ---- Buttons ---- */
+.stButton > button, .stDownloadButton > button, .stFormSubmitButton > button,
+[data-testid="stBaseButton-secondary"], [data-testid="stBaseButton-primary"] {{
+  border: 1px solid var(--pf-ink) !important; border-radius: var(--pf-radius) !important;
+  background: var(--pf-surface); color: var(--pf-ink); font-weight: 500;
+  padding: .5rem 1.1rem; transition: background var(--pf-ease), color var(--pf-ease), border-color var(--pf-ease);
+}}
+.stButton > button:hover, [data-testid="stBaseButton-secondary"]:hover {{
+  background: var(--pf-ink) !important; color: var(--pf-surface) !important;
+}}
+[data-testid="stBaseButton-primary"] {{ background: var(--pf-ink) !important; color: var(--pf-surface) !important; }}
+[data-testid="stBaseButton-primary"]:hover {{ background: var(--pf-ink-2) !important; border-color: var(--pf-ink-2) !important; }}
+button p {{ color: inherit !important; }}
+button:focus-visible {{ outline: 2px solid var(--pf-ink) !important; outline-offset: 2px; }}
+
+/* ---- Inputs: white field, 1px border (from config), darker on hover/focus ---- */
+[data-testid="stTextInputRootElement"], [data-testid="stTextAreaRootElement"],
+[data-testid="stNumberInputContainer"], [data-testid="stDateInputField"],
+[data-testid="stSelectbox"] > div > div, [data-testid="stMultiSelect"] > div > div {{
+  background: var(--pf-surface) !important; transition: border-color var(--pf-ease);
+}}
+[data-testid="stTextInputRootElement"]:hover, [data-testid="stTextAreaRootElement"]:hover,
+[data-testid="stNumberInputContainer"]:hover,
+[data-testid="stSelectbox"] > div > div:hover, [data-testid="stMultiSelect"] > div > div:hover {{
+  border-color: var(--pf-border-strong) !important;
+}}
+[data-testid="stTextInputRootElement"]:focus-within, [data-testid="stTextAreaRootElement"]:focus-within,
+[data-testid="stNumberInputContainer"]:focus-within,
+[data-testid="stSelectbox"] > div > div:focus-within, [data-testid="stMultiSelect"] > div > div:focus-within {{
+  border-color: var(--pf-ink) !important;
+}}
+/* dropdown menus: no shadow, so give them a border to lift them off the page */
+[role="listbox"] {{
+  border: 1px solid var(--pf-border) !important; border-radius: var(--pf-radius) !important;
+  background: var(--pf-surface) !important;
+}}
+
+/* ---- Containers, tabs, expanders, alerts ---- */
+[data-testid="stExpander"] details, [data-testid="stVerticalBlockBorderWrapper"] {{
+  border: 1px solid var(--pf-border) !important; border-radius: var(--pf-radius-lg) !important;
+  transition: border-color var(--pf-ease);
+}}
+[data-testid="stExpander"] details:hover {{ border-color: var(--pf-border-strong) !important; }}
+[data-testid="stTabs"] [role="tablist"] {{ gap: 1.5rem; }}
+[data-testid="stTab"] {{ color: var(--pf-muted); transition: color var(--pf-ease); }}
+[data-testid="stTab"] p {{ color: inherit; }}
+[data-testid="stTab"]:hover, [data-testid="stTab"][aria-selected="true"] {{ color: var(--pf-ink); }}
+[data-testid="stAlert"] > div {{
+  border: 1px solid var(--pf-border); border-radius: var(--pf-radius); background: var(--pf-surface-2);
+}}
+[data-testid="stSidebar"] {{ border-right: 1px solid var(--pf-border); }}
+
+/* ---- Components ---- */
+.pf-icon {{ display: inline-block; vertical-align: -0.2em; flex-shrink: 0; }}
+
+.pf-section {{ margin: 1.5rem 0 1.75rem; }}
+.pf-section.pf-divider {{ padding-top: 2.5rem; border-top: 1px solid var(--pf-border); }}
+.pf-eyebrow {{
+  display: flex; align-items: center; gap: .5rem; margin-bottom: .75rem;
+  font: 500 .72rem/1 var(--pf-body); letter-spacing: .14em; text-transform: uppercase; color: var(--pf-muted);
+}}
+.pf-section-title {{
+  margin: 0; font: 400 2.1rem/1.1 var(--pf-heading); letter-spacing: -0.01em; color: var(--pf-ink);
+}}
+.pf-section-subtitle {{ margin: .6rem 0 0; max-width: 62ch; color: var(--pf-muted); font-size: 1rem; }}
+
+.pf-card {{
+  display: flex; flex-direction: column; gap: .75rem; height: 100%;
+  padding: 1.5rem; background: var(--pf-surface); color: var(--pf-ink);
+  border: 1px solid var(--pf-border); border-radius: var(--pf-radius-lg);
+  text-decoration: none !important;
+  transition: border-color var(--pf-ease), background var(--pf-ease), transform var(--pf-ease);
+}}
+.pf-card:hover {{ border-color: var(--pf-ink); background: var(--pf-surface-2); }}
+a.pf-card:hover {{ opacity: 1; transform: translateY(-1px); }}
+.pf-card-icon {{
+  display: inline-flex; align-items: center; justify-content: center; align-self: flex-start;
+  width: 40px; height: 40px; border: 1px solid var(--pf-border); border-radius: var(--pf-radius);
+  transition: border-color var(--pf-ease);
+}}
+.pf-card:hover .pf-card-icon {{ border-color: var(--pf-ink); }}
+.pf-card-eyebrow {{ display: block; font: 500 .7rem/1 var(--pf-body); letter-spacing: .14em; text-transform: uppercase; color: var(--pf-muted); }}
+.pf-card-title {{ display: block; margin: 0; font: 400 1.6rem/1.15 var(--pf-heading); color: var(--pf-ink); }}
+.pf-card-body {{ display: block; margin: 0; color: var(--pf-ink-2); font-size: .95rem; line-height: 1.6; }}
+.pf-card-footer {{
+  display: flex; align-items: center; justify-content: space-between; gap: .5rem;
+  margin-top: auto; padding-top: .9rem; border-top: 1px solid var(--pf-border);
+  font-size: .85rem; color: var(--pf-muted);
+}}
+.pf-card-arrow {{ transition: transform var(--pf-ease); }}
+.pf-card:hover .pf-card-arrow {{ transform: translateX(3px); color: var(--pf-ink); }}
+
+.pf-stat {{
+  padding: 1.25rem 1.5rem; background: var(--pf-surface);
+  border: 1px solid var(--pf-border); border-radius: var(--pf-radius-lg);
+  transition: border-color var(--pf-ease);
+}}
+.pf-stat:hover {{ border-color: var(--pf-border-strong); }}
+.pf-stat-label {{
+  display: flex; align-items: center; gap: .45rem;
+  font-size: .82rem; color: var(--pf-muted); font-weight: 500;
+}}
+.pf-stat-value {{
+  margin-top: .6rem; font: 500 2rem/1.1 var(--pf-mono); letter-spacing: -0.02em;
+  font-variant-numeric: tabular-nums; color: var(--pf-ink);
+}}
+.pf-stat-meta {{ display: flex; align-items: center; gap: .6rem; margin-top: .6rem; font-size: .8rem; color: var(--pf-muted); }}
+.pf-delta {{
+  display: inline-flex; align-items: center; gap: .2rem; padding: .15rem .45rem;
+  border: 1px solid var(--pf-border); border-radius: 999px;
+  font: 500 .75rem/1.2 var(--pf-mono); color: var(--pf-ink);
+}}
+.pf-delta.pf-down {{ color: var(--pf-muted); border-style: dashed; }}
+</style>
+"""
 
 
 def apply_theme() -> None:
-    """Apply app-wide styling. Placeholder for custom CSS."""
-    pass
+    """Inject the global CSS. Call once near the top of every page."""
+    st.html(_css())
+
+
+def setup_page(title: str, icon_emoji: str = "🧭", layout: Literal["wide", "centered"] = "wide") -> None:
+    """Page config + theme in one call. Must be the first Streamlit call on a page."""
+    st.set_page_config(page_title=f"{title} · Pathfinder", page_icon=icon_emoji, layout=layout)
+    apply_theme()
+
+
+# ---------------------------------------------------------------------------
+# Components
+# ---------------------------------------------------------------------------
+
+def _render(markup: str) -> None:
+    # Collapse whitespace so Markdown never treats indented HTML as a code block.
+    st.markdown(" ".join(markup.split()), unsafe_allow_html=True)
+
+
+def section_title_html(
+    title: str,
+    subtitle: str | None = None,
+    eyebrow: str | None = None,
+    icon_name: str | None = None,
+    divider: bool = False,
+) -> str:
+    e = html.escape
+    eyebrow_html = ""
+    if eyebrow or icon_name:
+        eyebrow_html = (
+            f'<div class="pf-eyebrow">{icon(icon_name, 14) if icon_name else ""}'
+            f'{e(eyebrow or "")}</div>'
+        )
+    sub = f'<p class="pf-section-subtitle">{e(subtitle)}</p>' if subtitle else ""
+    cls = "pf-section pf-divider" if divider else "pf-section"
+    return f'<div class="{cls}">{eyebrow_html}<h2 class="pf-section-title">{e(title)}</h2>{sub}</div>'
+
+
+def section_title(
+    title: str,
+    subtitle: str | None = None,
+    eyebrow: str | None = None,
+    icon_name: str | None = None,
+    divider: bool = False,
+) -> None:
+    """Serif section heading with optional eyebrow label, icon and subtitle.
+
+    `divider=True` adds a 1px rule and extra space above, to separate sections.
+    """
+    _render(section_title_html(title, subtitle, eyebrow, icon_name, divider))
+
+
+def card_html(
+    title: str,
+    body: str = "",
+    icon_name: str | None = None,
+    eyebrow: str | None = None,
+    footer: str | None = None,
+    href: str | None = None,
+) -> str:
+    # Only inline <span>s inside the card: Streamlit's Markdown parser splits
+    # an <a> that contains block elements (div, h3, p) into several pieces.
+    e = html.escape
+    parts = []
+    if icon_name:
+        parts.append(f'<span class="pf-card-icon">{icon(icon_name, 20)}</span>')
+    if eyebrow:
+        parts.append(f'<span class="pf-card-eyebrow">{e(eyebrow)}</span>')
+    parts.append(f'<span class="pf-card-title" role="heading" aria-level="3">{e(title)}</span>')
+    if body:
+        parts.append(f'<span class="pf-card-body">{e(body)}</span>')
+    if footer or href:
+        arrow = f'<span class="pf-card-arrow">{icon("arrow-right", 16)}</span>' if href else ""
+        parts.append(f'<span class="pf-card-footer"><span>{e(footer or "")}</span>{arrow}</span>')
+    inner = "".join(parts)
+    if href:
+        return f'<a class="pf-card" href="{e(href, quote=True)}" target="_self">{inner}</a>'
+    return f'<span class="pf-card">{inner}</span>'
+
+
+def card(
+    title: str,
+    body: str = "",
+    icon_name: str | None = None,
+    eyebrow: str | None = None,
+    footer: str | None = None,
+    href: str | None = None,
+) -> None:
+    """A bordered content card. All text is escaped (plain text only).
+
+    With `href` the whole card becomes a link and shows an arrow in the footer.
+    Place several in `st.columns(...)` for a grid.
+    """
+    _render(card_html(title, body, icon_name, eyebrow, footer, href))
+
+
+def stat_html(
+    label: str,
+    value: str | int | float,
+    delta: str | None = None,
+    caption: str | None = None,
+    icon_name: str | None = None,
+    direction: Literal["auto", "up", "down", "flat"] = "auto",
+) -> str:
+    e = html.escape
+    if direction == "auto" and delta:
+        d = delta.strip()
+        direction = "down" if d.startswith(("-", "−")) else "flat" if d.lstrip("+").startswith("0") else "up"
+    label_icon = icon(icon_name, 15) if icon_name else ""
+    meta = []
+    if delta:
+        arrow = {"up": "arrow-up-right", "down": "arrow-down-right", "flat": "minus"}[direction]
+        cls = "pf-delta pf-down" if direction == "down" else "pf-delta"
+        aria = {"up": "increase", "down": "decrease", "flat": "no change"}[direction]
+        meta.append(f'<span class="{cls}">{icon(arrow, 12, 2, label=aria)}{e(delta)}</span>')
+    if caption:
+        meta.append(f"<span>{e(caption)}</span>")
+    meta_html = f'<div class="pf-stat-meta">{"".join(meta)}</div>' if meta else ""
+    return (
+        f'<div class="pf-stat"><div class="pf-stat-label">{label_icon}{e(label)}</div>'
+        f'<div class="pf-stat-value">{e(str(value))}</div>{meta_html}</div>'
+    )
+
+
+def stat(
+    label: str,
+    value: str | int | float,
+    delta: str | None = None,
+    caption: str | None = None,
+    icon_name: str | None = None,
+    direction: Literal["auto", "up", "down", "flat"] = "auto",
+) -> None:
+    """A KPI tile: label, big monospace value, optional delta pill and caption.
+
+    No red/green: direction is shown by the arrow icon (and a dashed pill for
+    decreases), so it reads without colour. `direction="auto"` infers it from
+    the delta's sign.
+    """
+    _render(stat_html(label, value, delta, caption, icon_name, direction))
+
+
+# ---------------------------------------------------------------------------
+# Plotly
+# ---------------------------------------------------------------------------
+
+def _plotly_template() -> go.layout.Template:
+    c = COLORS
+    axis = dict(
+        showgrid=True, gridcolor=c["grid"], gridwidth=1, zeroline=False, automargin=True,
+        showline=True, linecolor=c["border"], linewidth=1, ticks="",
+        tickfont=dict(family=FONTS["mono"], size=11, color=c["muted"]),
+        title=dict(font=dict(family=FONTS["body"], size=12, color=c["muted"]), standoff=12),
+    )
+    t = go.layout.Template()
+    t.layout = go.Layout(
+        font=dict(family=FONTS["body"], size=13, color=c["ink"]),
+        title=dict(font=dict(family=FONTS["heading"], size=22, color=c["ink"]),
+                   x=0, xanchor="left", xref="paper", y=1, yanchor="top", yref="container", pad=dict(t=4)),
+        paper_bgcolor=c["surface"], plot_bgcolor=c["surface"],
+        colorway=SERIES,
+        xaxis=axis, yaxis={**axis, "showline": False},
+        legend=dict(orientation="h", yanchor="bottom", y=1.02, xanchor="left", x=0,
+                    font=dict(size=12, color=c["ink_2"]), bgcolor="rgba(0,0,0,0)"),
+        hoverlabel=dict(bgcolor=c["surface"], bordercolor=c["ink"],
+                        font=dict(family=FONTS["mono"], size=12, color=c["ink"])),
+        hovermode="x unified",
+        margin=dict(l=8, r=8, t=84, b=8),
+        bargap=0.35,
+        barcornerradius=4,
+    )
+    t.data.scatter = [
+        go.Scatter(line=dict(width=2, dash=SERIES_DASH[i], color=SERIES[i]),
+                   marker=dict(size=8, symbol=SERIES_SYMBOL[i], color=SERIES[i],
+                               line=dict(width=2, color=c["surface"])))
+        for i in range(len(SERIES))
+    ]
+    t.data.bar = [
+        go.Bar(marker=dict(color=SERIES[i], line=dict(width=2, color=c["surface"])))
+        for i in range(len(SERIES))
+    ]
+    return t
+
+
+pio.templates["pathfinder"] = _plotly_template()
+pio.templates.default = "pathfinder"
+
+
+def plotly_chart(fig: go.Figure, height: int | None = 360, **kwargs) -> None:
+    """Render a Plotly figure in the Pathfinder style.
+
+    Use this instead of st.plotly_chart: Streamlit's own chart theme would
+    otherwise override the template.
+    """
+    if height:
+        fig.update_layout(height=height)
+    st.plotly_chart(
+        fig, theme=None, width="stretch",
+        config={"displayModeBar": False, "displaylogo": False}, **kwargs,
+    )

@@ -5,11 +5,14 @@ Run with:  streamlit run app.py
 
 import streamlit as st
 
-from core.theme import apply_theme
+from core.theme import section_title, setup_page
 
-st.set_page_config(page_title="Pathfinder", page_icon="🧭", layout="wide")
-apply_theme()
+setup_page("Home")
 
-st.title("🧭 Pathfinder")
-st.caption("Helping students choose between higher studies and jobs.")
-st.info("Project scaffold is in place. Features coming soon.")
+section_title(
+    "Pathfinder",
+    eyebrow="Higher studies or a job",
+    icon_name="compass",
+    subtitle="Helping students choose between higher studies and jobs.",
+)
+st.caption("Project scaffold is in place. Features coming soon.")
