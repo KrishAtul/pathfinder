@@ -5,6 +5,7 @@ Usage (with the app running, e.g. `streamlit run app.py`):
     python scripts/take_screenshots.py                     # all shots, desktop, http://localhost:8501
     python scripts/take_screenshots.py --only careers ask  # just these
     python scripts/take_screenshots.py --mobile            # also phone-size copies (<name>-mobile.png)
+    python scripts/take_screenshots.py --dark              # also dark-mode copies (<name>-dark.png)
     python scripts/take_screenshots.py --channel msedge    # use an installed browser (msedge or chrome): no download
     python scripts/take_screenshots.py --base-url http://localhost:8600
 
@@ -211,12 +212,14 @@ def main() -> int:
     ap.add_argument("--base-url", default="http://localhost:8501")
     ap.add_argument("--only", nargs="*", choices=[s.name for s in SHOTS], help="take only these shots")
     ap.add_argument("--mobile", action="store_true", help=f"also save phone-size copies ({MOBILE['width']}x{MOBILE['height']})")
+    ap.add_argument("--dark", action="store_true", help="also save dark-mode desktop copies (<name>-dark.png)")
     ap.add_argument("--channel", help="browser channel to use instead of Playwright's Chromium, e.g. chrome or msedge")
     args = ap.parse_args()
     base = args.base_url.rstrip("/")
     OUT_DIR.mkdir(parents=True, exist_ok=True)
     shots = [s for s in SHOTS if not args.only or s.name in args.only]
-    sizes = [("", DESKTOP)] + ([("-mobile", MOBILE)] if args.mobile else [])
+    # (file suffix, viewport, colour scheme). The app follows the device's light/dark setting.
+    sizes = [("", DESKTOP, "light")] + ([("-mobile", MOBILE, "light")] if args.mobile else [])         + ([("-dark", DESKTOP, "dark")] if args.dark else [])
 
     saved, failed = [], []
     with sync_playwright() as p:
@@ -229,9 +232,10 @@ def main() -> int:
                     "--channel msedge (built into Windows) or --channel chrome")
             print(f"could not start the browser: {e.message.splitlines()[0]}\n{hint}", file=sys.stderr)
             return 2
-        for suffix, viewport in sizes:
+        for suffix, viewport, scheme in sizes:
             page = browser.new_context(viewport=viewport, device_scale_factor=1,
-                                       is_mobile=suffix == "-mobile", has_touch=suffix == "-mobile").new_page()
+                                       is_mobile=suffix == "-mobile", has_touch=suffix == "-mobile",
+                                       color_scheme=scheme).new_page()
             for shot in shots:
                 try:
                     path = take(page, base, shot, suffix)
@@ -249,7 +253,7 @@ def main() -> int:
             "captured_at": datetime.now(timezone.utc).isoformat(timespec="seconds"),
             "git_commit": git_commit(),
             "base_url": base,
-            "viewports": {("desktop" if not s else "mobile"): v for s, v in sizes},
+            "viewports": {(s.strip("-") or "desktop"): {**v, "color_scheme": c} for s, v, c in sizes},
             "files": sorted(p.name for p in saved),
         }
         manifest_path = OUT_DIR / "captured.json"

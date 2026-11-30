@@ -3,7 +3,8 @@
 Strictly monochrome: black, white and soft greys, no accent colours.
 Generous whitespace, 1px borders, no shadows, subtle radius, smooth hovers.
 
-Fonts:  Instrument Serif (headings), Inter (body), JetBrains Mono (numbers).
+Fonts:  Roboto Mono everywhere (text, headings, numbers).
+Modes:  light and dark; the dark tokens apply when the device prefers dark.
 Icons:  Lucide line icons, inlined as SVG from assets/icons/.
 
 app.py calls setup_page() once; it runs before every page, so pages
@@ -49,17 +50,30 @@ COLORS = {
     "surface": "#FFFFFF",      # page and cards
 }
 
+# Dark mode: the same greys, inverted. Used when the visitor's device prefers dark
+# (CSS media query) and for charts when Streamlit reports a dark theme.
+COLORS_DARK = {
+    "ink": "#EDEDED",
+    "ink_2": "#C4C4C4",
+    "muted": "#A1A1A1",          # 7.4:1 on the dark page
+    "subtle": "#6B6B6B",
+    "border_strong": "#3F3F3F",
+    "border": "#2A2A2A",
+    "grid": "#1F1F1F",
+    "surface_3": "#1C1C1C",
+    "surface_2": "#161616",
+    "surface": "#0E0E0E",
+}
+
 # Chart series greys, darkest first. Greys alone are hard to tell apart,
 # so the Plotly template pairs each with a distinct dash and marker.
 SERIES = ["#171717", "#737373", "#A3A3A3", "#D4D4D4"]
+SERIES_DARK = ["#EDEDED", "#A1A1A1", "#6B6B6B", "#3F3F3F"]
 SERIES_DASH = ["solid", "dash", "dot", "dashdot"]
 SERIES_SYMBOL = ["circle", "square", "diamond", "triangle-up"]
 
-FONTS = {
-    "heading": "'Instrument Serif', Georgia, serif",
-    "body": "'Inter', system-ui, -apple-system, sans-serif",
-    "mono": "'JetBrains Mono', ui-monospace, Menlo, monospace",
-}
+_MONO_STACK = "'Roboto Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace"
+FONTS = {"heading": _MONO_STACK, "body": _MONO_STACK, "mono": _MONO_STACK}
 
 RADIUS = {"sm": "6px", "md": "8px", "lg": "12px"}
 SPACE = {"1": "4px", "2": "8px", "3": "12px", "4": "16px", "5": "24px",
@@ -69,9 +83,7 @@ TRANSITION = "180ms cubic-bezier(0.2, 0, 0, 1)"
 _ICON_DIR = Path(__file__).resolve().parent.parent / "assets" / "icons"
 _GOOGLE_FONTS = (
     "https://fonts.googleapis.com/css2?"
-    "family=Inter:wght@300..700"
-    "&family=Instrument+Serif:ital@0;1"
-    "&family=JetBrains+Mono:wght@400;500"
+    "family=Roboto+Mono:wght@300..700"
     "&display=swap"
 )
 
@@ -135,7 +147,7 @@ def icon(
 # ---------------------------------------------------------------------------
 
 def _css() -> str:
-    c, f, r = COLORS, FONTS, RADIUS
+    c, d, f, r = COLORS, COLORS_DARK, FONTS, RADIUS
     return f"""
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -149,6 +161,15 @@ def _css() -> str:
   --pf-heading: {f['heading']}; --pf-body: {f['body']}; --pf-mono: {f['mono']};
   --pf-radius-sm: {r['sm']}; --pf-radius: {r['md']}; --pf-radius-lg: {r['lg']};
   --pf-ease: {TRANSITION};
+}}
+@media (prefers-color-scheme: dark) {{
+  :root {{
+    --pf-ink: {d['ink']}; --pf-ink-2: {d['ink_2']}; --pf-muted: {d['muted']};
+    --pf-subtle: {d['subtle']}; --pf-border: {d['border']};
+    --pf-border-strong: {d['border_strong']}; --pf-surface: {d['surface']};
+    --pf-surface-2: {d['surface_2']}; --pf-surface-3: {d['surface_3']};
+    color-scheme: dark;
+  }}
 }}
 
 /* ---- Hide Streamlit chrome ---- */
@@ -171,15 +192,15 @@ header[data-testid="stHeader"] {{ background: transparent; visibility: hidden; h
 html, body, .stMarkdown, p, li, label {{ font-family: var(--pf-body); }}
 p, li {{ line-height: 1.65; color: var(--pf-ink); }}
 h1, h2, h3, h4, h5, h6, .pf-serif {{
-  font-family: var(--pf-heading) !important; font-weight: 400 !important;
-  letter-spacing: -0.01em; color: var(--pf-ink);
+  font-family: var(--pf-heading) !important; font-weight: 600 !important;
+  letter-spacing: -0.02em; color: var(--pf-ink);
 }}
-/* Streamlit wraps heading text in a span: make it inherit the serif */
+/* Streamlit wraps heading text in a span: make it inherit the heading font */
 h1 *, h2 *, h3 *, h4 *, h5 *, h6 * {{ font-family: inherit !important; font-weight: inherit !important; }}
 .pf-section-title [data-testid="stHeaderActionElements"] {{ display: none; }}
-h1 {{ font-size: 3.25rem !important; line-height: 1.05 !important; }}
-h2 {{ font-size: 2.25rem !important; line-height: 1.1 !important; }}
-h3 {{ font-size: 1.6rem !important; }}
+h1 {{ font-size: 2.4rem !important; line-height: 1.1 !important; }}
+h2 {{ font-size: 1.75rem !important; line-height: 1.15 !important; }}
+h3 {{ font-size: 1.3rem !important; }}
 code, pre, .pf-mono, [data-testid="stMetricValue"], [data-testid="stMetricDelta"] {{
   font-family: var(--pf-mono) !important; font-variant-numeric: tabular-nums;
 }}
@@ -248,10 +269,10 @@ button:focus-visible {{ outline: 2px solid var(--pf-ink) !important; outline-off
 .pf-section.pf-divider {{ padding-top: 2.5rem; border-top: 1px solid var(--pf-border); }}
 .pf-eyebrow {{
   display: flex; align-items: center; gap: .5rem; margin-bottom: .75rem;
-  font: 500 .72rem/1 var(--pf-body); letter-spacing: .14em; text-transform: uppercase; color: var(--pf-muted);
+  font: 500 .72rem/1 var(--pf-body); letter-spacing: .08em; text-transform: uppercase; color: var(--pf-muted);
 }}
 .pf-section-title {{
-  margin: 0; font: 400 2.1rem/1.1 var(--pf-heading); letter-spacing: -0.01em; color: var(--pf-ink);
+  margin: 0; font: 600 1.7rem/1.15 var(--pf-heading); letter-spacing: -0.02em; color: var(--pf-ink);
 }}
 .pf-section-subtitle {{ margin: .6rem 0 0; max-width: 62ch; color: var(--pf-muted); font-size: 1rem; }}
 
@@ -270,8 +291,8 @@ a.pf-card:hover {{ opacity: 1; border-color: var(--pf-ink); background: var(--pf
   transition: border-color var(--pf-ease);
 }}
 a.pf-card:hover .pf-card-icon {{ border-color: var(--pf-ink); }}
-.pf-card-eyebrow {{ display: block; font: 500 .7rem/1 var(--pf-body); letter-spacing: .14em; text-transform: uppercase; color: var(--pf-muted); }}
-.pf-card-title {{ display: block; margin: 0; font: 400 1.6rem/1.15 var(--pf-heading); color: var(--pf-ink); }}
+.pf-card-eyebrow {{ display: block; font: 500 .7rem/1 var(--pf-body); letter-spacing: .08em; text-transform: uppercase; color: var(--pf-muted); }}
+.pf-card-title {{ display: block; margin: 0; font: 600 1.2rem/1.25 var(--pf-heading); letter-spacing: -0.01em; color: var(--pf-ink); }}
 .pf-card-body {{ display: block; margin: 0; color: var(--pf-ink-2); font-size: .95rem; line-height: 1.6; }}
 .pf-card-footer {{
   display: flex; align-items: center; justify-content: space-between; gap: .5rem;
@@ -305,7 +326,7 @@ a.pf-card:hover .pf-card-icon {{ border-color: var(--pf-ink); }}
 [class*="st-key-pfgrid-"] [class*="st-key-pfpick-"] [data-testid="stMarkdownContainer"],
 [class*="st-key-pfgrid-"] [class*="st-key-pfpick-"] [data-testid="stMarkdownContainer"] > * {{ height: 100%; }}
 [class*="st-key-pfgrid-"] .pf-card {{ padding: 1.75rem; gap: .85rem; }}
-[class*="st-key-pfgrid-"] .pf-card-title {{ font-size: 1.4rem; }}
+[class*="st-key-pfgrid-"] .pf-card-title {{ font-size: 1.15rem; }}
 [class*="st-key-pfgrid-"] .pf-card-body.pf-clamp {{ min-height: calc(3 * 1.6em); }}  /* reserve 3 lines */
 [class*="st-key-pfgrid-"] .pf-card-footer > span:first-child {{ min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }}
 .pf-grid-count {{ margin: 0 0 1rem; font: .85rem/1.4 var(--pf-body); color: var(--pf-muted); }}
@@ -336,7 +357,7 @@ a.pf-card:hover .pf-card-icon {{ border-color: var(--pf-ink); }}
 .pf-facts {{ display: flex; flex-direction: column; gap: .55rem; margin-top: .25rem; }}
 .pf-fact {{ display: flex; align-items: baseline; gap: .6rem; font-size: .9rem; line-height: 1.45; }}
 .pf-fact .pf-icon {{ flex: none; align-self: center; color: var(--pf-muted); }}
-.pf-fact-label {{ flex: none; min-width: 5.5rem; color: var(--pf-muted); }}
+.pf-fact-label {{ flex: none; min-width: 7.5rem; color: var(--pf-muted); }}
 .pf-fact-value {{ color: var(--pf-ink); }}
 .pf-fact-value.pf-unknown {{ color: var(--pf-muted); }}
 .pf-fact-value .pf-badge {{ margin-left: .4rem; vertical-align: 1px; }}
@@ -349,11 +370,11 @@ a.pf-card:hover .pf-card-icon {{ border-color: var(--pf-ink); }}
 .pf-day {{ display: flex; flex-direction: column; gap: .4rem; margin-top: .35rem; padding-top: .9rem;
   border-top: 1px solid var(--pf-border); }}
 .pf-day-title {{ display: flex; align-items: center; gap: .45rem; font: 500 .7rem/1 var(--pf-body);
-  letter-spacing: .14em; text-transform: uppercase; color: var(--pf-muted); margin-bottom: .2rem; }}
+  letter-spacing: .08em; text-transform: uppercase; color: var(--pf-muted); margin-bottom: .2rem; }}
 .pf-day-item {{ display: flex; gap: .6rem; font-size: .9rem; line-height: 1.5; color: var(--pf-ink-2); }}
 /* ---- Chip groups: labelled clusters (Core / Tools / Soft ...) ---- */
 .pf-groups {{ display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1.5rem 2rem; }}
-.pf-group-title {{ font: 500 .7rem/1 var(--pf-body); letter-spacing: .14em; text-transform: uppercase;
+.pf-group-title {{ font: 500 .7rem/1 var(--pf-body); letter-spacing: .08em; text-transform: uppercase;
   color: var(--pf-muted); margin-bottom: .7rem; }}
 .pf-group .pf-chips {{ gap: .4rem; }}
 .pf-day-item::before {{ content: ""; flex: none; width: 5px; height: 5px; margin-top: .55em;
@@ -369,7 +390,7 @@ a.pf-card:hover .pf-card-arrow {{ transform: translateX(3px); color: var(--pf-in
   font-size: .82rem; color: var(--pf-muted); font-weight: 500;
 }}
 .pf-stat-value {{
-  margin-top: .6rem; font: 500 2rem/1.1 var(--pf-mono); letter-spacing: -0.02em;
+  margin-top: .6rem; font: 600 1.75rem/1.1 var(--pf-mono); letter-spacing: -0.02em;
   font-variant-numeric: tabular-nums; color: var(--pf-ink);
 }}
 .pf-stat-meta {{ display: flex; align-items: center; gap: .6rem; margin-top: .6rem; font-size: .8rem; color: var(--pf-muted); }}
@@ -397,7 +418,7 @@ a.pf-card:hover .pf-card-arrow {{ transform: translateX(3px); color: var(--pf-in
 
 .pf-steps {{ list-style: none; margin: 0; padding: 0; }}
 .pf-steps-title {{ display: flex; align-items: center; gap: .5rem; margin-bottom: 1rem;
-  font: 500 .72rem/1 var(--pf-body); letter-spacing: .14em; text-transform: uppercase; color: var(--pf-muted); }}
+  font: 500 .72rem/1 var(--pf-body); letter-spacing: .08em; text-transform: uppercase; color: var(--pf-muted); }}
 .pf-step {{ position: relative; display: flex; gap: 1rem; padding-bottom: 1.25rem; }}
 .pf-step:last-child {{ padding-bottom: 0; }}
 .pf-step::before {{
@@ -426,7 +447,7 @@ a.pf-card:hover .pf-card-arrow {{ transform: translateX(3px); color: var(--pf-in
 .pf-stat-line {{ margin-top: .45rem; font-size: .78rem; color: var(--pf-muted); }}
 
 .pf-note {{ font-size: .82rem; color: var(--pf-muted); line-height: 1.6; }}
-.pf-stat-word {{ font-family: var(--pf-heading) !important; font-weight: 400; font-size: 2.1rem; letter-spacing: -0.01em; }}
+.pf-stat-word {{ font-family: var(--pf-heading) !important; font-weight: 600; font-size: 1.6rem; letter-spacing: -0.02em; }}
 
 .pf-ranges {{ display: flex; flex-direction: column; gap: 1.25rem; margin-bottom: .75rem; }}
 .pf-range-head {{ display: flex; justify-content: space-between; align-items: baseline; gap: 1rem; margin-bottom: .5rem; }}
@@ -442,12 +463,12 @@ a.pf-card:hover .pf-card-arrow {{ transform: translateX(3px); color: var(--pf-in
 @media (max-width: 640px) {{
   .block-container, [data-testid="stMainBlockContainer"] {{ padding: 2.5rem 1.25rem 5rem; }}
   [data-testid="stVerticalBlock"] {{ gap: 1rem; }}
-  h1 {{ font-size: 2.4rem !important; }}
+  h1 {{ font-size: 1.9rem !important; }}
   .pf-section {{ margin: 1rem 0 1.25rem; }}
   .pf-section.pf-divider {{ padding-top: 1.75rem; }}
-  .pf-section-title {{ font-size: 1.8rem; }}
+  .pf-section-title {{ font-size: 1.4rem; }}
   .pf-card, .pf-stat {{ padding: 1.15rem 1.25rem; }}
-  .pf-stat-value {{ font-size: 1.7rem; }}
+  .pf-stat-value {{ font-size: 1.5rem; }}
 }}
 
 /* ---- Chat ---- */
@@ -468,7 +489,7 @@ a.pf-card:hover .pf-card-arrow {{ transform: translateX(3px); color: var(--pf-in
 [data-testid="stChatInputSubmitButton"] {{ color: var(--pf-ink) !important; }}
 
 .pf-sources {{ margin-top: 1rem; padding-top: .9rem; border-top: 1px solid var(--pf-border); }}
-.pf-sources-title {{ font: 500 .7rem/1 var(--pf-body); letter-spacing: .14em; text-transform: uppercase;
+.pf-sources-title {{ font: 500 .7rem/1 var(--pf-body); letter-spacing: .08em; text-transform: uppercase;
   color: var(--pf-muted); margin-bottom: .6rem; }}
 .pf-source {{ display: flex; align-items: center; flex-wrap: wrap; gap: .5rem; padding: .3rem 0; font-size: .88rem; }}
 .pf-source a {{ color: var(--pf-ink); }}
@@ -724,7 +745,7 @@ def stat_html(
         d = delta.strip()
         direction = "down" if d.startswith(("-", "−")) else "flat" if d.lstrip("+").startswith("0") else "up"
     label_icon = icon(icon_name, 15) if icon_name else ""
-    # JetBrains Mono is for numbers only; a word value ("Rising") uses the heading serif.
+    # A word value ("Rising") gets the word style: slightly smaller than a number.
     value_cls = "pf-stat-value" if any(ch.isdigit() for ch in str(value)) else "pf-stat-value pf-stat-word"
     meta = []
     if delta:
@@ -872,8 +893,7 @@ def range_bars(rows: list[tuple[str, float, float]], fmt=lambda v: f"{v:g}", sca
 # Plotly
 # ---------------------------------------------------------------------------
 
-def _plotly_template() -> go.layout.Template:
-    c = COLORS
+def _plotly_template(c: dict = COLORS, series: list[str] = SERIES) -> go.layout.Template:
     # No gridlines: one baseline on x, unlined y with a few ticks. Values that
     # matter are labelled directly (end labels, text on bars) instead.
     axis = dict(
@@ -888,7 +908,7 @@ def _plotly_template() -> go.layout.Template:
         title=dict(font=dict(family=FONTS["heading"], size=22, color=c["ink"]),
                    x=0, xanchor="left", xref="paper", y=1, yanchor="top", yref="container", pad=dict(t=4)),
         paper_bgcolor=c["surface"], plot_bgcolor=c["surface"],
-        colorway=SERIES,
+        colorway=series,
         xaxis=axis, yaxis={**axis, "showline": False, "nticks": 4},
         legend=dict(orientation="h", yanchor="bottom", y=1.02, xanchor="left", x=0,
                     font=dict(size=12, color=c["ink_2"]), bgcolor="rgba(0,0,0,0)"),
@@ -900,20 +920,34 @@ def _plotly_template() -> go.layout.Template:
         barcornerradius=4,
     )
     t.data.scatter = [
-        go.Scatter(line=dict(width=2, dash=SERIES_DASH[i], color=SERIES[i]),
-                   marker=dict(size=8, symbol=SERIES_SYMBOL[i], color=SERIES[i],
+        go.Scatter(line=dict(width=2, dash=SERIES_DASH[i], color=series[i]),
+                   marker=dict(size=8, symbol=SERIES_SYMBOL[i], color=series[i],
                                line=dict(width=2, color=c["surface"])))
-        for i in range(len(SERIES))
+        for i in range(len(series))
     ]
     t.data.bar = [
-        go.Bar(marker=dict(color=SERIES[i], line=dict(width=2, color=c["surface"])))
-        for i in range(len(SERIES))
+        go.Bar(marker=dict(color=series[i], line=dict(width=2, color=c["surface"])))
+        for i in range(len(series))
     ]
     return t
 
 
 pio.templates["pathfinder"] = _plotly_template()
+pio.templates["pathfinder-dark"] = _plotly_template(COLORS_DARK, SERIES_DARK)
 pio.templates.default = "pathfinder"
+
+
+def is_dark() -> bool:
+    """True when Streamlit reports a dark theme for this visitor (it follows the device setting)."""
+    try:
+        return getattr(st.context.theme, "type", None) == "dark"
+    except Exception:  # outside a Streamlit run, e.g. in tests
+        return False
+
+
+def palette() -> dict:
+    """The colour tokens for the current theme: COLORS or COLORS_DARK."""
+    return COLORS_DARK if is_dark() else COLORS
 
 
 MAX_SERIES = len(SERIES)
@@ -924,14 +958,14 @@ def _series_traces(fig: go.Figure) -> list:
     return [t for t in fig.data if t.name and t.showlegend is not False]
 
 
-def _apply_highlight(fig: go.Figure, name: str) -> None:
+def _apply_highlight(fig: go.Figure, name: str, c: dict = COLORS) -> None:
     """One series in full ink; every other series recedes to pale grey."""
     names = [t.name for t in _series_traces(fig)]
     if name not in names:
         raise ValueError(f"highlight={name!r} is not a series in this chart: {names}")
     for t in fig.data:
         focus = t.name == name
-        color = COLORS["ink"] if focus else COLORS["border_strong"]
+        color = c["ink"] if focus else c["border_strong"]
         if t.type == "scatter":
             t.update(line=dict(color=color, width=2.5 if focus else 1.5, dash="solid"),
                      marker=dict(color=color, symbol="circle", size=8 if focus else 6))
@@ -941,7 +975,7 @@ def _apply_highlight(fig: go.Figure, name: str) -> None:
     fig.data = [t for t in fig.data if t.name != name] + [t for t in fig.data if t.name == name]
 
 
-def _add_end_labels(fig: go.Figure, highlight: str | None) -> None:
+def _add_end_labels(fig: go.Figure, highlight: str | None, c: dict = COLORS) -> None:
     """Name each line just above its last point, inside the plot.
 
     Inside rather than in a right margin, so narrow (mobile) charts keep
@@ -957,8 +991,8 @@ def _add_end_labels(fig: go.Figure, highlight: str | None) -> None:
         muted = highlight is not None and t.name != highlight
         fig.add_annotation(
             x=x, y=y, text=html.escape(str(t.name)), showarrow=False,
-            xanchor="right", yanchor="bottom", yshift=6, bgcolor="rgba(255,255,255,0.85)",
-            font=dict(size=12, color=COLORS["muted"] if muted else COLORS["ink_2"]),
+            xanchor="right", yanchor="bottom", yshift=6, bgcolor=c["surface"], opacity=0.92,
+            font=dict(size=12, color=c["muted"] if muted else c["ink_2"]),
         )
 
 
@@ -982,8 +1016,11 @@ def plotly_chart(
       logged, because 5+ grey series can't be told apart reliably.
     """
     n = len(_series_traces(fig))
+    c = palette()
+    if is_dark():
+        fig.update_layout(template="pathfinder-dark")
     if highlight:
-        _apply_highlight(fig, highlight)
+        _apply_highlight(fig, highlight, c)
         if end_labels or n > MAX_SERIES:
             fig.update_layout(showlegend=False)  # end labels name every line; a legend repeats them
     elif n > MAX_SERIES:
@@ -993,7 +1030,7 @@ def plotly_chart(
             n, MAX_SERIES,
         )
     if end_labels:
-        _add_end_labels(fig, highlight)
+        _add_end_labels(fig, highlight, c)
     # Top margin only as tall as what sits above the plot.
     has_title = bool(fig.layout.title.text)
     has_legend = fig.layout.showlegend is not False and n >= 2

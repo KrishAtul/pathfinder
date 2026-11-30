@@ -5,8 +5,8 @@ import plotly.graph_objects as go
 import streamlit as st
 
 from core.theme import (
-    COLORS, FONTS, available_icons, badge_html, badges, card, chips, icon, note, page_header,
-    plotly_chart, section_title, source_badge_html, stat, steps,
+    COLORS, COLORS_DARK, FONTS, available_icons, badge_html, badges, card, chips, icon, note, page_header,
+    palette, plotly_chart, section_title, source_badge_html, stat, steps,
 )
 
 # ---- Hero --------------------------------------------------------------
@@ -20,13 +20,15 @@ section_title(
 )
 
 # ---- Colour ------------------------------------------------------------
-section_title("Colour", eyebrow="Tokens", subtitle="No accent colours. Hierarchy comes from ink weight and space.", divider=True)
+section_title("Colour", eyebrow="Tokens", subtitle="No accent colours. Hierarchy comes from ink weight and space. "
+              "Light and dark use the same tokens; the dark set applies when the device prefers dark.", divider=True)
 swatches = "".join(
     f'<div style="display:flex;flex-direction:column;gap:.5rem">'
-    f'<div style="height:72px;background:{hexv};border:1px solid {COLORS["border"]};border-radius:8px"></div>'
+    f'<div style="display:flex;height:72px;border:1px solid var(--pf-border);border-radius:8px;overflow:hidden">'
+    f'<div style="flex:1;background:{COLORS[name]}"></div><div style="flex:1;background:{COLORS_DARK[name]}"></div></div>'
     f'<div style="font-size:.85rem;font-weight:500">{name}</div>'
-    f'<div class="pf-mono" style="font-size:.75rem;color:{COLORS["muted"]}">{hexv}</div></div>'
-    for name, hexv in COLORS.items()
+    f'<div class="pf-mono" style="font-size:.75rem;color:var(--pf-muted)">{COLORS[name]} / {COLORS_DARK[name]}</div></div>'
+    for name in COLORS
 )
 st.markdown(
     f'<div style="display:grid;grid-template-columns:repeat(5,1fr);gap:1.25rem">{swatches}</div>',
@@ -34,13 +36,14 @@ st.markdown(
 )
 
 # ---- Typography --------------------------------------------------------
-section_title("Typography", eyebrow="Type", subtitle="Instrument Serif for headings, Inter for body, JetBrains Mono for numbers.", divider=True)
+section_title("Typography", eyebrow="Type", subtitle="Roboto Mono for everything: headings, body text and numbers.", divider=True)
 st.markdown("# Heading one: find your path")
 st.markdown("## Heading two: higher studies or a job")
 st.markdown("### Heading three: field overview")
 st.write(
-    "Body text is set in Inter at a comfortable reading size and line height. "
-    "It stays dark ink on white, with secondary information in a softer grey."
+    "Body text is set in Roboto Mono at a comfortable reading size and line height. "
+    "Ink on paper in light mode, light grey on near-black in dark mode, with secondary "
+    "information in a softer grey."
 )
 st.caption("Caption text: sources, footnotes and helper copy.")
 st.markdown(
@@ -55,8 +58,8 @@ section_title("Icons", eyebrow="Lucide", subtitle=f"{len(names)} line icons, inl
               "Drop more .svg files from lucide.dev into assets/icons/.", divider=True)
 tiles = "".join(
     f'<div style="display:flex;flex-direction:column;align-items:center;gap:.6rem;padding:1rem .5rem;'
-    f'border:1px solid {COLORS["border"]};border-radius:8px">{icon(n, 22)}'
-    f'<span class="pf-mono" style="font-size:.68rem;color:{COLORS["muted"]};text-align:center">{n}</span></div>'
+    f'border:1px solid var(--pf-border);border-radius:8px">{icon(n, 22)}'
+    f'<span class="pf-mono" style="font-size:.68rem;color:var(--pf-muted);text-align:center">{n}</span></div>'
     for n in names
 )
 st.markdown(
@@ -145,7 +148,7 @@ plotly_chart(crowded, highlight="Data science")
 
 bar = go.Figure(go.Bar(x=["MSc", "MBA", "MTech", "PhD"], y=[2.1, 3.4, 2.6, 1.2],
                        text=["2.1", "3.4", "2.6", "1.2"], textposition="outside",
-                       textfont=dict(family=FONTS["mono"], color=COLORS["ink"]),
+                       textfont=dict(family=FONTS["mono"], color=palette()["ink"]),
                        hovertemplate="%{x}: %{y} L/yr<extra></extra>"))
 bar.update_layout(title="Average annual fees (₹ lakh)", hovermode="closest", showlegend=False)
 plotly_chart(bar, height=320)

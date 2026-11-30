@@ -1,28 +1,41 @@
 {
-  "captured_at": "2026-11-30T18:02:48+00:00",
-  "git_commit": "0dff5e9+uncommitted changes",
+  "captured_at": "2026-11-30T18:50:10+00:00",
+  "git_commit": "b5d1f34+uncommitted changes",
   "base_url": "http://localhost:8501",
   "viewports": {
     "desktop": {
       "width": 1440,
-      "height": 900
+      "height": 900,
+      "color_scheme": "light"
     },
     "mobile": {
       "width": 390,
-      "height": 844
+      "height": 844,
+      "color_scheme": "light"
+    },
+    "dark": {
+      "width": 1440,
+      "height": 900,
+      "color_scheme": "dark"
     }
   },
   "files": [
+    "ask-dark.png",
     "ask-mobile.png",
     "ask.png",
+    "careers-dark.png",
     "careers-mobile.png",
     "careers.png",
+    "explore-dark.png",
     "explore-mobile.png",
     "explore.png",
+    "field-dark.png",
     "field-mobile.png",
     "field.png",
+    "home-dark.png",
     "home-mobile.png",
     "home.png",
+    "programmes-dark.png",
     "programmes-mobile.png",
     "programmes.png"
   ]
