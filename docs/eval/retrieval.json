@@ -1,0 +1,5230 @@
+{
+ "date": "2026-11-30",
+ "k": 8,
+ "overall": {
+  "embeddings": {
+   "hit": 1.0,
+   "recall": 0.8425,
+   "mrr": 0.8154166666666667,
+   "ms": 205.8684624847956
+  },
+  "embeddings + fill (app)": {
+   "hit": 1.0,
+   "recall": 0.8747916666666666,
+   "mrr": 0.8154166666666667,
+   "ms": 254.28009750321507
+  },
+  "keyword (BM25)": {
+   "hit": 1.0,
+   "recall": 0.8125,
+   "mrr": 0.7875,
+   "ms": 0.12190000852569938
+  },
+  "hybrid (BM25 + embeddings)": {
+   "hit": 1.0,
+   "recall": 0.8525,
+   "mrr": 0.875,
+   "ms": 252.88739498355426
+  },
+  "rule filter": {
+   "hit": 0.825,
+   "recall": 0.7775000000000001,
+   "mrr": 0.6583333333333333,
+   "ms": 0.06612499710172415
+  }
+ },
+ "per_question": {
+  "embeddings": [
+   {
+    "hit": 1.0,
+    "recall": 1.0,
+    "mrr": 1.0,
+    "ms": 1062.0502000674605,
+    "id": "f1",
+    "category": "field overview",
+    "question": "What does an AI and machine learning career involve?",
+    "relevant": [
+     "field:ai-ml",
+     "path:ai-research-scientist",
+     "path:ml-engineer"
+    ],
+    "top": [
+     "path:ml-engineer",
+     "path:ai-research-scientist",
+     "field:ai-ml",
+     "field:data-science",
+     "path:data-analyst-to-scientist",
+     "path:data-scientist-ms",
+     "path:embedded-engineer",
+     "path:embedded-systems-ms"
+    ]
+   },
+   {
+    "hit": 1.0,
+    "recall": 1.0,
+    "mrr": 1.0,
+    "ms": 611.9884001091123,
+    "id": "f2",
+    "category": "field overview",
+    "question": "Which tools and technologies do data scientists use?",
+    "relevant": [
+     "field:data-science"
+    ],
+    "top": [
+     "field:data-science",
+     "path:data-scientist-ms",
+     "path:data-analyst-to-scientist",
+     "field:iot-embedded",
+     "field:cloud-devops",
+     "field:ai-ml",
+     "field:cybersecurity",
+     "field:software-engineering"
+    ]
+   },
+   {
+    "hit": 1.0,
+    "recall": 1.0,
+    "mrr": 1.0,
+    "ms": 144.19870008714497,
+    "id": "f3",
+    "category": "field overview",
+    "question": "How much preparation does cybersecurity need?",
+    "relevant": [
+     "field:cybersecurity"
+    ],
+    "top": [
+     "field:cybersecurity",
+     "path:security-specialist-ms",
+     "program:galway-msc-cs-cyber",
+     "program:ul-meng-cyber",
+     "path:security-analyst",
+     "program:kth-msc-cyber",
+     "program:iiith-mtech-csis",
+     "program:tuda-msc-itsec"
+    ]
+   },
+   {
+    "hit": 1.0,
+    "recall": 1.0,
+    "mrr": 0.5,
+    "ms": 140.25250007398427,
+    "id": "f4",
+    "category": "field overview",
+    "question": "Is cloud computing and DevOps a growing field?",
+    "relevant": [
+     "field:cloud-devops"
+    ],
+    "top": [
+     "path:sysadmin-to-cloud-engineer",
+     "field:cloud-devops",
+     "path:cloud-architect-ms",
+     "field:software-engineering",
+     "field:iot-embedded",
+     "field:cybersecurity",
+     "field:ai-ml",
+     "field:data-science"
+    ]
+   },
+   {
+    "hit": 1.0,
+    "recall": 1.0,
+    "mrr": 1.0,
+    "ms": 169.2301998846233,
+    "id": "f5",
+    "category": "field overview",
+    "question": "Tell me about IoT and embedded systems as a field.",
+    "relevant": [
+     "field:iot-embedded"
+    ],
+    "top": [
+     "field:iot-embedded",
+     "path:embedded-systems-ms",
+     "path:embedded-engineer",
+     "program:kth-msc-embedded",
+     "program:lu-embedded-electronics",
+     "field:cloud-devops",
+     "program:uu-msc-embedded",
+     "field:software-engineering"
+    ]
+   },
+   {
+    "hit": 1.0,
+    "recall": 1.0,
+    "mrr": 1.0,
+    "ms": 148.78629986196756,
+    "id": "f6",
+    "category": "field overview",
+    "question": "What skills does a software engineer need?",
+    "relevant": [
+     "field:software-engineering"
+    ],
+    "top": [
+     "field:software-engineering",
+     "path:software-engineer-graduate",
+     "path:software-engineer-ms-abroad",
+     "field:cloud-devops",
+     "field:iot-embedded",
+     "path:ml-engineer",
+     "path:embedded-engineer",
+     "field:data-science"
+    ]
+   },
+   {
+    "hit": 1.0,
+    "recall": 1.0,
+    "mrr": 1.0,
+    "ms": 375.97050005570054,
+    "id": "p1",
+    "category": "job vs study",
+    "question": "Should I take a job or do a master's in AI?",
+    "relevant": [
+     "field:ai-ml",
+     "path:ai-research-scientist",
+     "path:ml-engineer"
+    ],
+    "top": [
+     "path:ai-research-scientist",
+     "field:data-science",
+     "field:ai-ml",
+     "path:ml-engineer",
+     "path:embedded-systems-ms",
+     "path:data-scientist-ms",
+     "path:cloud-architect-ms",
+     "path:security-specialist-ms"
+    ]
+   },
+   {
+    "hit": 1.0,
+    "recall": 1.0,
+    "mrr": 0.5,
+    "ms": 146.3079999666661,
+    "id": "p2",
+    "category": "job vs study",
+    "question": "Can I start working in cybersecurity straight after my bachelor's?",
+    "relevant": [
+     "path:security-analyst"
+    ],
+    "top": [
+     "path:security-specialist-ms",
+     "path:security-analyst",
+     "field:cybersecurity",
+     "program:galway-msc-cs-cyber",
+     "program:kth-msc-cyber",
+     "program:ul-meng-cyber",
+     "program:iiith-mtech-csis",
+     "program:dcu-msc-computing"
+    ]
+   },
+   {
+    "hit": 1.0,
+    "recall": 1.0,
+    "mrr": 1.0,
+    "ms": 149.56329995766282,
+    "id": "p3",
+    "category": "job vs study",
+    "question": "What is the career progression for a data analyst?",
+    "relevant": [
+     "path:data-analyst-to-scientist"
+    ],
+    "top": [
+     "path:data-analyst-to-scientist",
+     "path:data-scientist-ms",
+     "field:data-science",
+     "path:ml-engineer",
+     "path:security-analyst",
+     "field:ai-ml",
+     "path:ai-research-scientist",
+     "field:cybersecurity"
+    ]
+   },
+   {
+    "hit": 1.0,
+    "recall": 1.0,
+    "mrr": 1.0,
+    "ms": 139.0186999924481,
+    "id": "p4",
+    "category": "job vs study",
+    "question": "How do I become a cloud architect?",
+    "relevant": [
+     "path:cloud-architect-ms",
+     "path:sysadmin-to-cloud-engineer"
+    ],
+    "top": [
+     "path:sysadmin-to-cloud-engineer",
+     "path:cloud-architect-ms",
+     "field:cloud-devops",
+     "field:data-science",
+     "field:software-engineering",
+     "path:ml-engineer",
+     "path:embedded-engineer",
+     "program:dcu-meng-ece"
+    ]
+   },
+   {
+    "hit": 1.0,
+    "recall": 1.0,
+    "mrr": 1.0,
+    "ms": 140.78109990805387,
+    "id": "p5",
+    "category": "job vs study",
+    "question": "Is a master's worth it for embedded systems or should I just get a job?",
+    "relevant": [
+     "path:embedded-engineer",
+     "path:embedded-systems-ms"
+    ],
+    "top": [
+     "path:embedded-systems-ms",
+     "field:iot-embedded",
+     "path:embedded-engineer",
+     "path:cloud-architect-ms",
+     "path:security-specialist-ms",
+     "field:software-engineering",
+     "field:ai-ml",
+     "program:kth-msc-embedded"
+    ]
+   },
+   {
+    "hit": 1.0,
+    "recall": 1.0,
+    "mrr": 1.0,
+    "ms": 141.32799999788404,
+    "id": "p6",
+    "category": "job vs study",
+    "question": "What does a graduate software engineer job look like versus doing an MS abroad?",
+    "relevant": [
+     "path:software-engineer-graduate",
+     "path:software-engineer-ms-abroad"
+    ],
+    "top": [
+     "path:software-engineer-ms-abroad",
+     "path:software-engineer-graduate",
+     "field:software-engineering",
+     "field:cloud-devops",
+     "field:iot-embedded",
+     "program:ul-msc-se",
+     "path:cloud-architect-ms",
+     "field:ai-ml"
+    ]
+   },
+   {
+    "hit": 1.0,
+    "recall": 1.0,
+    "mrr": 0.16666666666666666,
+    "ms": 143.71049986220896,
+    "id": "c1",
+    "category": "field + country",
+    "question": "Which cybersecurity master's programmes are there in Germany?",
+    "relevant": [
+     "program:tuda-msc-itsec",
+     "program:tum-msc-informatics"
+    ],
+    "top": [
+     "path:security-specialist-ms",
+     "program:kth-msc-cyber",
+     "program:galway-msc-cs-cyber",
+     "field:cybersecurity",
+     "program:ul-meng-cyber",
+     "program:tum-msc-informatics",
+     "program:tuda-msc-itsec",
+     "path:security-analyst"
+    ]
+   },
+   {
+    "hit": 1.0,
+    "recall": 1.0,
+    "mrr": 1.0,
+    "ms": 197.46880000457168,
+    "id": "c2",
+    "category": "field + country",
+    "question": "AI master's programmes in Sweden",
+    "relevant": [
+     "program:chalmers-msc-ai",
+     "program:kth-msc-ml",
+     "program:lu-ml-systems-control",
+     "program:uu-msc-ds-mls"
+    ],
+    "top": [
+     "program:lu-ml-systems-control",
+     "program:chalmers-msc-ai",
+     "program:tum-msc-ai-in-society",
+     "program:kth-msc-ml",
+     "program:uu-msc-ds-mls",
+     "field:data-science",
+     "program:ul-msc-aiml",
+     "field:ai-ml"
+    ]
+   },
+   {
+    "hit": 1.0,
+    "recall": 0.8333333333333334,
+    "mrr": 1.0,
+    "ms": 203.9458998478949,
+    "id": "c3",
+    "category": "field + country",
+    "question": "Data science master's in Ireland",
+    "relevant": [
+     "program:dcu-msc-baai",
+     "program:dcu-msc-computing",
+     "program:galway-msc-cs-da",
+     "program:tcd-msc-cs-ds",
+     "program:ul-msc-dssl",
+     "program:ul-msc-se"
+    ],
+    "top": [
+     "program:galway-msc-cs-da",
+     "program:tcd-msc-cs-ds",
+     "program:dcu-msc-computing",
+     "program:ul-msc-dssl",
+     "program:dcu-msc-baai",
+     "path:data-scientist-ms",
+     "field:data-science",
+     "program:tcd-msc-eie"
+    ]
+   },
+   {
+    "hit": 1.0,
+    "recall": 1.0,
+    "mrr": 1.0,
+    "ms": 213.88119994662702,
+    "id": "c4",
+    "category": "field + country",
+    "question": "Embedded systems MSc options in Sweden",
+    "relevant": [
+     "program:kth-msc-embedded",
+     "program:lu-embedded-electronics",
+     "program:uu-msc-embedded"
+    ],
+    "top": [
+     "program:kth-msc-embedded",
+     "program:uu-msc-embedded",
+     "path:embedded-systems-ms",
+     "program:lu-embedded-electronics",
+     "field:iot-embedded",
+     "program:kth-msc-cyber",
+     "program:chalmers-msc-computing-systems",
+     "program:kth-msc-ml"
+    ]
+   },
+   {
+    "hit": 1.0,
+    "recall": 1.0,
+    "mrr": 1.0,
+    "ms": 220.926099922508,
+    "id": "c5",
+    "category": "field + country",
+    "question": "Which IITs offer an M.Tech in cyber security?",
+    "relevant": [
+     "program:iiith-mtech-csis",
+     "program:iitd-mtech-cyber",
+     "program:iith-mtech-nis"
+    ],
+    "top": [
+     "program:iitd-mtech-cyber",
+     "path:security-specialist-ms",
+     "program:iiith-mtech-csis",
+     "field:cybersecurity",
+     "program:iith-mtech-nis",
+     "program:galway-msc-cs-cyber",
+     "program:iitd-mtech-iec",
+     "program:iitb-mtech-ics"
+    ]
+   },
+   {
+    "hit": 1.0,
+    "recall": 1.0,
+    "mrr": 1.0,
+    "ms": 156.59090015105903,
+    "id": "c6",
+    "category": "field + country",
+    "question": "Software engineering master's programmes in Ireland",
+    "relevant": [
+     "program:dcu-msc-computing",
+     "program:galway-msc-sdd",
+     "program:ul-msc-se"
+    ],
+    "top": [
+     "program:galway-msc-sdd",
+     "program:ul-msc-se",
+     "program:tcd-msc-cs-ds",
+     "program:dcu-msc-computing",
+     "program:tcd-msc-eie",
+     "path:software-engineer-ms-abroad",
+     "program:dcu-msc-ect",
+     "program:galway-msc-cs-ai"
+    ]
+   },
+   {
+    "hit": 1.0,
+    "recall": 1.0,
+    "mrr": 0.3333333333333333,
+    "ms": 165.73430015705526,
+    "id": "c7",
+    "category": "field + country",
+    "question": "Cloud computing master's degrees in Germany",
+    "relevant": [
+     "program:tub-msc-cs",
+     "program:tuda-msc-cs",
+     "program:tum-msc-informatics"
+    ],
+    "top": [
+     "path:cloud-architect-ms",
+     "path:sysadmin-to-cloud-engineer",
+     "program:tum-msc-informatics",
+     "program:tub-msc-cs",
+     "program:chalmers-msc-computing-systems",
+     "program:tum-msc-ai-in-society",
+     "program:tuda-msc-cs",
+     "program:galway-msc-sdd"
+    ]
+   },
+   {
+    "hit": 1.0,
+    "recall": 0.8,
+    "mrr": 1.0,
+    "ms": 162.71089995279908,
+    "id": "c8",
+    "category": "field + country",
+    "question": "VLSI and chip design M.Tech programmes in India",
+    "relevant": [
+     "program:iiith-mtech-vlsi",
+     "program:iitb-mtech-es",
+     "program:iitb-mtech-ics",
+     "program:iitd-mtech-iec",
+     "program:iith-mtech-vlsi"
+    ],
+    "top": [
+     "program:iitd-mtech-iec",
+     "program:iitd-mtech-cse",
+     "program:iitd-mtech-minds",
+     "program:iiith-mtech-vlsi",
+     "program:iitb-mtech-ics",
+     "program:iith-mtech-vlsi",
+     "program:iitm-mtech-cse",
+     "program:iitb-mtech-cse"
+    ]
+   },
+   {
+    "hit": 1.0,
+    "recall": 1.0,
+    "mrr": 1.0,
+    "ms": 174.47339999489486,
+    "id": "c9",
+    "category": "field + country",
+    "question": "Machine learning master's in Ireland",
+    "relevant": [
+     "program:dcu-msc-baai",
+     "program:dcu-msc-computing",
+     "program:galway-msc-cs-ai",
+     "program:tcd-msc-cs-is",
+     "program:ul-msc-aiml"
+    ],
+    "top": [
+     "program:ul-msc-aiml",
+     "program:dcu-msc-computing",
+     "program:galway-msc-cs-ai",
+     "program:dcu-msc-baai",
+     "program:kth-msc-ml",
+     "program:tcd-msc-cs-is",
+     "program:galway-msc-cs-da",
+     "program:tcd-msc-cs-ds"
+    ]
+   },
+   {
+    "hit": 1.0,
+    "recall": 0.4,
+    "mrr": 0.3333333333333333,
+    "ms": 168.71350002475083,
+    "id": "c10",
+    "category": "field + country",
+    "question": "Computer science M.Tech at the IITs",
+    "relevant": [
+     "program:iiith-mtech-cse",
+     "program:iitb-mtech-cse",
+     "program:iitd-mtech-cse",
+     "program:iith-mtech-cse",
+     "program:iitm-mtech-cse"
+    ],
+    "top": [
+     "program:iitd-mtech-iec",
+     "program:iitd-mtech-minds",
+     "program:iitd-mtech-cse",
+     "program:iitb-mtech-cse",
+     "program:iitb-mtech-ics",
+     "program:iitd-mtech-cyber",
+     "program:iitb-mtech-es",
+     "program:iiith-mtech-csis"
+    ]
+   },
+   {
+    "hit": 1.0,
+    "recall": 0.5,
+    "mrr": 0.2,
+    "ms": 217.3899000044912,
+    "id": "u1",
+    "category": "named university",
+    "question": "What master's programmes does KTH offer?",
+    "relevant": [
+     "program:kth-msc-cs",
+     "program:kth-msc-cyber",
+     "program:kth-msc-embedded",
+     "program:kth-msc-ml"
+    ],
+    "top": [
+     "program:tum-msc-informatics",
+     "program:tum-msc-ai-in-society",
+     "program:tuda-msc-aiml",
+     "program:lu-ml-systems-control",
+     "program:kth-msc-ml",
+     "program:kth-msc-cs",
+     "program:lu-embedded-electronics",
+     "program:rwth-msc-ds"
+    ]
+   },
+   {
+    "hit": 1.0,
+    "recall": 1.0,
+    "mrr": 1.0,
+    "ms": 160.32009990885854,
+    "id": "u2",
+    "category": "named university",
+    "question": "Tell me about TUM Informatics.",
+    "relevant": [
+     "program:tum-msc-informatics"
+    ],
+    "top": [
+     "program:tum-msc-informatics",
+     "field:data-science",
+     "field:cloud-devops",
+     "field:iot-embedded",
+     "field:cybersecurity",
+     "field:ai-ml",
+     "program:tub-msc-cs",
+     "program:tuda-msc-cs"
+    ]
+   },
+   {
+    "hit": 1.0,
+    "recall": 1.0,
+    "mrr": 1.0,
+    "ms": 183.576799929142,
+    "id": "u3",
+    "category": "named university",
+    "question": "What does Chalmers offer for AI?",
+    "relevant": [
+     "program:chalmers-msc-ai"
+    ],
+    "top": [
+     "program:chalmers-msc-ai",
+     "field:data-science",
+     "field:ai-ml",
+     "program:chalmers-msc-cs",
+     "path:ai-research-scientist",
+     "program:chalmers-msc-computing-systems",
+     "program:chalmers-msc-msds",
+     "program:kth-msc-ml"
+    ]
+   },
+   {
+    "hit": 1.0,
+    "recall": 1.0,
+    "mrr": 1.0,
+    "ms": 225.49620014615357,
+    "id": "u4",
+    "category": "named university",
+    "question": "Programmes at Dublin City University",
+    "relevant": [
+     "program:dcu-meng-ece",
+     "program:dcu-msc-baai",
+     "program:dcu-msc-computing",
+     "program:dcu-msc-ect"
+    ],
+    "top": [
+     "program:dcu-msc-computing",
+     "program:dcu-msc-baai",
+     "program:dcu-meng-ece",
+     "program:dcu-msc-ect",
+     "program:galway-msc-cs-ai",
+     "program:tcd-msc-cs-ds",
+     "program:tcd-msc-cs-is",
+     "program:galway-msc-cs-da"
+    ]
+   },
+   {
+    "hit": 1.0,
+    "recall": 1.0,
+    "mrr": 1.0,
+    "ms": 185.61160005629063,
+    "id": "u5",
+    "category": "named university",
+    "question": "What is the fee for the IIIT Hyderabad M.Tech?",
+    "relevant": [
+     "program:iiith-mtech-cse",
+     "program:iiith-mtech-csis",
+     "program:iiith-mtech-vlsi"
+    ],
+    "top": [
+     "program:iiith-mtech-cse",
+     "program:iiith-mtech-vlsi",
+     "program:iiith-mtech-csis",
+     "program:iith-mtech-cse",
+     "program:iith-mtech-nis",
+     "program:iith-mtech-vlsi",
+     "program:iitb-mtech-es",
+     "program:iith-mtech-ai"
+    ]
+   },
+   {
+    "hit": 1.0,
+    "recall": 1.0,
+    "mrr": 1.0,
+    "ms": 154.56840000115335,
+    "id": "u6",
+    "category": "named university",
+    "question": "RWTH Aachen data science master's",
+    "relevant": [
+     "program:rwth-msc-ds"
+    ],
+    "top": [
+     "program:rwth-msc-ds",
+     "program:rwth-msc-sse",
+     "program:kit-msc-cds",
+     "program:tum-msc-informatics",
+     "program:chalmers-msc-msds",
+     "program:ul-msc-dssl",
+     "program:galway-msc-cs-da",
+     "field:data-science"
+    ]
+   },
+   {
+    "hit": 1.0,
+    "recall": 0.75,
+    "mrr": 1.0,
+    "ms": 158.4882999304682,
+    "id": "x1",
+    "category": "paraphrase",
+    "question": "I like protecting networks from hackers. What could I study?",
+    "relevant": [
+     "field:cybersecurity",
+     "path:security-analyst",
+     "path:security-specialist-ms",
+     "program:dcu-msc-computing",
+     "program:dcu-msc-ect",
+     "program:galway-msc-cs-cyber",
+     "program:iiith-mtech-csis",
+     "program:iitd-mtech-cyber",
+     "program:iith-mtech-nis",
+     "program:kth-msc-cyber",
+     "program:tuda-msc-itsec",
+     "program:tum-msc-informatics",
+     "program:ul-meng-cyber"
+    ],
+    "top": [
+     "field:cybersecurity",
+     "path:security-specialist-ms",
+     "path:security-analyst",
+     "program:galway-msc-cs-cyber",
+     "program:ul-meng-cyber",
+     "program:kth-msc-cyber",
+     "field:iot-embedded",
+     "field:cloud-devops"
+    ]
+   },
+   {
+    "hit": 1.0,
+    "recall": 0.375,
+    "mrr": 1.0,
+    "ms": 157.4045999441296,
+    "id": "x2",
+    "category": "paraphrase",
+    "question": "I want to design microchips and electronics.",
+    "relevant": [
+     "field:iot-embedded",
+     "path:embedded-engineer",
+     "path:embedded-systems-ms",
+     "program:dcu-meng-ece",
+     "program:dcu-msc-ect",
+     "program:iiith-mtech-vlsi",
+     "program:iitb-mtech-es",
+     "program:iitb-mtech-ics",
+     "program:iitd-mtech-iec",
+     "program:iith-mtech-vlsi",
+     "program:kit-msc-eeit",
+     "program:kth-msc-embedded",
+     "program:lu-embedded-electronics",
+     "program:tcd-msc-eie",
+     "program:tub-msc-cs",
+     "program:uu-msc-embedded"
+    ],
+    "top": [
+     "path:embedded-engineer",
+     "path:embedded-systems-ms",
+     "field:iot-embedded",
+     "field:cloud-devops",
+     "field:software-engineering",
+     "path:ml-engineer",
+     "program:iitd-mtech-minds",
+     "path:cloud-architect-ms"
+    ]
+   },
+   {
+    "hit": 1.0,
+    "recall": 0.75,
+    "mrr": 1.0,
+    "ms": 160.1642998866737,
+    "id": "x3",
+    "category": "paraphrase",
+    "question": "I enjoy statistics and finding patterns in numbers.",
+    "relevant": [
+     "field:data-science",
+     "path:data-analyst-to-scientist",
+     "path:data-scientist-ms",
+     "program:chalmers-msc-msds",
+     "program:dcu-msc-baai",
+     "program:dcu-msc-computing",
+     "program:galway-msc-cs-da",
+     "program:iitb-msc-asi",
+     "program:iitd-mtech-minds",
+     "program:kit-msc-cds",
+     "program:rwth-msc-ds",
+     "program:tcd-msc-cs-ds",
+     "program:tuda-msc-cs",
+     "program:tum-msc-informatics",
+     "program:ul-msc-dssl",
+     "program:ul-msc-se",
+     "program:uu-msc-ds-mls"
+    ],
+    "top": [
+     "path:data-scientist-ms",
+     "field:data-science",
+     "path:data-analyst-to-scientist",
+     "program:chalmers-msc-msds",
+     "field:ai-ml",
+     "program:galway-msc-cs-da",
+     "field:cybersecurity",
+     "program:uu-msc-ds-mls"
+    ]
+   },
+   {
+    "hit": 1.0,
+    "recall": 0.6666666666666666,
+    "mrr": 1.0,
+    "ms": 162.63250005431473,
+    "id": "x4",
+    "category": "paraphrase",
+    "question": "I want to build apps and websites for a living.",
+    "relevant": [
+     "field:software-engineering",
+     "path:software-engineer-graduate",
+     "path:software-engineer-ms-abroad"
+    ],
+    "top": [
+     "field:software-engineering",
+     "field:cloud-devops",
+     "path:embedded-engineer",
+     "path:sysadmin-to-cloud-engineer",
+     "field:iot-embedded",
+     "path:software-engineer-graduate",
+     "path:ml-engineer",
+     "field:ai-ml"
+    ]
+   },
+   {
+    "hit": 1.0,
+    "recall": 1.0,
+    "mrr": 1.0,
+    "ms": 153.70270004495978,
+    "id": "x5",
+    "category": "paraphrase",
+    "question": "Which careers involve running servers and deploying code automatically?",
+    "relevant": [
+     "field:cloud-devops",
+     "path:cloud-architect-ms",
+     "path:sysadmin-to-cloud-engineer"
+    ],
+    "top": [
+     "field:cloud-devops",
+     "path:sysadmin-to-cloud-engineer",
+     "path:cloud-architect-ms",
+     "field:software-engineering",
+     "field:iot-embedded",
+     "field:cybersecurity",
+     "path:ml-engineer",
+     "field:ai-ml"
+    ]
+   },
+   {
+    "hit": 1.0,
+    "recall": 0.625,
+    "mrr": 0.5,
+    "ms": 170.3154998831451,
+    "id": "x6",
+    "category": "paraphrase",
+    "question": "I want to teach computers to recognise images and understand language.",
+    "relevant": [
+     "field:ai-ml",
+     "path:ai-research-scientist",
+     "path:ml-engineer",
+     "program:chalmers-msc-ai",
+     "program:dcu-msc-baai",
+     "program:dcu-msc-computing",
+     "program:galway-msc-cs-ai",
+     "program:iitd-mtech-minds",
+     "program:iith-mtech-ai",
+     "program:kth-msc-ml",
+     "program:lu-ml-systems-control",
+     "program:tcd-msc-cs-is",
+     "program:tuda-msc-aiml",
+     "program:tum-msc-ai-in-society",
+     "program:tum-msc-informatics",
+     "program:ul-msc-aiml",
+     "program:uu-msc-ds-mls"
+    ],
+    "top": [
+     "program:kit-msc-cs",
+     "program:lu-ml-systems-control",
+     "program:galway-msc-cs-ai",
+     "program:ul-msc-aiml",
+     "program:chalmers-msc-ai",
+     "program:tcd-msc-cs-is",
+     "program:uu-msc-embedded",
+     "program:chalmers-msc-cs"
+    ]
+   },
+   {
+    "hit": 1.0,
+    "recall": 0.25,
+    "mrr": 0.5,
+    "ms": 160.04709992557764,
+    "id": "x7",
+    "category": "paraphrase",
+    "question": "Where can I study robots and smart devices?",
+    "relevant": [
+     "field:iot-embedded",
+     "program:dcu-meng-ece",
+     "program:dcu-msc-ect",
+     "program:iiith-mtech-vlsi",
+     "program:iitb-mtech-es",
+     "program:iitb-mtech-ics",
+     "program:iitd-mtech-iec",
+     "program:iith-mtech-vlsi",
+     "program:kit-msc-eeit",
+     "program:kth-msc-embedded",
+     "program:lu-embedded-electronics",
+     "program:tcd-msc-eie",
+     "program:tub-msc-cs",
+     "program:uu-msc-embedded"
+    ],
+    "top": [
+     "path:ai-research-scientist",
+     "program:lu-embedded-electronics",
+     "path:embedded-systems-ms",
+     "field:ai-ml",
+     "field:iot-embedded",
+     "program:ul-msc-aiml",
+     "program:galway-msc-cs-ai",
+     "program:iitd-mtech-minds"
+    ]
+   },
+   {
+    "hit": 1.0,
+    "recall": 0.625,
+    "mrr": 0.3333333333333333,
+    "ms": 165.33200000412762,
+    "id": "a1",
+    "category": "comparison",
+    "question": "Which cybersecurity master's has the earliest deadline?",
+    "relevant": [
+     "program:dcu-msc-computing",
+     "program:dcu-msc-ect",
+     "program:galway-msc-cs-cyber",
+     "program:iiith-mtech-csis",
+     "program:iitd-mtech-cyber",
+     "program:iith-mtech-nis",
+     "program:kth-msc-cyber",
+     "program:tuda-msc-itsec",
+     "program:tum-msc-informatics",
+     "program:ul-meng-cyber"
+    ],
+    "top": [
+     "path:security-specialist-ms",
+     "field:cybersecurity",
+     "program:galway-msc-cs-cyber",
+     "program:kth-msc-cyber",
+     "program:ul-meng-cyber",
+     "program:iith-mtech-nis",
+     "path:security-analyst",
+     "program:iitd-mtech-cyber"
+    ]
+   },
+   {
+    "hit": 1.0,
+    "recall": 0.375,
+    "mrr": 0.5,
+    "ms": 165.24929995648563,
+    "id": "a2",
+    "category": "comparison",
+    "question": "Which software engineering master's is cheapest?",
+    "relevant": [
+     "program:chalmers-msc-cs",
+     "program:dcu-msc-computing",
+     "program:galway-msc-sdd",
+     "program:iiith-mtech-cse",
+     "program:iitb-mtech-cse",
+     "program:iitd-mtech-cse",
+     "program:iith-mtech-cse",
+     "program:iitm-mtech-cse",
+     "program:kit-msc-cs",
+     "program:kth-msc-cs",
+     "program:rwth-msc-sse",
+     "program:tub-msc-cs",
+     "program:tuda-msc-cs",
+     "program:tum-msc-informatics",
+     "program:ul-msc-se",
+     "program:uu-msc-cs"
+    ],
+    "top": [
+     "path:software-engineer-ms-abroad",
+     "program:ul-msc-se",
+     "field:software-engineering",
+     "program:galway-msc-sdd",
+     "path:cloud-architect-ms",
+     "program:tum-msc-informatics",
+     "path:software-engineer-graduate",
+     "path:embedded-systems-ms"
+    ]
+   },
+   {
+    "hit": 1.0,
+    "recall": 0.75,
+    "mrr": 0.5,
+    "ms": 155.6960998568684,
+    "id": "a3",
+    "category": "comparison",
+    "question": "Compare tuition for AI master's in Sweden and Ireland.",
+    "relevant": [
+     "program:chalmers-msc-ai",
+     "program:dcu-msc-baai",
+     "program:dcu-msc-computing",
+     "program:galway-msc-cs-ai",
+     "program:kth-msc-ml",
+     "program:lu-ml-systems-control",
+     "program:tcd-msc-cs-is",
+     "program:ul-msc-aiml",
+     "program:uu-msc-ds-mls"
+    ],
+    "top": [
+     "program:tum-msc-ai-in-society",
+     "program:ul-msc-aiml",
+     "program:galway-msc-cs-ai",
+     "program:kth-msc-ml",
+     "program:uu-msc-ds-mls",
+     "program:dcu-msc-computing",
+     "program:chalmers-msc-ai",
+     "program:kth-msc-cs"
+    ]
+   },
+   {
+    "hit": 1.0,
+    "recall": 0.5,
+    "mrr": 1.0,
+    "ms": 158.8991000317037,
+    "id": "a4",
+    "category": "comparison",
+    "question": "Which data science programmes accept IELTS 6.5?",
+    "relevant": [
+     "program:chalmers-msc-msds",
+     "program:dcu-msc-baai",
+     "program:dcu-msc-computing",
+     "program:galway-msc-cs-da",
+     "program:iitb-msc-asi",
+     "program:iitd-mtech-minds",
+     "program:kit-msc-cds",
+     "program:rwth-msc-ds",
+     "program:tcd-msc-cs-ds",
+     "program:tuda-msc-cs",
+     "program:tum-msc-informatics",
+     "program:ul-msc-dssl",
+     "program:ul-msc-se",
+     "program:uu-msc-ds-mls"
+    ],
+    "top": [
+     "program:galway-msc-cs-da",
+     "program:galway-msc-cs-ai",
+     "program:tcd-msc-cs-ds",
+     "program:uu-msc-ds-mls",
+     "program:kit-msc-cds",
+     "program:galway-msc-cs-cyber",
+     "program:kth-msc-cs",
+     "program:kth-msc-embedded"
+    ]
+   },
+   {
+    "hit": 1.0,
+    "recall": 0.5,
+    "mrr": 0.25,
+    "ms": 162.21260000020266,
+    "id": "a5",
+    "category": "comparison",
+    "question": "Which embedded systems master's is the shortest?",
+    "relevant": [
+     "program:dcu-meng-ece",
+     "program:dcu-msc-ect",
+     "program:iiith-mtech-vlsi",
+     "program:iitb-mtech-es",
+     "program:iitb-mtech-ics",
+     "program:iitd-mtech-iec",
+     "program:iith-mtech-vlsi",
+     "program:kit-msc-eeit",
+     "program:kth-msc-embedded",
+     "program:lu-embedded-electronics",
+     "program:tcd-msc-eie",
+     "program:tub-msc-cs",
+     "program:uu-msc-embedded"
+    ],
+    "top": [
+     "path:embedded-systems-ms",
+     "field:iot-embedded",
+     "path:embedded-engineer",
+     "program:uu-msc-embedded",
+     "program:kth-msc-embedded",
+     "program:lu-embedded-electronics",
+     "field:cloud-devops",
+     "program:kit-msc-eeit"
+    ]
+   }
+  ],
+  "embeddings + fill (app)": [
+   {
+    "hit": 1.0,
+    "recall": 1.0,
+    "mrr": 1.0,
+    "ms": 3061.457100091502,
+    "id": "f1",
+    "category": "field overview",
+    "question": "What does an AI and machine learning career involve?",
+    "relevant": [
+     "field:ai-ml",
+     "path:ai-research-scientist",
+     "path:ml-engineer"
+    ],
+    "top": [
+     "path:ml-engineer",
+     "path:ai-research-scientist",
+     "field:ai-ml",
+     "program:ul-msc-aiml",
+     "program:iith-mtech-ai",
+     "program:galway-msc-cs-ai",
+     "program:iitd-mtech-minds",
+     "program:kth-msc-ml"
+    ]
+   },
+   {
+    "hit": 1.0,
+    "recall": 1.0,
+    "mrr": 1.0,
+    "ms": 184.73939993418753,
+    "id": "f2",
+    "category": "field overview",
+    "question": "Which tools and technologies do data scientists use?",
+    "relevant": [
+     "field:data-science"
+    ],
+    "top": [
+     "field:data-science",
+     "path:data-scientist-ms",
+     "path:data-analyst-to-scientist",
+     "program:galway-msc-cs-da",
+     "program:kit-msc-cds",
+     "program:tcd-msc-cs-ds",
+     "program:ul-msc-dssl",
+     "program:uu-msc-ds-mls"
+    ]
+   },
+   {
+    "hit": 1.0,
+    "recall": 1.0,
+    "mrr": 1.0,
+    "ms": 140.01969993114471,
+    "id": "f3",
+    "category": "field overview",
+    "question": "How much preparation does cybersecurity need?",
+    "relevant": [
+     "field:cybersecurity"
+    ],
+    "top": [
+     "field:cybersecurity",
+     "path:security-specialist-ms",
+     "program:galway-msc-cs-cyber",
+     "program:ul-meng-cyber",
+     "path:security-analyst",
+     "program:kth-msc-cyber",
+     "program:iiith-mtech-csis",
+     "program:tuda-msc-itsec"
+    ]
+   },
+   {
+    "hit": 1.0,
+    "recall": 1.0,
+    "mrr": 0.5,
+    "ms": 142.21570012159646,
+    "id": "f4",
+    "category": "field overview",
+    "question": "Is cloud computing and DevOps a growing field?",
+    "relevant": [
+     "field:cloud-devops"
+    ],
+    "top": [
+     "path:sysadmin-to-cloud-engineer",
+     "field:cloud-devops",
+     "path:cloud-architect-ms",
+     "field:software-engineering",
+     "field:iot-embedded",
+     "field:cybersecurity",
+     "program:chalmers-msc-computing-systems",
+     "program:tcd-msc-cs-fns"
+    ]
+   },
+   {
+    "hit": 1.0,
+    "recall": 1.0,
+    "mrr": 1.0,
+    "ms": 138.52919987402856,
+    "id": "f5",
+    "category": "field overview",
+    "question": "Tell me about IoT and embedded systems as a field.",
+    "relevant": [
+     "field:iot-embedded"
+    ],
+    "top": [
+     "field:iot-embedded",
+     "path:embedded-systems-ms",
+     "path:embedded-engineer",
+     "program:kth-msc-embedded",
+     "program:lu-embedded-electronics",
+     "program:uu-msc-embedded",
+     "program:dcu-msc-ect",
+     "program:tcd-msc-eie"
+    ]
+   },
+   {
+    "hit": 1.0,
+    "recall": 1.0,
+    "mrr": 1.0,
+    "ms": 144.2420999519527,
+    "id": "f6",
+    "category": "field overview",
+    "question": "What skills does a software engineer need?",
+    "relevant": [
+     "field:software-engineering"
+    ],
+    "top": [
+     "field:software-engineering",
+     "path:software-engineer-graduate",
+     "path:software-engineer-ms-abroad",
+     "program:ul-msc-se",
+     "program:kit-msc-cs",
+     "program:galway-msc-sdd",
+     "program:chalmers-msc-cs",
+     "program:iiith-mtech-cse"
+    ]
+   },
+   {
+    "hit": 1.0,
+    "recall": 1.0,
+    "mrr": 1.0,
+    "ms": 154.38019996508956,
+    "id": "p1",
+    "category": "job vs study",
+    "question": "Should I take a job or do a master's in AI?",
+    "relevant": [
+     "field:ai-ml",
+     "path:ai-research-scientist",
+     "path:ml-engineer"
+    ],
+    "top": [
+     "path:ai-research-scientist",
+     "field:data-science",
+     "field:ai-ml",
+     "path:ml-engineer",
+     "path:data-scientist-ms",
+     "path:data-analyst-to-scientist",
+     "program:iitd-mtech-minds",
+     "program:ul-msc-aiml"
+    ]
+   },
+   {
+    "hit": 1.0,
+    "recall": 1.0,
+    "mrr": 0.5,
+    "ms": 143.41729995794594,
+    "id": "p2",
+    "category": "job vs study",
+    "question": "Can I start working in cybersecurity straight after my bachelor's?",
+    "relevant": [
+     "path:security-analyst"
+    ],
+    "top": [
+     "path:security-specialist-ms",
+     "path:security-analyst",
+     "field:cybersecurity",
+     "program:galway-msc-cs-cyber",
+     "program:kth-msc-cyber",
+     "program:ul-meng-cyber",
+     "program:iiith-mtech-csis",
+     "program:iitd-mtech-cyber"
+    ]
+   },
+   {
+    "hit": 1.0,
+    "recall": 1.0,
+    "mrr": 1.0,
+    "ms": 139.29369999095798,
+    "id": "p3",
+    "category": "job vs study",
+    "question": "What is the career progression for a data analyst?",
+    "relevant": [
+     "path:data-analyst-to-scientist"
+    ],
+    "top": [
+     "path:data-analyst-to-scientist",
+     "path:data-scientist-ms",
+     "field:data-science",
+     "program:galway-msc-cs-da",
+     "program:dcu-msc-baai",
+     "program:tcd-msc-cs-ds",
+     "program:ul-msc-dssl",
+     "program:kit-msc-cds"
+    ]
+   },
+   {
+    "hit": 1.0,
+    "recall": 1.0,
+    "mrr": 1.0,
+    "ms": 151.6043001320213,
+    "id": "p4",
+    "category": "job vs study",
+    "question": "How do I become a cloud architect?",
+    "relevant": [
+     "path:cloud-architect-ms",
+     "path:sysadmin-to-cloud-engineer"
+    ],
+    "top": [
+     "path:sysadmin-to-cloud-engineer",
+     "path:cloud-architect-ms",
+     "field:cloud-devops",
+     "field:data-science",
+     "field:software-engineering",
+     "path:ml-engineer",
+     "program:chalmers-msc-computing-systems",
+     "program:tcd-msc-cs-fns"
+    ]
+   },
+   {
+    "hit": 1.0,
+    "recall": 1.0,
+    "mrr": 1.0,
+    "ms": 140.750200022012,
+    "id": "p5",
+    "category": "job vs study",
+    "question": "Is a master's worth it for embedded systems or should I just get a job?",
+    "relevant": [
+     "path:embedded-engineer",
+     "path:embedded-systems-ms"
+    ],
+    "top": [
+     "path:embedded-systems-ms",
+     "field:iot-embedded",
+     "path:embedded-engineer",
+     "program:kth-msc-embedded",
+     "program:lu-embedded-electronics",
+     "program:uu-msc-embedded",
+     "program:tcd-msc-eie",
+     "program:kit-msc-eeit"
+    ]
+   },
+   {
+    "hit": 1.0,
+    "recall": 1.0,
+    "mrr": 1.0,
+    "ms": 140.97959990613163,
+    "id": "p6",
+    "category": "job vs study",
+    "question": "What does a graduate software engineer job look like versus doing an MS abroad?",
+    "relevant": [
+     "path:software-engineer-graduate",
+     "path:software-engineer-ms-abroad"
+    ],
+    "top": [
+     "path:software-engineer-ms-abroad",
+     "path:software-engineer-graduate",
+     "field:software-engineering",
+     "program:ul-msc-se",
+     "program:galway-msc-sdd",
+     "program:kit-msc-cs",
+     "program:tub-msc-cs",
+     "program:iiith-mtech-cse"
+    ]
+   },
+   {
+    "hit": 1.0,
+    "recall": 0.5,
+    "mrr": 0.16666666666666666,
+    "ms": 203.900899970904,
+    "id": "c1",
+    "category": "field + country",
+    "question": "Which cybersecurity master's programmes are there in Germany?",
+    "relevant": [
+     "program:tuda-msc-itsec",
+     "program:tum-msc-informatics"
+    ],
+    "top": [
+     "path:security-specialist-ms",
+     "program:kth-msc-cyber",
+     "program:galway-msc-cs-cyber",
+     "field:cybersecurity",
+     "program:ul-meng-cyber",
+     "program:tuda-msc-itsec",
+     "path:security-analyst",
+     "program:iitd-mtech-cyber"
+    ]
+   },
+   {
+    "hit": 1.0,
+    "recall": 0.75,
+    "mrr": 1.0,
+    "ms": 386.4645001012832,
+    "id": "c2",
+    "category": "field + country",
+    "question": "AI master's programmes in Sweden",
+    "relevant": [
+     "program:chalmers-msc-ai",
+     "program:kth-msc-ml",
+     "program:lu-ml-systems-control",
+     "program:uu-msc-ds-mls"
+    ],
+    "top": [
+     "program:lu-ml-systems-control",
+     "program:chalmers-msc-ai",
+     "program:tum-msc-ai-in-society",
+     "program:kth-msc-ml",
+     "program:ul-msc-aiml",
+     "field:ai-ml",
+     "program:galway-msc-cs-ai",
+     "path:ai-research-scientist"
+    ]
+   },
+   {
+    "hit": 1.0,
+    "recall": 1.0,
+    "mrr": 1.0,
+    "ms": 287.52889996394515,
+    "id": "c3",
+    "category": "field + country",
+    "question": "Data science master's in Ireland",
+    "relevant": [
+     "program:dcu-msc-baai",
+     "program:dcu-msc-computing",
+     "program:galway-msc-cs-da",
+     "program:tcd-msc-cs-ds",
+     "program:ul-msc-dssl",
+     "program:ul-msc-se"
+    ],
+    "top": [
+     "program:galway-msc-cs-da",
+     "program:tcd-msc-cs-ds",
+     "program:dcu-msc-computing",
+     "program:ul-msc-dssl",
+     "program:dcu-msc-baai",
+     "path:data-scientist-ms",
+     "field:data-science",
+     "program:ul-msc-se"
+    ]
+   },
+   {
+    "hit": 1.0,
+    "recall": 1.0,
+    "mrr": 1.0,
+    "ms": 267.3024998512119,
+    "id": "c4",
+    "category": "field + country",
+    "question": "Embedded systems MSc options in Sweden",
+    "relevant": [
+     "program:kth-msc-embedded",
+     "program:lu-embedded-electronics",
+     "program:uu-msc-embedded"
+    ],
+    "top": [
+     "program:kth-msc-embedded",
+     "program:uu-msc-embedded",
+     "path:embedded-systems-ms",
+     "program:lu-embedded-electronics",
+     "field:iot-embedded",
+     "path:embedded-engineer",
+     "program:dcu-msc-ect",
+     "program:kit-msc-eeit"
+    ]
+   },
+   {
+    "hit": 1.0,
+    "recall": 1.0,
+    "mrr": 1.0,
+    "ms": 175.49880011938512,
+    "id": "c5",
+    "category": "field + country",
+    "question": "Which IITs offer an M.Tech in cyber security?",
+    "relevant": [
+     "program:iiith-mtech-csis",
+     "program:iitd-mtech-cyber",
+     "program:iith-mtech-nis"
+    ],
+    "top": [
+     "program:iitd-mtech-cyber",
+     "path:security-specialist-ms",
+     "program:iiith-mtech-csis",
+     "field:cybersecurity",
+     "program:iith-mtech-nis",
+     "program:galway-msc-cs-cyber",
+     "program:kth-msc-cyber",
+     "path:security-analyst"
+    ]
+   },
+   {
+    "hit": 1.0,
+    "recall": 1.0,
+    "mrr": 1.0,
+    "ms": 168.46459987573326,
+    "id": "c6",
+    "category": "field + country",
+    "question": "Software engineering master's programmes in Ireland",
+    "relevant": [
+     "program:dcu-msc-computing",
+     "program:galway-msc-sdd",
+     "program:ul-msc-se"
+    ],
+    "top": [
+     "program:galway-msc-sdd",
+     "program:ul-msc-se",
+     "program:tcd-msc-cs-ds",
+     "program:dcu-msc-computing",
+     "path:software-engineer-ms-abroad",
+     "program:galway-msc-cs-da",
+     "program:tum-msc-informatics",
+     "program:kit-msc-cs"
+    ]
+   },
+   {
+    "hit": 1.0,
+    "recall": 1.0,
+    "mrr": 0.3333333333333333,
+    "ms": 167.69269993528724,
+    "id": "c7",
+    "category": "field + country",
+    "question": "Cloud computing master's degrees in Germany",
+    "relevant": [
+     "program:tub-msc-cs",
+     "program:tuda-msc-cs",
+     "program:tum-msc-informatics"
+    ],
+    "top": [
+     "path:cloud-architect-ms",
+     "path:sysadmin-to-cloud-engineer",
+     "program:tum-msc-informatics",
+     "program:tub-msc-cs",
+     "program:chalmers-msc-computing-systems",
+     "program:tuda-msc-cs",
+     "program:galway-msc-sdd",
+     "program:dcu-msc-computing"
+    ]
+   },
+   {
+    "hit": 1.0,
+    "recall": 0.8,
+    "mrr": 1.0,
+    "ms": 248.100999975577,
+    "id": "c8",
+    "category": "field + country",
+    "question": "VLSI and chip design M.Tech programmes in India",
+    "relevant": [
+     "program:iiith-mtech-vlsi",
+     "program:iitb-mtech-es",
+     "program:iitb-mtech-ics",
+     "program:iitd-mtech-iec",
+     "program:iith-mtech-vlsi"
+    ],
+    "top": [
+     "program:iitd-mtech-iec",
+     "program:iitd-mtech-cse",
+     "program:iitd-mtech-minds",
+     "program:iiith-mtech-vlsi",
+     "program:iitb-mtech-ics",
+     "program:iith-mtech-vlsi",
+     "program:iitm-mtech-cse",
+     "program:iitb-mtech-cse"
+    ]
+   },
+   {
+    "hit": 1.0,
+    "recall": 0.8,
+    "mrr": 1.0,
+    "ms": 186.57139991410077,
+    "id": "c9",
+    "category": "field + country",
+    "question": "Machine learning master's in Ireland",
+    "relevant": [
+     "program:dcu-msc-baai",
+     "program:dcu-msc-computing",
+     "program:galway-msc-cs-ai",
+     "program:tcd-msc-cs-is",
+     "program:ul-msc-aiml"
+    ],
+    "top": [
+     "program:ul-msc-aiml",
+     "program:dcu-msc-computing",
+     "program:galway-msc-cs-ai",
+     "program:kth-msc-ml",
+     "program:tcd-msc-cs-is",
+     "program:lu-ml-systems-control",
+     "program:tum-msc-ai-in-society",
+     "program:chalmers-msc-ai"
+    ]
+   },
+   {
+    "hit": 1.0,
+    "recall": 0.6,
+    "mrr": 0.3333333333333333,
+    "ms": 234.73310004919767,
+    "id": "c10",
+    "category": "field + country",
+    "question": "Computer science M.Tech at the IITs",
+    "relevant": [
+     "program:iiith-mtech-cse",
+     "program:iitb-mtech-cse",
+     "program:iitd-mtech-cse",
+     "program:iith-mtech-cse",
+     "program:iitm-mtech-cse"
+    ],
+    "top": [
+     "program:iitd-mtech-iec",
+     "program:iitd-mtech-minds",
+     "program:iitd-mtech-cse",
+     "program:iitb-mtech-cse",
+     "program:iitb-mtech-ics",
+     "program:iitb-mtech-es",
+     "program:iiith-mtech-vlsi",
+     "program:iiith-mtech-cse"
+    ]
+   },
+   {
+    "hit": 1.0,
+    "recall": 0.5,
+    "mrr": 0.2,
+    "ms": 157.49690006487072,
+    "id": "u1",
+    "category": "named university",
+    "question": "What master's programmes does KTH offer?",
+    "relevant": [
+     "program:kth-msc-cs",
+     "program:kth-msc-cyber",
+     "program:kth-msc-embedded",
+     "program:kth-msc-ml"
+    ],
+    "top": [
+     "program:tum-msc-informatics",
+     "program:tum-msc-ai-in-society",
+     "program:tuda-msc-aiml",
+     "program:lu-ml-systems-control",
+     "program:kth-msc-ml",
+     "program:kth-msc-cs",
+     "program:tuda-msc-cs",
+     "program:dcu-msc-computing"
+    ]
+   },
+   {
+    "hit": 1.0,
+    "recall": 1.0,
+    "mrr": 1.0,
+    "ms": 158.967399969697,
+    "id": "u2",
+    "category": "named university",
+    "question": "Tell me about TUM Informatics.",
+    "relevant": [
+     "program:tum-msc-informatics"
+    ],
+    "top": [
+     "program:tum-msc-informatics",
+     "field:data-science",
+     "field:cloud-devops",
+     "program:tub-msc-cs",
+     "program:tuda-msc-cs",
+     "program:kit-msc-cds",
+     "program:iiith-mtech-cse",
+     "program:iitb-mtech-cse"
+    ]
+   },
+   {
+    "hit": 1.0,
+    "recall": 1.0,
+    "mrr": 1.0,
+    "ms": 199.7239999473095,
+    "id": "u3",
+    "category": "named university",
+    "question": "What does Chalmers offer for AI?",
+    "relevant": [
+     "program:chalmers-msc-ai"
+    ],
+    "top": [
+     "program:chalmers-msc-ai",
+     "field:data-science",
+     "field:ai-ml",
+     "path:ai-research-scientist",
+     "program:chalmers-msc-msds",
+     "program:kth-msc-ml",
+     "program:ul-msc-aiml",
+     "program:galway-msc-cs-ai"
+    ]
+   },
+   {
+    "hit": 1.0,
+    "recall": 1.0,
+    "mrr": 1.0,
+    "ms": 172.7263000793755,
+    "id": "u4",
+    "category": "named university",
+    "question": "Programmes at Dublin City University",
+    "relevant": [
+     "program:dcu-meng-ece",
+     "program:dcu-msc-baai",
+     "program:dcu-msc-computing",
+     "program:dcu-msc-ect"
+    ],
+    "top": [
+     "program:dcu-msc-computing",
+     "program:dcu-msc-baai",
+     "program:dcu-meng-ece",
+     "program:dcu-msc-ect",
+     "program:tcd-msc-cs-ds",
+     "program:galway-msc-cs-da",
+     "program:tcd-msc-eie",
+     "program:ul-msc-dssl"
+    ]
+   },
+   {
+    "hit": 1.0,
+    "recall": 1.0,
+    "mrr": 1.0,
+    "ms": 162.86649997346103,
+    "id": "u5",
+    "category": "named university",
+    "question": "What is the fee for the IIIT Hyderabad M.Tech?",
+    "relevant": [
+     "program:iiith-mtech-cse",
+     "program:iiith-mtech-csis",
+     "program:iiith-mtech-vlsi"
+    ],
+    "top": [
+     "program:iiith-mtech-cse",
+     "program:iiith-mtech-vlsi",
+     "program:iiith-mtech-csis",
+     "program:iith-mtech-cse",
+     "program:iith-mtech-nis",
+     "program:iith-mtech-vlsi",
+     "program:iitb-mtech-es",
+     "program:iitd-mtech-iec"
+    ]
+   },
+   {
+    "hit": 1.0,
+    "recall": 1.0,
+    "mrr": 1.0,
+    "ms": 159.09920004196465,
+    "id": "u6",
+    "category": "named university",
+    "question": "RWTH Aachen data science master's",
+    "relevant": [
+     "program:rwth-msc-ds"
+    ],
+    "top": [
+     "program:rwth-msc-ds",
+     "program:rwth-msc-sse",
+     "program:kit-msc-cds",
+     "program:tum-msc-informatics",
+     "program:chalmers-msc-msds",
+     "program:ul-msc-dssl",
+     "program:galway-msc-cs-da",
+     "field:data-science"
+    ]
+   },
+   {
+    "hit": 1.0,
+    "recall": 1.0,
+    "mrr": 1.0,
+    "ms": 159.72330002114177,
+    "id": "x1",
+    "category": "paraphrase",
+    "question": "I like protecting networks from hackers. What could I study?",
+    "relevant": [
+     "field:cybersecurity",
+     "path:security-analyst",
+     "path:security-specialist-ms",
+     "program:dcu-msc-computing",
+     "program:dcu-msc-ect",
+     "program:galway-msc-cs-cyber",
+     "program:iiith-mtech-csis",
+     "program:iitd-mtech-cyber",
+     "program:iith-mtech-nis",
+     "program:kth-msc-cyber",
+     "program:tuda-msc-itsec",
+     "program:tum-msc-informatics",
+     "program:ul-meng-cyber"
+    ],
+    "top": [
+     "field:cybersecurity",
+     "path:security-specialist-ms",
+     "path:security-analyst",
+     "program:galway-msc-cs-cyber",
+     "program:ul-meng-cyber",
+     "program:kth-msc-cyber",
+     "program:iiith-mtech-csis",
+     "program:iitd-mtech-cyber"
+    ]
+   },
+   {
+    "hit": 1.0,
+    "recall": 1.0,
+    "mrr": 1.0,
+    "ms": 160.27110000140965,
+    "id": "x2",
+    "category": "paraphrase",
+    "question": "I want to design microchips and electronics.",
+    "relevant": [
+     "field:iot-embedded",
+     "path:embedded-engineer",
+     "path:embedded-systems-ms",
+     "program:dcu-meng-ece",
+     "program:dcu-msc-ect",
+     "program:iiith-mtech-vlsi",
+     "program:iitb-mtech-es",
+     "program:iitb-mtech-ics",
+     "program:iitd-mtech-iec",
+     "program:iith-mtech-vlsi",
+     "program:kit-msc-eeit",
+     "program:kth-msc-embedded",
+     "program:lu-embedded-electronics",
+     "program:tcd-msc-eie",
+     "program:tub-msc-cs",
+     "program:uu-msc-embedded"
+    ],
+    "top": [
+     "path:embedded-engineer",
+     "path:embedded-systems-ms",
+     "field:iot-embedded",
+     "program:kit-msc-eeit",
+     "program:lu-embedded-electronics",
+     "program:iith-mtech-vlsi",
+     "program:dcu-msc-ect",
+     "program:dcu-meng-ece"
+    ]
+   },
+   {
+    "hit": 1.0,
+    "recall": 1.0,
+    "mrr": 1.0,
+    "ms": 157.0826000533998,
+    "id": "x3",
+    "category": "paraphrase",
+    "question": "I enjoy statistics and finding patterns in numbers.",
+    "relevant": [
+     "field:data-science",
+     "path:data-analyst-to-scientist",
+     "path:data-scientist-ms",
+     "program:chalmers-msc-msds",
+     "program:dcu-msc-baai",
+     "program:dcu-msc-computing",
+     "program:galway-msc-cs-da",
+     "program:iitb-msc-asi",
+     "program:iitd-mtech-minds",
+     "program:kit-msc-cds",
+     "program:rwth-msc-ds",
+     "program:tcd-msc-cs-ds",
+     "program:tuda-msc-cs",
+     "program:tum-msc-informatics",
+     "program:ul-msc-dssl",
+     "program:ul-msc-se",
+     "program:uu-msc-ds-mls"
+    ],
+    "top": [
+     "path:data-scientist-ms",
+     "field:data-science",
+     "path:data-analyst-to-scientist",
+     "program:chalmers-msc-msds",
+     "program:galway-msc-cs-da",
+     "program:uu-msc-ds-mls",
+     "program:tcd-msc-cs-ds",
+     "program:ul-msc-dssl"
+    ]
+   },
+   {
+    "hit": 1.0,
+    "recall": 0.6666666666666666,
+    "mrr": 1.0,
+    "ms": 175.3012000117451,
+    "id": "x4",
+    "category": "paraphrase",
+    "question": "I want to build apps and websites for a living.",
+    "relevant": [
+     "field:software-engineering",
+     "path:software-engineer-graduate",
+     "path:software-engineer-ms-abroad"
+    ],
+    "top": [
+     "field:software-engineering",
+     "field:cloud-devops",
+     "path:embedded-engineer",
+     "path:sysadmin-to-cloud-engineer",
+     "field:iot-embedded",
+     "path:software-engineer-graduate",
+     "program:galway-msc-sdd",
+     "path:cloud-architect-ms"
+    ]
+   },
+   {
+    "hit": 1.0,
+    "recall": 1.0,
+    "mrr": 1.0,
+    "ms": 182.98980011604726,
+    "id": "x5",
+    "category": "paraphrase",
+    "question": "Which careers involve running servers and deploying code automatically?",
+    "relevant": [
+     "field:cloud-devops",
+     "path:cloud-architect-ms",
+     "path:sysadmin-to-cloud-engineer"
+    ],
+    "top": [
+     "field:cloud-devops",
+     "path:sysadmin-to-cloud-engineer",
+     "path:cloud-architect-ms",
+     "field:software-engineering",
+     "field:iot-embedded",
+     "field:cybersecurity",
+     "program:tcd-msc-cs-fns",
+     "program:chalmers-msc-computing-systems"
+    ]
+   },
+   {
+    "hit": 1.0,
+    "recall": 0.75,
+    "mrr": 0.5,
+    "ms": 164.28559995256364,
+    "id": "x6",
+    "category": "paraphrase",
+    "question": "I want to teach computers to recognise images and understand language.",
+    "relevant": [
+     "field:ai-ml",
+     "path:ai-research-scientist",
+     "path:ml-engineer",
+     "program:chalmers-msc-ai",
+     "program:dcu-msc-baai",
+     "program:dcu-msc-computing",
+     "program:galway-msc-cs-ai",
+     "program:iitd-mtech-minds",
+     "program:iith-mtech-ai",
+     "program:kth-msc-ml",
+     "program:lu-ml-systems-control",
+     "program:tcd-msc-cs-is",
+     "program:tuda-msc-aiml",
+     "program:tum-msc-ai-in-society",
+     "program:tum-msc-informatics",
+     "program:ul-msc-aiml",
+     "program:uu-msc-ds-mls"
+    ],
+    "top": [
+     "program:kit-msc-cs",
+     "program:lu-ml-systems-control",
+     "program:galway-msc-cs-ai",
+     "program:ul-msc-aiml",
+     "program:chalmers-msc-ai",
+     "program:tcd-msc-cs-is",
+     "program:chalmers-msc-cs",
+     "program:tuda-msc-aiml"
+    ]
+   },
+   {
+    "hit": 1.0,
+    "recall": 0.25,
+    "mrr": 0.5,
+    "ms": 158.48390012979507,
+    "id": "x7",
+    "category": "paraphrase",
+    "question": "Where can I study robots and smart devices?",
+    "relevant": [
+     "field:iot-embedded",
+     "program:dcu-meng-ece",
+     "program:dcu-msc-ect",
+     "program:iiith-mtech-vlsi",
+     "program:iitb-mtech-es",
+     "program:iitb-mtech-ics",
+     "program:iitd-mtech-iec",
+     "program:iith-mtech-vlsi",
+     "program:kit-msc-eeit",
+     "program:kth-msc-embedded",
+     "program:lu-embedded-electronics",
+     "program:tcd-msc-eie",
+     "program:tub-msc-cs",
+     "program:uu-msc-embedded"
+    ],
+    "top": [
+     "path:ai-research-scientist",
+     "program:lu-embedded-electronics",
+     "path:embedded-systems-ms",
+     "field:ai-ml",
+     "field:iot-embedded",
+     "program:ul-msc-aiml",
+     "program:galway-msc-cs-ai",
+     "program:iitd-mtech-minds"
+    ]
+   },
+   {
+    "hit": 1.0,
+    "recall": 0.625,
+    "mrr": 0.3333333333333333,
+    "ms": 167.1138999518007,
+    "id": "a1",
+    "category": "comparison",
+    "question": "Which cybersecurity master's has the earliest deadline?",
+    "relevant": [
+     "program:dcu-msc-computing",
+     "program:dcu-msc-ect",
+     "program:galway-msc-cs-cyber",
+     "program:iiith-mtech-csis",
+     "program:iitd-mtech-cyber",
+     "program:iith-mtech-nis",
+     "program:kth-msc-cyber",
+     "program:tuda-msc-itsec",
+     "program:tum-msc-informatics",
+     "program:ul-meng-cyber"
+    ],
+    "top": [
+     "path:security-specialist-ms",
+     "field:cybersecurity",
+     "program:galway-msc-cs-cyber",
+     "program:kth-msc-cyber",
+     "program:ul-meng-cyber",
+     "program:iith-mtech-nis",
+     "path:security-analyst",
+     "program:iitd-mtech-cyber"
+    ]
+   },
+   {
+    "hit": 1.0,
+    "recall": 0.625,
+    "mrr": 0.5,
+    "ms": 345.1279001310468,
+    "id": "a2",
+    "category": "comparison",
+    "question": "Which software engineering master's is cheapest?",
+    "relevant": [
+     "program:chalmers-msc-cs",
+     "program:dcu-msc-computing",
+     "program:galway-msc-sdd",
+     "program:iiith-mtech-cse",
+     "program:iitb-mtech-cse",
+     "program:iitd-mtech-cse",
+     "program:iith-mtech-cse",
+     "program:iitm-mtech-cse",
+     "program:kit-msc-cs",
+     "program:kth-msc-cs",
+     "program:rwth-msc-sse",
+     "program:tub-msc-cs",
+     "program:tuda-msc-cs",
+     "program:tum-msc-informatics",
+     "program:ul-msc-se",
+     "program:uu-msc-cs"
+    ],
+    "top": [
+     "path:software-engineer-ms-abroad",
+     "program:ul-msc-se",
+     "field:software-engineering",
+     "program:galway-msc-sdd",
+     "program:tum-msc-informatics",
+     "path:software-engineer-graduate",
+     "program:kit-msc-cs",
+     "program:tub-msc-cs"
+    ]
+   },
+   {
+    "hit": 1.0,
+    "recall": 0.75,
+    "mrr": 0.5,
+    "ms": 171.15120007656515,
+    "id": "a3",
+    "category": "comparison",
+    "question": "Compare tuition for AI master's in Sweden and Ireland.",
+    "relevant": [
+     "program:chalmers-msc-ai",
+     "program:dcu-msc-baai",
+     "program:dcu-msc-computing",
+     "program:galway-msc-cs-ai",
+     "program:kth-msc-ml",
+     "program:lu-ml-systems-control",
+     "program:tcd-msc-cs-is",
+     "program:ul-msc-aiml",
+     "program:uu-msc-ds-mls"
+    ],
+    "top": [
+     "program:tum-msc-ai-in-society",
+     "program:ul-msc-aiml",
+     "program:galway-msc-cs-ai",
+     "program:kth-msc-ml",
+     "program:chalmers-msc-ai",
+     "program:lu-ml-systems-control",
+     "program:tcd-msc-cs-is",
+     "program:iitd-mtech-minds"
+    ]
+   },
+   {
+    "hit": 1.0,
+    "recall": 0.75,
+    "mrr": 1.0,
+    "ms": 153.3476000186056,
+    "id": "a4",
+    "category": "comparison",
+    "question": "Which data science programmes accept IELTS 6.5?",
+    "relevant": [
+     "program:chalmers-msc-msds",
+     "program:dcu-msc-baai",
+     "program:dcu-msc-computing",
+     "program:galway-msc-cs-da",
+     "program:iitb-msc-asi",
+     "program:iitd-mtech-minds",
+     "program:kit-msc-cds",
+     "program:rwth-msc-ds",
+     "program:tcd-msc-cs-ds",
+     "program:tuda-msc-cs",
+     "program:tum-msc-informatics",
+     "program:ul-msc-dssl",
+     "program:ul-msc-se",
+     "program:uu-msc-ds-mls"
+    ],
+    "top": [
+     "program:galway-msc-cs-da",
+     "program:galway-msc-cs-ai",
+     "program:tcd-msc-cs-ds",
+     "program:uu-msc-ds-mls",
+     "program:kit-msc-cds",
+     "program:kth-msc-ml",
+     "program:chalmers-msc-msds",
+     "program:ul-msc-dssl"
+    ]
+   },
+   {
+    "hit": 1.0,
+    "recall": 0.625,
+    "mrr": 0.25,
+    "ms": 157.55859995260835,
+    "id": "a5",
+    "category": "comparison",
+    "question": "Which embedded systems master's is the shortest?",
+    "relevant": [
+     "program:dcu-meng-ece",
+     "program:dcu-msc-ect",
+     "program:iiith-mtech-vlsi",
+     "program:iitb-mtech-es",
+     "program:iitb-mtech-ics",
+     "program:iitd-mtech-iec",
+     "program:iith-mtech-vlsi",
+     "program:kit-msc-eeit",
+     "program:kth-msc-embedded",
+     "program:lu-embedded-electronics",
+     "program:tcd-msc-eie",
+     "program:tub-msc-cs",
+     "program:uu-msc-embedded"
+    ],
+    "top": [
+     "path:embedded-systems-ms",
+     "field:iot-embedded",
+     "path:embedded-engineer",
+     "program:uu-msc-embedded",
+     "program:kth-msc-embedded",
+     "program:lu-embedded-electronics",
+     "program:kit-msc-eeit",
+     "program:iitb-mtech-ics"
+    ]
+   }
+  ],
+  "keyword (BM25)": [
+   {
+    "hit": 1.0,
+    "recall": 1.0,
+    "mrr": 1.0,
+    "ms": 0.2310001291334629,
+    "id": "f1",
+    "category": "field overview",
+    "question": "What does an AI and machine learning career involve?",
+    "relevant": [
+     "field:ai-ml",
+     "path:ai-research-scientist",
+     "path:ml-engineer"
+    ],
+    "top": [
+     "path:ml-engineer",
+     "path:ai-research-scientist",
+     "field:ai-ml",
+     "program:lu-ml-systems-control",
+     "program:tuda-msc-aiml",
+     "program:ul-msc-aiml",
+     "program:uu-msc-ds-mls",
+     "program:kth-msc-ml"
+    ]
+   },
+   {
+    "hit": 1.0,
+    "recall": 1.0,
+    "mrr": 0.5,
+    "ms": 0.08830009028315544,
+    "id": "f2",
+    "category": "field overview",
+    "question": "Which tools and technologies do data scientists use?",
+    "relevant": [
+     "field:data-science"
+    ],
+    "top": [
+     "field:ai-ml",
+     "field:data-science",
+     "field:iot-embedded",
+     "field:cybersecurity",
+     "field:cloud-devops",
+     "field:software-engineering",
+     "program:iiith-mtech-vlsi",
+     "path:data-analyst-to-scientist"
+    ]
+   },
+   {
+    "hit": 1.0,
+    "recall": 1.0,
+    "mrr": 0.5,
+    "ms": 0.0809000339359045,
+    "id": "f3",
+    "category": "field overview",
+    "question": "How much preparation does cybersecurity need?",
+    "relevant": [
+     "field:cybersecurity"
+    ],
+    "top": [
+     "field:software-engineering",
+     "field:cybersecurity",
+     "path:cloud-architect-ms",
+     "path:security-specialist-ms",
+     "program:kth-msc-cyber",
+     "program:galway-msc-cs-cyber",
+     "field:data-science",
+     "field:iot-embedded"
+    ]
+   },
+   {
+    "hit": 1.0,
+    "recall": 1.0,
+    "mrr": 1.0,
+    "ms": 0.09009987115859985,
+    "id": "f4",
+    "category": "field overview",
+    "question": "Is cloud computing and DevOps a growing field?",
+    "relevant": [
+     "field:cloud-devops"
+    ],
+    "top": [
+     "field:cloud-devops",
+     "path:cloud-architect-ms",
+     "path:sysadmin-to-cloud-engineer",
+     "program:tub-msc-cs",
+     "program:chalmers-msc-computing-systems",
+     "program:tcd-msc-cs-fns",
+     "program:tuda-msc-cs",
+     "field:software-engineering"
+    ]
+   },
+   {
+    "hit": 1.0,
+    "recall": 1.0,
+    "mrr": 1.0,
+    "ms": 0.09220000356435776,
+    "id": "f5",
+    "category": "field overview",
+    "question": "Tell me about IoT and embedded systems as a field.",
+    "relevant": [
+     "field:iot-embedded"
+    ],
+    "top": [
+     "field:iot-embedded",
+     "path:embedded-systems-ms",
+     "path:embedded-engineer",
+     "program:tub-msc-cs",
+     "program:uu-msc-embedded",
+     "program:kth-msc-embedded",
+     "program:lu-embedded-electronics",
+     "program:dcu-msc-ect"
+    ]
+   },
+   {
+    "hit": 1.0,
+    "recall": 1.0,
+    "mrr": 1.0,
+    "ms": 0.07790001109242439,
+    "id": "f6",
+    "category": "field overview",
+    "question": "What skills does a software engineer need?",
+    "relevant": [
+     "field:software-engineering"
+    ],
+    "top": [
+     "field:software-engineering",
+     "path:cloud-architect-ms",
+     "path:software-engineer-ms-abroad",
+     "path:software-engineer-graduate",
+     "path:embedded-engineer",
+     "path:ml-engineer",
+     "path:sysadmin-to-cloud-engineer",
+     "path:security-analyst"
+    ]
+   },
+   {
+    "hit": 1.0,
+    "recall": 1.0,
+    "mrr": 0.5,
+    "ms": 0.11319993063807487,
+    "id": "p1",
+    "category": "job vs study",
+    "question": "Should I take a job or do a master's in AI?",
+    "relevant": [
+     "field:ai-ml",
+     "path:ai-research-scientist",
+     "path:ml-engineer"
+    ],
+    "top": [
+     "field:data-science",
+     "field:ai-ml",
+     "program:tcd-msc-cs-is",
+     "path:ai-research-scientist",
+     "path:ml-engineer",
+     "field:software-engineering",
+     "field:cloud-devops",
+     "field:cybersecurity"
+    ]
+   },
+   {
+    "hit": 1.0,
+    "recall": 1.0,
+    "mrr": 0.3333333333333333,
+    "ms": 0.1333998516201973,
+    "id": "p2",
+    "category": "job vs study",
+    "question": "Can I start working in cybersecurity straight after my bachelor's?",
+    "relevant": [
+     "path:security-analyst"
+    ],
+    "top": [
+     "path:ml-engineer",
+     "path:software-engineer-graduate",
+     "path:security-analyst",
+     "path:sysadmin-to-cloud-engineer",
+     "path:data-analyst-to-scientist",
+     "field:cybersecurity",
+     "path:embedded-engineer",
+     "program:kth-msc-cyber"
+    ]
+   },
+   {
+    "hit": 1.0,
+    "recall": 1.0,
+    "mrr": 1.0,
+    "ms": 0.09200000204145908,
+    "id": "p3",
+    "category": "job vs study",
+    "question": "What is the career progression for a data analyst?",
+    "relevant": [
+     "path:data-analyst-to-scientist"
+    ],
+    "top": [
+     "path:data-analyst-to-scientist",
+     "path:security-analyst",
+     "path:data-scientist-ms",
+     "path:software-engineer-graduate",
+     "path:security-specialist-ms",
+     "path:ai-research-scientist",
+     "path:embedded-engineer",
+     "path:ml-engineer"
+    ]
+   },
+   {
+    "hit": 1.0,
+    "recall": 1.0,
+    "mrr": 1.0,
+    "ms": 0.07620011456310749,
+    "id": "p4",
+    "category": "job vs study",
+    "question": "How do I become a cloud architect?",
+    "relevant": [
+     "path:cloud-architect-ms",
+     "path:sysadmin-to-cloud-engineer"
+    ],
+    "top": [
+     "path:cloud-architect-ms",
+     "path:sysadmin-to-cloud-engineer",
+     "field:cloud-devops",
+     "path:security-specialist-ms",
+     "path:security-analyst",
+     "path:embedded-engineer",
+     "path:embedded-systems-ms",
+     "program:tcd-msc-cs-fns"
+    ]
+   },
+   {
+    "hit": 1.0,
+    "recall": 1.0,
+    "mrr": 0.5,
+    "ms": 0.13310019858181477,
+    "id": "p5",
+    "category": "job vs study",
+    "question": "Is a master's worth it for embedded systems or should I just get a job?",
+    "relevant": [
+     "path:embedded-engineer",
+     "path:embedded-systems-ms"
+    ],
+    "top": [
+     "field:iot-embedded",
+     "path:embedded-engineer",
+     "path:embedded-systems-ms",
+     "program:uu-msc-embedded",
+     "field:cloud-devops",
+     "program:kth-msc-embedded",
+     "program:lu-embedded-electronics",
+     "field:data-science"
+    ]
+   },
+   {
+    "hit": 1.0,
+    "recall": 1.0,
+    "mrr": 1.0,
+    "ms": 0.13409997336566448,
+    "id": "p6",
+    "category": "job vs study",
+    "question": "What does a graduate software engineer job look like versus doing an MS abroad?",
+    "relevant": [
+     "path:software-engineer-graduate",
+     "path:software-engineer-ms-abroad"
+    ],
+    "top": [
+     "path:software-engineer-ms-abroad",
+     "path:software-engineer-graduate",
+     "field:software-engineering",
+     "path:embedded-engineer",
+     "path:cloud-architect-ms",
+     "path:security-specialist-ms",
+     "path:embedded-systems-ms",
+     "path:ml-engineer"
+    ]
+   },
+   {
+    "hit": 1.0,
+    "recall": 1.0,
+    "mrr": 0.5,
+    "ms": 0.15159999020397663,
+    "id": "c1",
+    "category": "field + country",
+    "question": "Which cybersecurity master's programmes are there in Germany?",
+    "relevant": [
+     "program:tuda-msc-itsec",
+     "program:tum-msc-informatics"
+    ],
+    "top": [
+     "path:security-specialist-ms",
+     "program:tum-msc-informatics",
+     "program:kth-msc-cyber",
+     "program:tuda-msc-itsec",
+     "program:tum-msc-ai-in-society",
+     "program:kit-msc-cds",
+     "program:galway-msc-cs-cyber",
+     "program:kit-msc-eeit"
+    ]
+   },
+   {
+    "hit": 1.0,
+    "recall": 1.0,
+    "mrr": 1.0,
+    "ms": 0.15150010585784912,
+    "id": "c2",
+    "category": "field + country",
+    "question": "AI master's programmes in Sweden",
+    "relevant": [
+     "program:chalmers-msc-ai",
+     "program:kth-msc-ml",
+     "program:lu-ml-systems-control",
+     "program:uu-msc-ds-mls"
+    ],
+    "top": [
+     "program:chalmers-msc-ai",
+     "program:lu-ml-systems-control",
+     "path:ai-research-scientist",
+     "program:kth-msc-ml",
+     "program:tum-msc-ai-in-society",
+     "program:uu-msc-cs",
+     "program:uu-msc-embedded",
+     "program:uu-msc-ds-mls"
+    ]
+   },
+   {
+    "hit": 1.0,
+    "recall": 0.8333333333333334,
+    "mrr": 0.5,
+    "ms": 0.1813999842852354,
+    "id": "c3",
+    "category": "field + country",
+    "question": "Data science master's in Ireland",
+    "relevant": [
+     "program:dcu-msc-baai",
+     "program:dcu-msc-computing",
+     "program:galway-msc-cs-da",
+     "program:tcd-msc-cs-ds",
+     "program:ul-msc-dssl",
+     "program:ul-msc-se"
+    ],
+    "top": [
+     "path:data-scientist-ms",
+     "program:ul-msc-dssl",
+     "program:galway-msc-cs-da",
+     "program:tcd-msc-cs-ds",
+     "field:data-science",
+     "program:kit-msc-cds",
+     "program:ul-msc-se",
+     "program:dcu-msc-computing"
+    ]
+   },
+   {
+    "hit": 1.0,
+    "recall": 1.0,
+    "mrr": 1.0,
+    "ms": 0.13040006160736084,
+    "id": "c4",
+    "category": "field + country",
+    "question": "Embedded systems MSc options in Sweden",
+    "relevant": [
+     "program:kth-msc-embedded",
+     "program:lu-embedded-electronics",
+     "program:uu-msc-embedded"
+    ],
+    "top": [
+     "program:kth-msc-embedded",
+     "program:uu-msc-embedded",
+     "path:embedded-systems-ms",
+     "program:lu-embedded-electronics",
+     "program:chalmers-msc-computing-systems",
+     "path:embedded-engineer",
+     "program:dcu-msc-ect",
+     "field:iot-embedded"
+    ]
+   },
+   {
+    "hit": 1.0,
+    "recall": 1.0,
+    "mrr": 1.0,
+    "ms": 0.11539994738996029,
+    "id": "c5",
+    "category": "field + country",
+    "question": "Which IITs offer an M.Tech in cyber security?",
+    "relevant": [
+     "program:iiith-mtech-csis",
+     "program:iitd-mtech-cyber",
+     "program:iith-mtech-nis"
+    ],
+    "top": [
+     "program:iitd-mtech-cyber",
+     "program:ul-meng-cyber",
+     "program:iiith-mtech-csis",
+     "program:iith-mtech-nis",
+     "field:cybersecurity",
+     "program:iiith-mtech-cse",
+     "program:iitb-mtech-es",
+     "program:iitb-mtech-ics"
+    ]
+   },
+   {
+    "hit": 1.0,
+    "recall": 0.6666666666666666,
+    "mrr": 1.0,
+    "ms": 0.15440001152455807,
+    "id": "c6",
+    "category": "field + country",
+    "question": "Software engineering master's programmes in Ireland",
+    "relevant": [
+     "program:dcu-msc-computing",
+     "program:galway-msc-sdd",
+     "program:ul-msc-se"
+    ],
+    "top": [
+     "program:ul-msc-se",
+     "path:software-engineer-ms-abroad",
+     "program:galway-msc-sdd",
+     "field:software-engineering",
+     "path:software-engineer-graduate",
+     "program:iitd-mtech-cse",
+     "program:uu-msc-cs",
+     "program:rwth-msc-sse"
+    ]
+   },
+   {
+    "hit": 1.0,
+    "recall": 1.0,
+    "mrr": 0.3333333333333333,
+    "ms": 0.13440009206533432,
+    "id": "c7",
+    "category": "field + country",
+    "question": "Cloud computing master's degrees in Germany",
+    "relevant": [
+     "program:tub-msc-cs",
+     "program:tuda-msc-cs",
+     "program:tum-msc-informatics"
+    ],
+    "top": [
+     "path:cloud-architect-ms",
+     "path:sysadmin-to-cloud-engineer",
+     "program:tum-msc-informatics",
+     "program:tuda-msc-cs",
+     "program:chalmers-msc-computing-systems",
+     "field:cloud-devops",
+     "program:tub-msc-cs",
+     "program:tcd-msc-cs-fns"
+    ]
+   },
+   {
+    "hit": 1.0,
+    "recall": 0.8,
+    "mrr": 1.0,
+    "ms": 0.12570014223456383,
+    "id": "c8",
+    "category": "field + country",
+    "question": "VLSI and chip design M.Tech programmes in India",
+    "relevant": [
+     "program:iiith-mtech-vlsi",
+     "program:iitb-mtech-es",
+     "program:iitb-mtech-ics",
+     "program:iitd-mtech-iec",
+     "program:iith-mtech-vlsi"
+    ],
+    "top": [
+     "program:iith-mtech-vlsi",
+     "program:iiith-mtech-vlsi",
+     "path:embedded-systems-ms",
+     "program:iiith-mtech-cse",
+     "program:iiith-mtech-csis",
+     "program:iitb-mtech-es",
+     "program:iitb-mtech-ics",
+     "program:iitb-mtech-cse"
+    ]
+   },
+   {
+    "hit": 1.0,
+    "recall": 0.2,
+    "mrr": 1.0,
+    "ms": 0.2460000105202198,
+    "id": "c9",
+    "category": "field + country",
+    "question": "Machine learning master's in Ireland",
+    "relevant": [
+     "program:dcu-msc-baai",
+     "program:dcu-msc-computing",
+     "program:galway-msc-cs-ai",
+     "program:tcd-msc-cs-is",
+     "program:ul-msc-aiml"
+    ],
+    "top": [
+     "program:ul-msc-aiml",
+     "program:lu-ml-systems-control",
+     "program:kth-msc-ml",
+     "program:tuda-msc-aiml",
+     "path:ml-engineer",
+     "path:ai-research-scientist",
+     "program:tum-msc-informatics",
+     "field:ai-ml"
+    ]
+   },
+   {
+    "hit": 1.0,
+    "recall": 1.0,
+    "mrr": 1.0,
+    "ms": 0.13189995661377907,
+    "id": "c10",
+    "category": "field + country",
+    "question": "Computer science M.Tech at the IITs",
+    "relevant": [
+     "program:iiith-mtech-cse",
+     "program:iitb-mtech-cse",
+     "program:iitd-mtech-cse",
+     "program:iith-mtech-cse",
+     "program:iitm-mtech-cse"
+    ],
+    "top": [
+     "program:iiith-mtech-cse",
+     "program:iiith-mtech-csis",
+     "program:iitb-mtech-cse",
+     "program:iitd-mtech-cse",
+     "program:iitm-mtech-cse",
+     "program:iith-mtech-cse",
+     "program:iitd-mtech-minds",
+     "program:iitd-mtech-cyber"
+    ]
+   },
+   {
+    "hit": 1.0,
+    "recall": 1.0,
+    "mrr": 1.0,
+    "ms": 0.1246999017894268,
+    "id": "u1",
+    "category": "named university",
+    "question": "What master's programmes does KTH offer?",
+    "relevant": [
+     "program:kth-msc-cs",
+     "program:kth-msc-cyber",
+     "program:kth-msc-embedded",
+     "program:kth-msc-ml"
+    ],
+    "top": [
+     "program:kth-msc-cs",
+     "program:kth-msc-cyber",
+     "program:kth-msc-ml",
+     "program:kth-msc-embedded",
+     "path:security-specialist-ms",
+     "path:embedded-systems-ms",
+     "path:cloud-architect-ms",
+     "path:data-scientist-ms"
+    ]
+   },
+   {
+    "hit": 1.0,
+    "recall": 1.0,
+    "mrr": 1.0,
+    "ms": 0.07640011608600616,
+    "id": "u2",
+    "category": "named university",
+    "question": "Tell me about TUM Informatics.",
+    "relevant": [
+     "program:tum-msc-informatics"
+    ],
+    "top": [
+     "program:tum-msc-informatics",
+     "program:tum-msc-ai-in-society",
+     "program:iitb-msc-asi",
+     "field:ai-ml",
+     "field:cloud-devops",
+     "field:cybersecurity",
+     "field:data-science",
+     "field:iot-embedded"
+    ]
+   },
+   {
+    "hit": 1.0,
+    "recall": 1.0,
+    "mrr": 1.0,
+    "ms": 0.1034000888466835,
+    "id": "u3",
+    "category": "named university",
+    "question": "What does Chalmers offer for AI?",
+    "relevant": [
+     "program:chalmers-msc-ai"
+    ],
+    "top": [
+     "program:chalmers-msc-ai",
+     "program:chalmers-msc-cs",
+     "program:chalmers-msc-computing-systems",
+     "program:chalmers-msc-msds",
+     "path:ai-research-scientist",
+     "program:tum-msc-ai-in-society",
+     "field:ai-ml",
+     "program:dcu-msc-computing"
+    ]
+   },
+   {
+    "hit": 1.0,
+    "recall": 1.0,
+    "mrr": 1.0,
+    "ms": 0.09300000965595245,
+    "id": "u4",
+    "category": "named university",
+    "question": "Programmes at Dublin City University",
+    "relevant": [
+     "program:dcu-meng-ece",
+     "program:dcu-msc-baai",
+     "program:dcu-msc-computing",
+     "program:dcu-msc-ect"
+    ],
+    "top": [
+     "program:dcu-msc-baai",
+     "program:dcu-msc-ect",
+     "program:dcu-meng-ece",
+     "program:dcu-msc-computing",
+     "program:tcd-msc-cs-is",
+     "program:tcd-msc-cs-fns",
+     "program:tcd-msc-eie",
+     "program:tcd-msc-cs-ds"
+    ]
+   },
+   {
+    "hit": 1.0,
+    "recall": 1.0,
+    "mrr": 1.0,
+    "ms": 0.12880004942417145,
+    "id": "u5",
+    "category": "named university",
+    "question": "What is the fee for the IIIT Hyderabad M.Tech?",
+    "relevant": [
+     "program:iiith-mtech-cse",
+     "program:iiith-mtech-csis",
+     "program:iiith-mtech-vlsi"
+    ],
+    "top": [
+     "program:iiith-mtech-cse",
+     "program:iiith-mtech-csis",
+     "program:iiith-mtech-vlsi",
+     "program:iith-mtech-ai",
+     "program:iith-mtech-nis",
+     "program:iith-mtech-vlsi",
+     "program:iith-mtech-cse",
+     "program:iitb-mtech-es"
+    ]
+   },
+   {
+    "hit": 1.0,
+    "recall": 1.0,
+    "mrr": 1.0,
+    "ms": 0.1468001864850521,
+    "id": "u6",
+    "category": "named university",
+    "question": "RWTH Aachen data science master's",
+    "relevant": [
+     "program:rwth-msc-ds"
+    ],
+    "top": [
+     "program:rwth-msc-ds",
+     "program:rwth-msc-sse",
+     "path:data-scientist-ms",
+     "field:data-science",
+     "program:kit-msc-cds",
+     "program:chalmers-msc-msds",
+     "program:tum-msc-informatics",
+     "program:iitd-mtech-minds"
+    ]
+   },
+   {
+    "hit": 1.0,
+    "recall": 0.375,
+    "mrr": 0.3333333333333333,
+    "ms": 0.08059991523623466,
+    "id": "x1",
+    "category": "paraphrase",
+    "question": "I like protecting networks from hackers. What could I study?",
+    "relevant": [
+     "field:cybersecurity",
+     "path:security-analyst",
+     "path:security-specialist-ms",
+     "program:dcu-msc-computing",
+     "program:dcu-msc-ect",
+     "program:galway-msc-cs-cyber",
+     "program:iiith-mtech-csis",
+     "program:iitd-mtech-cyber",
+     "program:iith-mtech-nis",
+     "program:kth-msc-cyber",
+     "program:tuda-msc-itsec",
+     "program:tum-msc-informatics",
+     "program:ul-meng-cyber"
+    ],
+    "top": [
+     "program:tub-msc-cs",
+     "path:sysadmin-to-cloud-engineer",
+     "field:cybersecurity",
+     "field:cloud-devops",
+     "program:tum-msc-informatics",
+     "program:ul-meng-cyber",
+     "program:lu-embedded-electronics",
+     "program:lu-ml-systems-control"
+    ]
+   },
+   {
+    "hit": 1.0,
+    "recall": 0.625,
+    "mrr": 1.0,
+    "ms": 0.08379993960261345,
+    "id": "x2",
+    "category": "paraphrase",
+    "question": "I want to design microchips and electronics.",
+    "relevant": [
+     "field:iot-embedded",
+     "path:embedded-engineer",
+     "path:embedded-systems-ms",
+     "program:dcu-meng-ece",
+     "program:dcu-msc-ect",
+     "program:iiith-mtech-vlsi",
+     "program:iitb-mtech-es",
+     "program:iitb-mtech-ics",
+     "program:iitd-mtech-iec",
+     "program:iith-mtech-vlsi",
+     "program:kit-msc-eeit",
+     "program:kth-msc-embedded",
+     "program:lu-embedded-electronics",
+     "program:tcd-msc-eie",
+     "program:tub-msc-cs",
+     "program:uu-msc-embedded"
+    ],
+    "top": [
+     "path:embedded-systems-ms",
+     "path:embedded-engineer",
+     "program:lu-embedded-electronics",
+     "program:galway-msc-sdd",
+     "program:iitd-mtech-iec",
+     "field:software-engineering",
+     "program:iiith-mtech-vlsi",
+     "path:cloud-architect-ms"
+    ]
+   },
+   {
+    "hit": 1.0,
+    "recall": 0.75,
+    "mrr": 1.0,
+    "ms": 0.09139999747276306,
+    "id": "x3",
+    "category": "paraphrase",
+    "question": "I enjoy statistics and finding patterns in numbers.",
+    "relevant": [
+     "field:data-science",
+     "path:data-analyst-to-scientist",
+     "path:data-scientist-ms",
+     "program:chalmers-msc-msds",
+     "program:dcu-msc-baai",
+     "program:dcu-msc-computing",
+     "program:galway-msc-cs-da",
+     "program:iitb-msc-asi",
+     "program:iitd-mtech-minds",
+     "program:kit-msc-cds",
+     "program:rwth-msc-ds",
+     "program:tcd-msc-cs-ds",
+     "program:tuda-msc-cs",
+     "program:tum-msc-informatics",
+     "program:ul-msc-dssl",
+     "program:ul-msc-se",
+     "program:uu-msc-ds-mls"
+    ],
+    "top": [
+     "program:chalmers-msc-msds",
+     "path:data-scientist-ms",
+     "program:uu-msc-ds-mls",
+     "program:iitb-msc-asi",
+     "field:data-science",
+     "program:lu-ml-systems-control",
+     "program:ul-msc-dssl",
+     "program:tcd-msc-eie"
+    ]
+   },
+   {
+    "hit": 1.0,
+    "recall": 0.3333333333333333,
+    "mrr": 0.16666666666666666,
+    "ms": 0.07979990914463997,
+    "id": "x4",
+    "category": "paraphrase",
+    "question": "I want to build apps and websites for a living.",
+    "relevant": [
+     "field:software-engineering",
+     "path:software-engineer-graduate",
+     "path:software-engineer-ms-abroad"
+    ],
+    "top": [
+     "field:ai-ml",
+     "field:cloud-devops",
+     "field:cybersecurity",
+     "field:data-science",
+     "field:iot-embedded",
+     "field:software-engineering",
+     "program:iitd-mtech-cse",
+     "program:iitd-mtech-minds"
+    ]
+   },
+   {
+    "hit": 1.0,
+    "recall": 0.6666666666666666,
+    "mrr": 1.0,
+    "ms": 0.08829985745251179,
+    "id": "x5",
+    "category": "paraphrase",
+    "question": "Which careers involve running servers and deploying code automatically?",
+    "relevant": [
+     "field:cloud-devops",
+     "path:cloud-architect-ms",
+     "path:sysadmin-to-cloud-engineer"
+    ],
+    "top": [
+     "path:sysadmin-to-cloud-engineer",
+     "path:embedded-engineer",
+     "path:ml-engineer",
+     "field:cloud-devops",
+     "field:ai-ml",
+     "field:cybersecurity",
+     "field:data-science",
+     "field:iot-embedded"
+    ]
+   },
+   {
+    "hit": 1.0,
+    "recall": 0.25,
+    "mrr": 0.5,
+    "ms": 0.11459994129836559,
+    "id": "x6",
+    "category": "paraphrase",
+    "question": "I want to teach computers to recognise images and understand language.",
+    "relevant": [
+     "field:ai-ml",
+     "path:ai-research-scientist",
+     "path:ml-engineer",
+     "program:chalmers-msc-ai",
+     "program:dcu-msc-baai",
+     "program:dcu-msc-computing",
+     "program:galway-msc-cs-ai",
+     "program:iitd-mtech-minds",
+     "program:iith-mtech-ai",
+     "program:kth-msc-ml",
+     "program:lu-ml-systems-control",
+     "program:tcd-msc-cs-is",
+     "program:tuda-msc-aiml",
+     "program:tum-msc-ai-in-society",
+     "program:tum-msc-informatics",
+     "program:ul-msc-aiml",
+     "program:uu-msc-ds-mls"
+    ],
+    "top": [
+     "program:ul-meng-cyber",
+     "program:ul-msc-aiml",
+     "program:ul-msc-se",
+     "program:ul-msc-dssl",
+     "program:tum-msc-informatics",
+     "program:iitb-mtech-es",
+     "program:iitm-mtech-cse",
+     "program:rwth-msc-ds"
+    ]
+   },
+   {
+    "hit": 1.0,
+    "recall": 0.375,
+    "mrr": 0.5,
+    "ms": 0.08890009485185146,
+    "id": "x7",
+    "category": "paraphrase",
+    "question": "Where can I study robots and smart devices?",
+    "relevant": [
+     "field:iot-embedded",
+     "program:dcu-meng-ece",
+     "program:dcu-msc-ect",
+     "program:iiith-mtech-vlsi",
+     "program:iitb-mtech-es",
+     "program:iitb-mtech-ics",
+     "program:iitd-mtech-iec",
+     "program:iith-mtech-vlsi",
+     "program:kit-msc-eeit",
+     "program:kth-msc-embedded",
+     "program:lu-embedded-electronics",
+     "program:tcd-msc-eie",
+     "program:tub-msc-cs",
+     "program:uu-msc-embedded"
+    ],
+    "top": [
+     "path:embedded-engineer",
+     "program:tub-msc-cs",
+     "program:dcu-meng-ece",
+     "program:ul-meng-cyber",
+     "program:lu-embedded-electronics",
+     "program:lu-ml-systems-control",
+     "program:ul-msc-aiml",
+     "program:ul-msc-se"
+    ]
+   },
+   {
+    "hit": 1.0,
+    "recall": 0.875,
+    "mrr": 0.5,
+    "ms": 0.13569998554885387,
+    "id": "a1",
+    "category": "comparison",
+    "question": "Which cybersecurity master's has the earliest deadline?",
+    "relevant": [
+     "program:dcu-msc-computing",
+     "program:dcu-msc-ect",
+     "program:galway-msc-cs-cyber",
+     "program:iiith-mtech-csis",
+     "program:iitd-mtech-cyber",
+     "program:iith-mtech-nis",
+     "program:kth-msc-cyber",
+     "program:tuda-msc-itsec",
+     "program:tum-msc-informatics",
+     "program:ul-meng-cyber"
+    ],
+    "top": [
+     "path:security-specialist-ms",
+     "program:kth-msc-cyber",
+     "program:iitd-mtech-cyber",
+     "program:tuda-msc-itsec",
+     "program:galway-msc-cs-cyber",
+     "program:ul-meng-cyber",
+     "program:iith-mtech-nis",
+     "program:tum-msc-informatics"
+    ]
+   },
+   {
+    "hit": 1.0,
+    "recall": 0.625,
+    "mrr": 0.3333333333333333,
+    "ms": 0.1401999033987522,
+    "id": "a2",
+    "category": "comparison",
+    "question": "Which software engineering master's is cheapest?",
+    "relevant": [
+     "program:chalmers-msc-cs",
+     "program:dcu-msc-computing",
+     "program:galway-msc-sdd",
+     "program:iiith-mtech-cse",
+     "program:iitb-mtech-cse",
+     "program:iitd-mtech-cse",
+     "program:iith-mtech-cse",
+     "program:iitm-mtech-cse",
+     "program:kit-msc-cs",
+     "program:kth-msc-cs",
+     "program:rwth-msc-sse",
+     "program:tub-msc-cs",
+     "program:tuda-msc-cs",
+     "program:tum-msc-informatics",
+     "program:ul-msc-se",
+     "program:uu-msc-cs"
+    ],
+    "top": [
+     "path:software-engineer-ms-abroad",
+     "field:software-engineering",
+     "program:ul-msc-se",
+     "path:software-engineer-graduate",
+     "program:iitd-mtech-cse",
+     "program:uu-msc-cs",
+     "program:rwth-msc-sse",
+     "program:tum-msc-informatics"
+    ]
+   },
+   {
+    "hit": 1.0,
+    "recall": 0.5,
+    "mrr": 1.0,
+    "ms": 0.17159990966320038,
+    "id": "a3",
+    "category": "comparison",
+    "question": "Compare tuition for AI master's in Sweden and Ireland.",
+    "relevant": [
+     "program:chalmers-msc-ai",
+     "program:dcu-msc-baai",
+     "program:dcu-msc-computing",
+     "program:galway-msc-cs-ai",
+     "program:kth-msc-ml",
+     "program:lu-ml-systems-control",
+     "program:tcd-msc-cs-is",
+     "program:ul-msc-aiml",
+     "program:uu-msc-ds-mls"
+    ],
+    "top": [
+     "program:chalmers-msc-ai",
+     "program:lu-ml-systems-control",
+     "program:kth-msc-ml",
+     "path:ai-research-scientist",
+     "program:tum-msc-ai-in-society",
+     "program:dcu-msc-computing",
+     "program:uu-msc-cs",
+     "program:uu-msc-embedded"
+    ]
+   },
+   {
+    "hit": 1.0,
+    "recall": 0.125,
+    "mrr": 1.0,
+    "ms": 0.13649999164044857,
+    "id": "a4",
+    "category": "comparison",
+    "question": "Which data science programmes accept IELTS 6.5?",
+    "relevant": [
+     "program:chalmers-msc-msds",
+     "program:dcu-msc-baai",
+     "program:dcu-msc-computing",
+     "program:galway-msc-cs-da",
+     "program:iitb-msc-asi",
+     "program:iitd-mtech-minds",
+     "program:kit-msc-cds",
+     "program:rwth-msc-ds",
+     "program:tcd-msc-cs-ds",
+     "program:tuda-msc-cs",
+     "program:tum-msc-informatics",
+     "program:ul-msc-dssl",
+     "program:ul-msc-se",
+     "program:uu-msc-ds-mls"
+    ],
+    "top": [
+     "program:galway-msc-cs-da",
+     "program:kit-msc-cs",
+     "program:galway-msc-cs-ai",
+     "program:galway-msc-cs-cyber",
+     "program:kth-msc-cs",
+     "program:kth-msc-cyber",
+     "program:kth-msc-ml",
+     "program:kth-msc-embedded"
+    ]
+   },
+   {
+    "hit": 1.0,
+    "recall": 0.5,
+    "mrr": 0.5,
+    "ms": 0.12640003114938736,
+    "id": "a5",
+    "category": "comparison",
+    "question": "Which embedded systems master's is the shortest?",
+    "relevant": [
+     "program:dcu-meng-ece",
+     "program:dcu-msc-ect",
+     "program:iiith-mtech-vlsi",
+     "program:iitb-mtech-es",
+     "program:iitb-mtech-ics",
+     "program:iitd-mtech-iec",
+     "program:iith-mtech-vlsi",
+     "program:kit-msc-eeit",
+     "program:kth-msc-embedded",
+     "program:lu-embedded-electronics",
+     "program:tcd-msc-eie",
+     "program:tub-msc-cs",
+     "program:uu-msc-embedded"
+    ],
+    "top": [
+     "path:embedded-systems-ms",
+     "program:uu-msc-embedded",
+     "program:kth-msc-embedded",
+     "path:embedded-engineer",
+     "program:lu-embedded-electronics",
+     "field:iot-embedded",
+     "program:kit-msc-eeit",
+     "path:cloud-architect-ms"
+    ]
+   }
+  ],
+  "hybrid (BM25 + embeddings)": [
+   {
+    "hit": 1.0,
+    "recall": 1.0,
+    "mrr": 1.0,
+    "ms": 2947.2921998240054,
+    "id": "f1",
+    "category": "field overview",
+    "question": "What does an AI and machine learning career involve?",
+    "relevant": [
+     "field:ai-ml",
+     "path:ai-research-scientist",
+     "path:ml-engineer"
+    ],
+    "top": [
+     "path:ml-engineer",
+     "path:ai-research-scientist",
+     "field:ai-ml",
+     "field:data-science",
+     "program:ul-msc-aiml",
+     "path:embedded-engineer",
+     "program:lu-ml-systems-control",
+     "path:data-analyst-to-scientist"
+    ]
+   },
+   {
+    "hit": 1.0,
+    "recall": 1.0,
+    "mrr": 1.0,
+    "ms": 151.37199987657368,
+    "id": "f2",
+    "category": "field overview",
+    "question": "Which tools and technologies do data scientists use?",
+    "relevant": [
+     "field:data-science"
+    ],
+    "top": [
+     "field:data-science",
+     "field:ai-ml",
+     "field:iot-embedded",
+     "field:cloud-devops",
+     "path:data-scientist-ms",
+     "path:data-analyst-to-scientist",
+     "field:cybersecurity",
+     "field:software-engineering"
+    ]
+   },
+   {
+    "hit": 1.0,
+    "recall": 1.0,
+    "mrr": 1.0,
+    "ms": 143.65980005823076,
+    "id": "f3",
+    "category": "field overview",
+    "question": "How much preparation does cybersecurity need?",
+    "relevant": [
+     "field:cybersecurity"
+    ],
+    "top": [
+     "field:cybersecurity",
+     "path:security-specialist-ms",
+     "program:galway-msc-cs-cyber",
+     "program:kth-msc-cyber",
+     "program:ul-meng-cyber",
+     "path:security-analyst",
+     "field:software-engineering",
+     "field:data-science"
+    ]
+   },
+   {
+    "hit": 1.0,
+    "recall": 1.0,
+    "mrr": 1.0,
+    "ms": 347.89269999600947,
+    "id": "f4",
+    "category": "field overview",
+    "question": "Is cloud computing and DevOps a growing field?",
+    "relevant": [
+     "field:cloud-devops"
+    ],
+    "top": [
+     "field:cloud-devops",
+     "path:sysadmin-to-cloud-engineer",
+     "path:cloud-architect-ms",
+     "field:software-engineering",
+     "program:chalmers-msc-computing-systems",
+     "field:cybersecurity",
+     "field:iot-embedded",
+     "field:data-science"
+    ]
+   },
+   {
+    "hit": 1.0,
+    "recall": 1.0,
+    "mrr": 1.0,
+    "ms": 138.49129993468523,
+    "id": "f5",
+    "category": "field overview",
+    "question": "Tell me about IoT and embedded systems as a field.",
+    "relevant": [
+     "field:iot-embedded"
+    ],
+    "top": [
+     "field:iot-embedded",
+     "path:embedded-systems-ms",
+     "path:embedded-engineer",
+     "program:kth-msc-embedded",
+     "program:uu-msc-embedded",
+     "program:lu-embedded-electronics",
+     "field:cloud-devops",
+     "program:dcu-msc-ect"
+    ]
+   },
+   {
+    "hit": 1.0,
+    "recall": 1.0,
+    "mrr": 1.0,
+    "ms": 140.5894998461008,
+    "id": "f6",
+    "category": "field overview",
+    "question": "What skills does a software engineer need?",
+    "relevant": [
+     "field:software-engineering"
+    ],
+    "top": [
+     "field:software-engineering",
+     "path:software-engineer-graduate",
+     "path:software-engineer-ms-abroad",
+     "path:embedded-engineer",
+     "path:ml-engineer",
+     "field:cloud-devops",
+     "path:cloud-architect-ms",
+     "path:security-specialist-ms"
+    ]
+   },
+   {
+    "hit": 1.0,
+    "recall": 1.0,
+    "mrr": 0.5,
+    "ms": 145.8321998361498,
+    "id": "p1",
+    "category": "job vs study",
+    "question": "Should I take a job or do a master's in AI?",
+    "relevant": [
+     "field:ai-ml",
+     "path:ai-research-scientist",
+     "path:ml-engineer"
+    ],
+    "top": [
+     "field:data-science",
+     "path:ai-research-scientist",
+     "field:ai-ml",
+     "path:ml-engineer",
+     "field:software-engineering",
+     "field:iot-embedded",
+     "field:cybersecurity",
+     "path:embedded-engineer"
+    ]
+   },
+   {
+    "hit": 1.0,
+    "recall": 1.0,
+    "mrr": 1.0,
+    "ms": 142.60079991072416,
+    "id": "p2",
+    "category": "job vs study",
+    "question": "Can I start working in cybersecurity straight after my bachelor's?",
+    "relevant": [
+     "path:security-analyst"
+    ],
+    "top": [
+     "path:security-analyst",
+     "field:cybersecurity",
+     "path:security-specialist-ms",
+     "program:kth-msc-cyber",
+     "path:ml-engineer",
+     "program:galway-msc-cs-cyber",
+     "program:ul-meng-cyber",
+     "path:embedded-engineer"
+    ]
+   },
+   {
+    "hit": 1.0,
+    "recall": 1.0,
+    "mrr": 1.0,
+    "ms": 141.07210002839565,
+    "id": "p3",
+    "category": "job vs study",
+    "question": "What is the career progression for a data analyst?",
+    "relevant": [
+     "path:data-analyst-to-scientist"
+    ],
+    "top": [
+     "path:data-analyst-to-scientist",
+     "path:data-scientist-ms",
+     "path:security-analyst",
+     "path:ml-engineer",
+     "path:ai-research-scientist",
+     "path:software-engineer-graduate",
+     "path:security-specialist-ms",
+     "field:data-science"
+    ]
+   },
+   {
+    "hit": 1.0,
+    "recall": 1.0,
+    "mrr": 1.0,
+    "ms": 139.95509990490973,
+    "id": "p4",
+    "category": "job vs study",
+    "question": "How do I become a cloud architect?",
+    "relevant": [
+     "path:cloud-architect-ms",
+     "path:sysadmin-to-cloud-engineer"
+    ],
+    "top": [
+     "path:cloud-architect-ms",
+     "path:sysadmin-to-cloud-engineer",
+     "field:cloud-devops",
+     "path:embedded-engineer",
+     "path:security-specialist-ms",
+     "field:data-science",
+     "path:embedded-systems-ms",
+     "field:software-engineering"
+    ]
+   },
+   {
+    "hit": 1.0,
+    "recall": 1.0,
+    "mrr": 0.5,
+    "ms": 142.0841000508517,
+    "id": "p5",
+    "category": "job vs study",
+    "question": "Is a master's worth it for embedded systems or should I just get a job?",
+    "relevant": [
+     "path:embedded-engineer",
+     "path:embedded-systems-ms"
+    ],
+    "top": [
+     "field:iot-embedded",
+     "path:embedded-systems-ms",
+     "path:embedded-engineer",
+     "program:kth-msc-embedded",
+     "program:uu-msc-embedded",
+     "program:lu-embedded-electronics",
+     "field:ai-ml",
+     "field:software-engineering"
+    ]
+   },
+   {
+    "hit": 1.0,
+    "recall": 1.0,
+    "mrr": 1.0,
+    "ms": 144.24800011329353,
+    "id": "p6",
+    "category": "job vs study",
+    "question": "What does a graduate software engineer job look like versus doing an MS abroad?",
+    "relevant": [
+     "path:software-engineer-graduate",
+     "path:software-engineer-ms-abroad"
+    ],
+    "top": [
+     "path:software-engineer-ms-abroad",
+     "path:software-engineer-graduate",
+     "field:software-engineering",
+     "path:cloud-architect-ms",
+     "path:embedded-engineer",
+     "field:cloud-devops",
+     "field:iot-embedded",
+     "path:ml-engineer"
+    ]
+   },
+   {
+    "hit": 1.0,
+    "recall": 1.0,
+    "mrr": 0.3333333333333333,
+    "ms": 197.82630004920065,
+    "id": "c1",
+    "category": "field + country",
+    "question": "Which cybersecurity master's programmes are there in Germany?",
+    "relevant": [
+     "program:tuda-msc-itsec",
+     "program:tum-msc-informatics"
+    ],
+    "top": [
+     "path:security-specialist-ms",
+     "program:kth-msc-cyber",
+     "program:tum-msc-informatics",
+     "program:galway-msc-cs-cyber",
+     "program:tuda-msc-itsec",
+     "program:tum-msc-ai-in-society",
+     "field:cybersecurity",
+     "path:security-analyst"
+    ]
+   },
+   {
+    "hit": 1.0,
+    "recall": 1.0,
+    "mrr": 1.0,
+    "ms": 227.91250003501773,
+    "id": "c2",
+    "category": "field + country",
+    "question": "AI master's programmes in Sweden",
+    "relevant": [
+     "program:chalmers-msc-ai",
+     "program:kth-msc-ml",
+     "program:lu-ml-systems-control",
+     "program:uu-msc-ds-mls"
+    ],
+    "top": [
+     "program:chalmers-msc-ai",
+     "program:lu-ml-systems-control",
+     "program:tum-msc-ai-in-society",
+     "program:kth-msc-ml",
+     "program:uu-msc-ds-mls",
+     "path:ai-research-scientist",
+     "program:uu-msc-embedded",
+     "program:uu-msc-cs"
+    ]
+   },
+   {
+    "hit": 1.0,
+    "recall": 1.0,
+    "mrr": 1.0,
+    "ms": 336.7143999785185,
+    "id": "c3",
+    "category": "field + country",
+    "question": "Data science master's in Ireland",
+    "relevant": [
+     "program:dcu-msc-baai",
+     "program:dcu-msc-computing",
+     "program:galway-msc-cs-da",
+     "program:tcd-msc-cs-ds",
+     "program:ul-msc-dssl",
+     "program:ul-msc-se"
+    ],
+    "top": [
+     "program:galway-msc-cs-da",
+     "program:ul-msc-dssl",
+     "program:tcd-msc-cs-ds",
+     "path:data-scientist-ms",
+     "program:dcu-msc-computing",
+     "field:data-science",
+     "program:dcu-msc-baai",
+     "program:ul-msc-se"
+    ]
+   },
+   {
+    "hit": 1.0,
+    "recall": 1.0,
+    "mrr": 1.0,
+    "ms": 315.2405000291765,
+    "id": "c4",
+    "category": "field + country",
+    "question": "Embedded systems MSc options in Sweden",
+    "relevant": [
+     "program:kth-msc-embedded",
+     "program:lu-embedded-electronics",
+     "program:uu-msc-embedded"
+    ],
+    "top": [
+     "program:kth-msc-embedded",
+     "program:uu-msc-embedded",
+     "path:embedded-systems-ms",
+     "program:lu-embedded-electronics",
+     "program:chalmers-msc-computing-systems",
+     "field:iot-embedded",
+     "program:kth-msc-cyber",
+     "path:embedded-engineer"
+    ]
+   },
+   {
+    "hit": 1.0,
+    "recall": 1.0,
+    "mrr": 1.0,
+    "ms": 148.56910007074475,
+    "id": "c5",
+    "category": "field + country",
+    "question": "Which IITs offer an M.Tech in cyber security?",
+    "relevant": [
+     "program:iiith-mtech-csis",
+     "program:iitd-mtech-cyber",
+     "program:iith-mtech-nis"
+    ],
+    "top": [
+     "program:iitd-mtech-cyber",
+     "program:iiith-mtech-csis",
+     "program:iith-mtech-nis",
+     "field:cybersecurity",
+     "program:iitb-mtech-es",
+     "program:iitb-mtech-ics",
+     "program:iitd-mtech-iec",
+     "program:ul-meng-cyber"
+    ]
+   },
+   {
+    "hit": 1.0,
+    "recall": 1.0,
+    "mrr": 1.0,
+    "ms": 165.47849983908236,
+    "id": "c6",
+    "category": "field + country",
+    "question": "Software engineering master's programmes in Ireland",
+    "relevant": [
+     "program:dcu-msc-computing",
+     "program:galway-msc-sdd",
+     "program:ul-msc-se"
+    ],
+    "top": [
+     "program:ul-msc-se",
+     "program:galway-msc-sdd",
+     "path:software-engineer-ms-abroad",
+     "program:dcu-msc-computing",
+     "program:tcd-msc-eie",
+     "field:software-engineering",
+     "program:dcu-msc-ect",
+     "path:software-engineer-graduate"
+    ]
+   },
+   {
+    "hit": 1.0,
+    "recall": 1.0,
+    "mrr": 0.3333333333333333,
+    "ms": 165.06169992499053,
+    "id": "c7",
+    "category": "field + country",
+    "question": "Cloud computing master's degrees in Germany",
+    "relevant": [
+     "program:tub-msc-cs",
+     "program:tuda-msc-cs",
+     "program:tum-msc-informatics"
+    ],
+    "top": [
+     "path:cloud-architect-ms",
+     "path:sysadmin-to-cloud-engineer",
+     "program:tum-msc-informatics",
+     "program:chalmers-msc-computing-systems",
+     "program:tuda-msc-cs",
+     "program:tub-msc-cs",
+     "field:cloud-devops",
+     "program:tum-msc-ai-in-society"
+    ]
+   },
+   {
+    "hit": 1.0,
+    "recall": 1.0,
+    "mrr": 1.0,
+    "ms": 332.05850003287196,
+    "id": "c8",
+    "category": "field + country",
+    "question": "VLSI and chip design M.Tech programmes in India",
+    "relevant": [
+     "program:iiith-mtech-vlsi",
+     "program:iitb-mtech-es",
+     "program:iitb-mtech-ics",
+     "program:iitd-mtech-iec",
+     "program:iith-mtech-vlsi"
+    ],
+    "top": [
+     "program:iiith-mtech-vlsi",
+     "program:iith-mtech-vlsi",
+     "program:iitd-mtech-iec",
+     "program:iitd-mtech-cse",
+     "program:iitb-mtech-ics",
+     "program:iitd-mtech-minds",
+     "program:iiith-mtech-cse",
+     "program:iitb-mtech-es"
+    ]
+   },
+   {
+    "hit": 1.0,
+    "recall": 1.0,
+    "mrr": 1.0,
+    "ms": 177.9134999960661,
+    "id": "c9",
+    "category": "field + country",
+    "question": "Machine learning master's in Ireland",
+    "relevant": [
+     "program:dcu-msc-baai",
+     "program:dcu-msc-computing",
+     "program:galway-msc-cs-ai",
+     "program:tcd-msc-cs-is",
+     "program:ul-msc-aiml"
+    ],
+    "top": [
+     "program:ul-msc-aiml",
+     "program:kth-msc-ml",
+     "program:lu-ml-systems-control",
+     "program:galway-msc-cs-ai",
+     "program:dcu-msc-computing",
+     "program:dcu-msc-baai",
+     "program:tcd-msc-cs-is",
+     "program:uu-msc-ds-mls"
+    ]
+   },
+   {
+    "hit": 1.0,
+    "recall": 0.6,
+    "mrr": 1.0,
+    "ms": 275.3273998387158,
+    "id": "c10",
+    "category": "field + country",
+    "question": "Computer science M.Tech at the IITs",
+    "relevant": [
+     "program:iiith-mtech-cse",
+     "program:iitb-mtech-cse",
+     "program:iitd-mtech-cse",
+     "program:iith-mtech-cse",
+     "program:iitm-mtech-cse"
+    ],
+    "top": [
+     "program:iitb-mtech-cse",
+     "program:iitd-mtech-cse",
+     "program:iitd-mtech-minds",
+     "program:iitd-mtech-iec",
+     "program:iiith-mtech-csis",
+     "program:iiith-mtech-cse",
+     "program:iitd-mtech-cyber",
+     "program:iitb-mtech-ics"
+    ]
+   },
+   {
+    "hit": 1.0,
+    "recall": 1.0,
+    "mrr": 1.0,
+    "ms": 163.15190005116165,
+    "id": "u1",
+    "category": "named university",
+    "question": "What master's programmes does KTH offer?",
+    "relevant": [
+     "program:kth-msc-cs",
+     "program:kth-msc-cyber",
+     "program:kth-msc-embedded",
+     "program:kth-msc-ml"
+    ],
+    "top": [
+     "program:kth-msc-cs",
+     "program:kth-msc-ml",
+     "program:tum-msc-informatics",
+     "program:kth-msc-embedded",
+     "program:tum-msc-ai-in-society",
+     "program:kth-msc-cyber",
+     "program:lu-ml-systems-control",
+     "program:kit-msc-cds"
+    ]
+   },
+   {
+    "hit": 1.0,
+    "recall": 1.0,
+    "mrr": 1.0,
+    "ms": 158.93299994058907,
+    "id": "u2",
+    "category": "named university",
+    "question": "Tell me about TUM Informatics.",
+    "relevant": [
+     "program:tum-msc-informatics"
+    ],
+    "top": [
+     "program:tum-msc-informatics",
+     "field:cloud-devops",
+     "field:data-science",
+     "field:ai-ml",
+     "field:cybersecurity",
+     "field:iot-embedded",
+     "program:tum-msc-ai-in-society",
+     "program:iitd-mtech-minds"
+    ]
+   },
+   {
+    "hit": 1.0,
+    "recall": 1.0,
+    "mrr": 1.0,
+    "ms": 261.3083999603987,
+    "id": "u3",
+    "category": "named university",
+    "question": "What does Chalmers offer for AI?",
+    "relevant": [
+     "program:chalmers-msc-ai"
+    ],
+    "top": [
+     "program:chalmers-msc-ai",
+     "program:chalmers-msc-cs",
+     "program:chalmers-msc-computing-systems",
+     "field:ai-ml",
+     "path:ai-research-scientist",
+     "program:chalmers-msc-msds",
+     "field:data-science",
+     "program:dcu-msc-computing"
+    ]
+   },
+   {
+    "hit": 1.0,
+    "recall": 1.0,
+    "mrr": 1.0,
+    "ms": 170.1992000453174,
+    "id": "u4",
+    "category": "named university",
+    "question": "Programmes at Dublin City University",
+    "relevant": [
+     "program:dcu-meng-ece",
+     "program:dcu-msc-baai",
+     "program:dcu-msc-computing",
+     "program:dcu-msc-ect"
+    ],
+    "top": [
+     "program:dcu-msc-baai",
+     "program:dcu-msc-computing",
+     "program:dcu-msc-ect",
+     "program:dcu-meng-ece",
+     "program:tcd-msc-cs-is",
+     "program:tcd-msc-cs-ds",
+     "program:tcd-msc-cs-fns",
+     "program:tcd-msc-eie"
+    ]
+   },
+   {
+    "hit": 1.0,
+    "recall": 1.0,
+    "mrr": 1.0,
+    "ms": 167.76620014570653,
+    "id": "u5",
+    "category": "named university",
+    "question": "What is the fee for the IIIT Hyderabad M.Tech?",
+    "relevant": [
+     "program:iiith-mtech-cse",
+     "program:iiith-mtech-csis",
+     "program:iiith-mtech-vlsi"
+    ],
+    "top": [
+     "program:iiith-mtech-cse",
+     "program:iiith-mtech-csis",
+     "program:iiith-mtech-vlsi",
+     "program:iith-mtech-nis",
+     "program:iith-mtech-cse",
+     "program:iith-mtech-ai",
+     "program:iith-mtech-vlsi",
+     "program:iitb-mtech-es"
+    ]
+   },
+   {
+    "hit": 1.0,
+    "recall": 1.0,
+    "mrr": 1.0,
+    "ms": 160.0207001902163,
+    "id": "u6",
+    "category": "named university",
+    "question": "RWTH Aachen data science master's",
+    "relevant": [
+     "program:rwth-msc-ds"
+    ],
+    "top": [
+     "program:rwth-msc-ds",
+     "program:rwth-msc-sse",
+     "program:kit-msc-cds",
+     "program:tum-msc-informatics",
+     "program:chalmers-msc-msds",
+     "field:data-science",
+     "program:galway-msc-cs-da",
+     "program:ul-msc-dssl"
+    ]
+   },
+   {
+    "hit": 1.0,
+    "recall": 0.25,
+    "mrr": 1.0,
+    "ms": 161.40779992565513,
+    "id": "x1",
+    "category": "paraphrase",
+    "question": "I like protecting networks from hackers. What could I study?",
+    "relevant": [
+     "field:cybersecurity",
+     "path:security-analyst",
+     "path:security-specialist-ms",
+     "program:dcu-msc-computing",
+     "program:dcu-msc-ect",
+     "program:galway-msc-cs-cyber",
+     "program:iiith-mtech-csis",
+     "program:iitd-mtech-cyber",
+     "program:iith-mtech-nis",
+     "program:kth-msc-cyber",
+     "program:tuda-msc-itsec",
+     "program:tum-msc-informatics",
+     "program:ul-meng-cyber"
+    ],
+    "top": [
+     "field:cybersecurity",
+     "program:ul-meng-cyber",
+     "field:cloud-devops",
+     "field:iot-embedded",
+     "field:software-engineering",
+     "field:data-science",
+     "program:tub-msc-cs",
+     "field:ai-ml"
+    ]
+   },
+   {
+    "hit": 1.0,
+    "recall": 0.5,
+    "mrr": 1.0,
+    "ms": 163.56909996829927,
+    "id": "x2",
+    "category": "paraphrase",
+    "question": "I want to design microchips and electronics.",
+    "relevant": [
+     "field:iot-embedded",
+     "path:embedded-engineer",
+     "path:embedded-systems-ms",
+     "program:dcu-meng-ece",
+     "program:dcu-msc-ect",
+     "program:iiith-mtech-vlsi",
+     "program:iitb-mtech-es",
+     "program:iitb-mtech-ics",
+     "program:iitd-mtech-iec",
+     "program:iith-mtech-vlsi",
+     "program:kit-msc-eeit",
+     "program:kth-msc-embedded",
+     "program:lu-embedded-electronics",
+     "program:tcd-msc-eie",
+     "program:tub-msc-cs",
+     "program:uu-msc-embedded"
+    ],
+    "top": [
+     "path:embedded-systems-ms",
+     "path:embedded-engineer",
+     "field:software-engineering",
+     "field:iot-embedded",
+     "program:lu-embedded-electronics",
+     "field:cloud-devops",
+     "path:cloud-architect-ms",
+     "program:iitd-mtech-minds"
+    ]
+   },
+   {
+    "hit": 1.0,
+    "recall": 0.625,
+    "mrr": 1.0,
+    "ms": 159.86630017869174,
+    "id": "x3",
+    "category": "paraphrase",
+    "question": "I enjoy statistics and finding patterns in numbers.",
+    "relevant": [
+     "field:data-science",
+     "path:data-analyst-to-scientist",
+     "path:data-scientist-ms",
+     "program:chalmers-msc-msds",
+     "program:dcu-msc-baai",
+     "program:dcu-msc-computing",
+     "program:galway-msc-cs-da",
+     "program:iitb-msc-asi",
+     "program:iitd-mtech-minds",
+     "program:kit-msc-cds",
+     "program:rwth-msc-ds",
+     "program:tcd-msc-cs-ds",
+     "program:tuda-msc-cs",
+     "program:tum-msc-informatics",
+     "program:ul-msc-dssl",
+     "program:ul-msc-se",
+     "program:uu-msc-ds-mls"
+    ],
+    "top": [
+     "path:data-scientist-ms",
+     "program:chalmers-msc-msds",
+     "field:data-science",
+     "program:uu-msc-ds-mls",
+     "field:ai-ml",
+     "field:cybersecurity",
+     "program:ul-msc-dssl",
+     "field:cloud-devops"
+    ]
+   },
+   {
+    "hit": 1.0,
+    "recall": 0.3333333333333333,
+    "mrr": 0.5,
+    "ms": 165.07950006052852,
+    "id": "x4",
+    "category": "paraphrase",
+    "question": "I want to build apps and websites for a living.",
+    "relevant": [
+     "field:software-engineering",
+     "path:software-engineer-graduate",
+     "path:software-engineer-ms-abroad"
+    ],
+    "top": [
+     "field:cloud-devops",
+     "field:software-engineering",
+     "field:ai-ml",
+     "field:iot-embedded",
+     "field:cybersecurity",
+     "field:data-science",
+     "program:iitm-mtech-cse",
+     "program:iitd-mtech-minds"
+    ]
+   },
+   {
+    "hit": 1.0,
+    "recall": 0.6666666666666666,
+    "mrr": 1.0,
+    "ms": 164.38940004445612,
+    "id": "x5",
+    "category": "paraphrase",
+    "question": "Which careers involve running servers and deploying code automatically?",
+    "relevant": [
+     "field:cloud-devops",
+     "path:cloud-architect-ms",
+     "path:sysadmin-to-cloud-engineer"
+    ],
+    "top": [
+     "path:sysadmin-to-cloud-engineer",
+     "field:cloud-devops",
+     "path:ml-engineer",
+     "path:embedded-engineer",
+     "field:cybersecurity",
+     "field:software-engineering",
+     "field:ai-ml",
+     "field:iot-embedded"
+    ]
+   },
+   {
+    "hit": 1.0,
+    "recall": 0.625,
+    "mrr": 1.0,
+    "ms": 159.43919983692467,
+    "id": "x6",
+    "category": "paraphrase",
+    "question": "I want to teach computers to recognise images and understand language.",
+    "relevant": [
+     "field:ai-ml",
+     "path:ai-research-scientist",
+     "path:ml-engineer",
+     "program:chalmers-msc-ai",
+     "program:dcu-msc-baai",
+     "program:dcu-msc-computing",
+     "program:galway-msc-cs-ai",
+     "program:iitd-mtech-minds",
+     "program:iith-mtech-ai",
+     "program:kth-msc-ml",
+     "program:lu-ml-systems-control",
+     "program:tcd-msc-cs-is",
+     "program:tuda-msc-aiml",
+     "program:tum-msc-ai-in-society",
+     "program:tum-msc-informatics",
+     "program:ul-msc-aiml",
+     "program:uu-msc-ds-mls"
+    ],
+    "top": [
+     "program:ul-msc-aiml",
+     "program:lu-ml-systems-control",
+     "program:iitm-mtech-cse",
+     "program:galway-msc-cs-ai",
+     "program:tcd-msc-cs-is",
+     "program:uu-msc-embedded",
+     "program:lu-embedded-electronics",
+     "program:tum-msc-informatics"
+    ]
+   },
+   {
+    "hit": 1.0,
+    "recall": 0.5,
+    "mrr": 1.0,
+    "ms": 161.067099776119,
+    "id": "x7",
+    "category": "paraphrase",
+    "question": "Where can I study robots and smart devices?",
+    "relevant": [
+     "field:iot-embedded",
+     "program:dcu-meng-ece",
+     "program:dcu-msc-ect",
+     "program:iiith-mtech-vlsi",
+     "program:iitb-mtech-es",
+     "program:iitb-mtech-ics",
+     "program:iitd-mtech-iec",
+     "program:iith-mtech-vlsi",
+     "program:kit-msc-eeit",
+     "program:kth-msc-embedded",
+     "program:lu-embedded-electronics",
+     "program:tcd-msc-eie",
+     "program:tub-msc-cs",
+     "program:uu-msc-embedded"
+    ],
+    "top": [
+     "program:lu-embedded-electronics",
+     "path:embedded-engineer",
+     "program:ul-msc-aiml",
+     "program:dcu-meng-ece",
+     "field:ai-ml",
+     "program:lu-ml-systems-control",
+     "field:iot-embedded",
+     "program:tub-msc-cs"
+    ]
+   },
+   {
+    "hit": 1.0,
+    "recall": 0.75,
+    "mrr": 0.5,
+    "ms": 181.28150003030896,
+    "id": "a1",
+    "category": "comparison",
+    "question": "Which cybersecurity master's has the earliest deadline?",
+    "relevant": [
+     "program:dcu-msc-computing",
+     "program:dcu-msc-ect",
+     "program:galway-msc-cs-cyber",
+     "program:iiith-mtech-csis",
+     "program:iitd-mtech-cyber",
+     "program:iith-mtech-nis",
+     "program:kth-msc-cyber",
+     "program:tuda-msc-itsec",
+     "program:tum-msc-informatics",
+     "program:ul-meng-cyber"
+    ],
+    "top": [
+     "path:security-specialist-ms",
+     "program:kth-msc-cyber",
+     "program:galway-msc-cs-cyber",
+     "field:cybersecurity",
+     "program:iitd-mtech-cyber",
+     "program:ul-meng-cyber",
+     "program:tuda-msc-itsec",
+     "program:iith-mtech-nis"
+    ]
+   },
+   {
+    "hit": 1.0,
+    "recall": 0.625,
+    "mrr": 0.3333333333333333,
+    "ms": 159.31200003251433,
+    "id": "a2",
+    "category": "comparison",
+    "question": "Which software engineering master's is cheapest?",
+    "relevant": [
+     "program:chalmers-msc-cs",
+     "program:dcu-msc-computing",
+     "program:galway-msc-sdd",
+     "program:iiith-mtech-cse",
+     "program:iitb-mtech-cse",
+     "program:iitd-mtech-cse",
+     "program:iith-mtech-cse",
+     "program:iitm-mtech-cse",
+     "program:kit-msc-cs",
+     "program:kth-msc-cs",
+     "program:rwth-msc-sse",
+     "program:tub-msc-cs",
+     "program:tuda-msc-cs",
+     "program:tum-msc-informatics",
+     "program:ul-msc-se",
+     "program:uu-msc-cs"
+    ],
+    "top": [
+     "path:software-engineer-ms-abroad",
+     "field:software-engineering",
+     "program:ul-msc-se",
+     "path:software-engineer-graduate",
+     "program:galway-msc-sdd",
+     "program:tum-msc-informatics",
+     "program:kit-msc-cs",
+     "program:uu-msc-cs"
+    ]
+   },
+   {
+    "hit": 1.0,
+    "recall": 0.875,
+    "mrr": 0.5,
+    "ms": 170.92639999464154,
+    "id": "a3",
+    "category": "comparison",
+    "question": "Compare tuition for AI master's in Sweden and Ireland.",
+    "relevant": [
+     "program:chalmers-msc-ai",
+     "program:dcu-msc-baai",
+     "program:dcu-msc-computing",
+     "program:galway-msc-cs-ai",
+     "program:kth-msc-ml",
+     "program:lu-ml-systems-control",
+     "program:tcd-msc-cs-is",
+     "program:ul-msc-aiml",
+     "program:uu-msc-ds-mls"
+    ],
+    "top": [
+     "program:tum-msc-ai-in-society",
+     "program:kth-msc-ml",
+     "program:chalmers-msc-ai",
+     "program:lu-ml-systems-control",
+     "program:dcu-msc-computing",
+     "program:uu-msc-ds-mls",
+     "program:ul-msc-aiml",
+     "program:galway-msc-cs-ai"
+    ]
+   },
+   {
+    "hit": 1.0,
+    "recall": 0.25,
+    "mrr": 1.0,
+    "ms": 162.59559988975525,
+    "id": "a4",
+    "category": "comparison",
+    "question": "Which data science programmes accept IELTS 6.5?",
+    "relevant": [
+     "program:chalmers-msc-msds",
+     "program:dcu-msc-baai",
+     "program:dcu-msc-computing",
+     "program:galway-msc-cs-da",
+     "program:iitb-msc-asi",
+     "program:iitd-mtech-minds",
+     "program:kit-msc-cds",
+     "program:rwth-msc-ds",
+     "program:tcd-msc-cs-ds",
+     "program:tuda-msc-cs",
+     "program:tum-msc-informatics",
+     "program:ul-msc-dssl",
+     "program:ul-msc-se",
+     "program:uu-msc-ds-mls"
+    ],
+    "top": [
+     "program:galway-msc-cs-da",
+     "program:galway-msc-cs-ai",
+     "program:galway-msc-cs-cyber",
+     "program:kit-msc-cs",
+     "program:kth-msc-cs",
+     "program:tcd-msc-cs-ds",
+     "program:kth-msc-ml",
+     "program:kth-msc-embedded"
+    ]
+   },
+   {
+    "hit": 1.0,
+    "recall": 0.5,
+    "mrr": 0.5,
+    "ms": 157.99030009657145,
+    "id": "a5",
+    "category": "comparison",
+    "question": "Which embedded systems master's is the shortest?",
+    "relevant": [
+     "program:dcu-meng-ece",
+     "program:dcu-msc-ect",
+     "program:iiith-mtech-vlsi",
+     "program:iitb-mtech-es",
+     "program:iitb-mtech-ics",
+     "program:iitd-mtech-iec",
+     "program:iith-mtech-vlsi",
+     "program:kit-msc-eeit",
+     "program:kth-msc-embedded",
+     "program:lu-embedded-electronics",
+     "program:tcd-msc-eie",
+     "program:tub-msc-cs",
+     "program:uu-msc-embedded"
+    ],
+    "top": [
+     "path:embedded-systems-ms",
+     "program:uu-msc-embedded",
+     "path:embedded-engineer",
+     "field:iot-embedded",
+     "program:kth-msc-embedded",
+     "program:lu-embedded-electronics",
+     "program:kit-msc-eeit",
+     "path:cloud-architect-ms"
+    ]
+   }
+  ],
+  "rule filter": [
+   {
+    "hit": 1.0,
+    "recall": 1.0,
+    "mrr": 1.0,
+    "ms": 0.16159983351826668,
+    "id": "f1",
+    "category": "field overview",
+    "question": "What does an AI and machine learning career involve?",
+    "relevant": [
+     "field:ai-ml",
+     "path:ai-research-scientist",
+     "path:ml-engineer"
+    ],
+    "top": [
+     "field:ai-ml",
+     "path:ai-research-scientist",
+     "path:ml-engineer",
+     "program:chalmers-msc-ai",
+     "program:dcu-msc-baai",
+     "program:dcu-msc-computing",
+     "program:galway-msc-cs-ai",
+     "program:iitd-mtech-minds"
+    ]
+   },
+   {
+    "hit": 1.0,
+    "recall": 1.0,
+    "mrr": 1.0,
+    "ms": 0.06660004146397114,
+    "id": "f2",
+    "category": "field overview",
+    "question": "Which tools and technologies do data scientists use?",
+    "relevant": [
+     "field:data-science"
+    ],
+    "top": [
+     "field:data-science",
+     "path:data-analyst-to-scientist",
+     "path:data-scientist-ms",
+     "program:chalmers-msc-msds",
+     "program:dcu-msc-baai",
+     "program:dcu-msc-computing",
+     "program:galway-msc-cs-da",
+     "program:iitb-msc-asi"
+    ]
+   },
+   {
+    "hit": 1.0,
+    "recall": 1.0,
+    "mrr": 1.0,
+    "ms": 0.1037998590618372,
+    "id": "f3",
+    "category": "field overview",
+    "question": "How much preparation does cybersecurity need?",
+    "relevant": [
+     "field:cybersecurity"
+    ],
+    "top": [
+     "field:cybersecurity",
+     "path:security-analyst",
+     "path:security-specialist-ms",
+     "program:dcu-msc-computing",
+     "program:dcu-msc-ect",
+     "program:galway-msc-cs-cyber",
+     "program:iiith-mtech-csis",
+     "program:iitd-mtech-cyber"
+    ]
+   },
+   {
+    "hit": 1.0,
+    "recall": 1.0,
+    "mrr": 1.0,
+    "ms": 0.05400017835199833,
+    "id": "f4",
+    "category": "field overview",
+    "question": "Is cloud computing and DevOps a growing field?",
+    "relevant": [
+     "field:cloud-devops"
+    ],
+    "top": [
+     "field:cloud-devops",
+     "path:cloud-architect-ms",
+     "path:sysadmin-to-cloud-engineer",
+     "program:chalmers-msc-computing-systems",
+     "program:tcd-msc-cs-fns",
+     "program:tub-msc-cs",
+     "program:tuda-msc-cs",
+     "program:tum-msc-informatics"
+    ]
+   },
+   {
+    "hit": 1.0,
+    "recall": 1.0,
+    "mrr": 1.0,
+    "ms": 0.06019999273121357,
+    "id": "f5",
+    "category": "field overview",
+    "question": "Tell me about IoT and embedded systems as a field.",
+    "relevant": [
+     "field:iot-embedded"
+    ],
+    "top": [
+     "field:iot-embedded",
+     "path:embedded-engineer",
+     "path:embedded-systems-ms",
+     "program:dcu-meng-ece",
+     "program:dcu-msc-ect",
+     "program:iiith-mtech-vlsi",
+     "program:iitb-mtech-es",
+     "program:iitb-mtech-ics"
+    ]
+   },
+   {
+    "hit": 1.0,
+    "recall": 1.0,
+    "mrr": 1.0,
+    "ms": 0.06469991058111191,
+    "id": "f6",
+    "category": "field overview",
+    "question": "What skills does a software engineer need?",
+    "relevant": [
+     "field:software-engineering"
+    ],
+    "top": [
+     "field:software-engineering",
+     "path:software-engineer-graduate",
+     "path:software-engineer-ms-abroad",
+     "program:chalmers-msc-cs",
+     "program:dcu-msc-computing",
+     "program:galway-msc-sdd",
+     "program:iiith-mtech-cse",
+     "program:iitb-mtech-cse"
+    ]
+   },
+   {
+    "hit": 1.0,
+    "recall": 1.0,
+    "mrr": 1.0,
+    "ms": 0.05929986946284771,
+    "id": "p1",
+    "category": "job vs study",
+    "question": "Should I take a job or do a master's in AI?",
+    "relevant": [
+     "field:ai-ml",
+     "path:ai-research-scientist",
+     "path:ml-engineer"
+    ],
+    "top": [
+     "field:ai-ml",
+     "path:ai-research-scientist",
+     "path:ml-engineer",
+     "program:chalmers-msc-ai",
+     "program:dcu-msc-baai",
+     "program:dcu-msc-computing",
+     "program:galway-msc-cs-ai",
+     "program:iitd-mtech-minds"
+    ]
+   },
+   {
+    "hit": 1.0,
+    "recall": 1.0,
+    "mrr": 0.5,
+    "ms": 0.06660004146397114,
+    "id": "p2",
+    "category": "job vs study",
+    "question": "Can I start working in cybersecurity straight after my bachelor's?",
+    "relevant": [
+     "path:security-analyst"
+    ],
+    "top": [
+     "field:cybersecurity",
+     "path:security-analyst",
+     "path:security-specialist-ms",
+     "program:dcu-msc-computing",
+     "program:dcu-msc-ect",
+     "program:galway-msc-cs-cyber",
+     "program:iiith-mtech-csis",
+     "program:iitd-mtech-cyber"
+    ]
+   },
+   {
+    "hit": 1.0,
+    "recall": 1.0,
+    "mrr": 0.5,
+    "ms": 0.058399979025125504,
+    "id": "p3",
+    "category": "job vs study",
+    "question": "What is the career progression for a data analyst?",
+    "relevant": [
+     "path:data-analyst-to-scientist"
+    ],
+    "top": [
+     "field:data-science",
+     "path:data-analyst-to-scientist",
+     "path:data-scientist-ms",
+     "program:chalmers-msc-msds",
+     "program:dcu-msc-baai",
+     "program:dcu-msc-computing",
+     "program:galway-msc-cs-da",
+     "program:iitb-msc-asi"
+    ]
+   },
+   {
+    "hit": 1.0,
+    "recall": 1.0,
+    "mrr": 0.5,
+    "ms": 0.06180000491440296,
+    "id": "p4",
+    "category": "job vs study",
+    "question": "How do I become a cloud architect?",
+    "relevant": [
+     "path:cloud-architect-ms",
+     "path:sysadmin-to-cloud-engineer"
+    ],
+    "top": [
+     "field:cloud-devops",
+     "path:cloud-architect-ms",
+     "path:sysadmin-to-cloud-engineer",
+     "program:chalmers-msc-computing-systems",
+     "program:tcd-msc-cs-fns",
+     "program:tub-msc-cs",
+     "program:tuda-msc-cs",
+     "program:tum-msc-informatics"
+    ]
+   },
+   {
+    "hit": 1.0,
+    "recall": 1.0,
+    "mrr": 0.5,
+    "ms": 0.06160000339150429,
+    "id": "p5",
+    "category": "job vs study",
+    "question": "Is a master's worth it for embedded systems or should I just get a job?",
+    "relevant": [
+     "path:embedded-engineer",
+     "path:embedded-systems-ms"
+    ],
+    "top": [
+     "field:iot-embedded",
+     "path:embedded-engineer",
+     "path:embedded-systems-ms",
+     "program:dcu-meng-ece",
+     "program:dcu-msc-ect",
+     "program:iiith-mtech-vlsi",
+     "program:iitb-mtech-es",
+     "program:iitb-mtech-ics"
+    ]
+   },
+   {
+    "hit": 1.0,
+    "recall": 1.0,
+    "mrr": 0.5,
+    "ms": 0.0629001297056675,
+    "id": "p6",
+    "category": "job vs study",
+    "question": "What does a graduate software engineer job look like versus doing an MS abroad?",
+    "relevant": [
+     "path:software-engineer-graduate",
+     "path:software-engineer-ms-abroad"
+    ],
+    "top": [
+     "field:software-engineering",
+     "path:software-engineer-graduate",
+     "path:software-engineer-ms-abroad",
+     "program:chalmers-msc-cs",
+     "program:dcu-msc-computing",
+     "program:galway-msc-sdd",
+     "program:iiith-mtech-cse",
+     "program:iitb-mtech-cse"
+    ]
+   },
+   {
+    "hit": 1.0,
+    "recall": 1.0,
+    "mrr": 1.0,
+    "ms": 0.08349982090294361,
+    "id": "c1",
+    "category": "field + country",
+    "question": "Which cybersecurity master's programmes are there in Germany?",
+    "relevant": [
+     "program:tuda-msc-itsec",
+     "program:tum-msc-informatics"
+    ],
+    "top": [
+     "program:tuda-msc-itsec",
+     "program:tum-msc-informatics",
+     "field:cybersecurity",
+     "path:security-analyst",
+     "path:security-specialist-ms"
+    ]
+   },
+   {
+    "hit": 1.0,
+    "recall": 1.0,
+    "mrr": 1.0,
+    "ms": 0.07790001109242439,
+    "id": "c2",
+    "category": "field + country",
+    "question": "AI master's programmes in Sweden",
+    "relevant": [
+     "program:chalmers-msc-ai",
+     "program:kth-msc-ml",
+     "program:lu-ml-systems-control",
+     "program:uu-msc-ds-mls"
+    ],
+    "top": [
+     "program:chalmers-msc-ai",
+     "program:kth-msc-ml",
+     "program:lu-ml-systems-control",
+     "program:uu-msc-ds-mls",
+     "field:ai-ml",
+     "path:ai-research-scientist",
+     "path:ml-engineer"
+    ]
+   },
+   {
+    "hit": 1.0,
+    "recall": 1.0,
+    "mrr": 1.0,
+    "ms": 0.07819989696145058,
+    "id": "c3",
+    "category": "field + country",
+    "question": "Data science master's in Ireland",
+    "relevant": [
+     "program:dcu-msc-baai",
+     "program:dcu-msc-computing",
+     "program:galway-msc-cs-da",
+     "program:tcd-msc-cs-ds",
+     "program:ul-msc-dssl",
+     "program:ul-msc-se"
+    ],
+    "top": [
+     "program:dcu-msc-baai",
+     "program:dcu-msc-computing",
+     "program:galway-msc-cs-da",
+     "program:tcd-msc-cs-ds",
+     "program:ul-msc-dssl",
+     "program:ul-msc-se",
+     "field:data-science",
+     "path:data-analyst-to-scientist"
+    ]
+   },
+   {
+    "hit": 1.0,
+    "recall": 1.0,
+    "mrr": 1.0,
+    "ms": 0.08050003089010715,
+    "id": "c4",
+    "category": "field + country",
+    "question": "Embedded systems MSc options in Sweden",
+    "relevant": [
+     "program:kth-msc-embedded",
+     "program:lu-embedded-electronics",
+     "program:uu-msc-embedded"
+    ],
+    "top": [
+     "program:kth-msc-embedded",
+     "program:lu-embedded-electronics",
+     "program:uu-msc-embedded",
+     "field:iot-embedded",
+     "path:embedded-engineer",
+     "path:embedded-systems-ms"
+    ]
+   },
+   {
+    "hit": 1.0,
+    "recall": 1.0,
+    "mrr": 1.0,
+    "ms": 0.057399971410632133,
+    "id": "c5",
+    "category": "field + country",
+    "question": "Which IITs offer an M.Tech in cyber security?",
+    "relevant": [
+     "program:iiith-mtech-csis",
+     "program:iitd-mtech-cyber",
+     "program:iith-mtech-nis"
+    ],
+    "top": [
+     "program:iiith-mtech-csis",
+     "program:iitd-mtech-cyber",
+     "program:iith-mtech-nis",
+     "field:cybersecurity",
+     "path:security-analyst",
+     "path:security-specialist-ms"
+    ]
+   },
+   {
+    "hit": 1.0,
+    "recall": 1.0,
+    "mrr": 1.0,
+    "ms": 0.07670000195503235,
+    "id": "c6",
+    "category": "field + country",
+    "question": "Software engineering master's programmes in Ireland",
+    "relevant": [
+     "program:dcu-msc-computing",
+     "program:galway-msc-sdd",
+     "program:ul-msc-se"
+    ],
+    "top": [
+     "program:dcu-msc-computing",
+     "program:galway-msc-sdd",
+     "program:ul-msc-se",
+     "field:software-engineering",
+     "path:software-engineer-graduate",
+     "path:software-engineer-ms-abroad"
+    ]
+   },
+   {
+    "hit": 1.0,
+    "recall": 1.0,
+    "mrr": 1.0,
+    "ms": 0.07229996845126152,
+    "id": "c7",
+    "category": "field + country",
+    "question": "Cloud computing master's degrees in Germany",
+    "relevant": [
+     "program:tub-msc-cs",
+     "program:tuda-msc-cs",
+     "program:tum-msc-informatics"
+    ],
+    "top": [
+     "program:tub-msc-cs",
+     "program:tuda-msc-cs",
+     "program:tum-msc-informatics",
+     "field:cloud-devops",
+     "path:cloud-architect-ms",
+     "path:sysadmin-to-cloud-engineer"
+    ]
+   },
+   {
+    "hit": 1.0,
+    "recall": 0.6,
+    "mrr": 0.3333333333333333,
+    "ms": 0.07400009781122208,
+    "id": "c8",
+    "category": "field + country",
+    "question": "VLSI and chip design M.Tech programmes in India",
+    "relevant": [
+     "program:iiith-mtech-vlsi",
+     "program:iitb-mtech-es",
+     "program:iitb-mtech-ics",
+     "program:iitd-mtech-iec",
+     "program:iith-mtech-vlsi"
+    ],
+    "top": [
+     "program:iiith-mtech-cse",
+     "program:iiith-mtech-csis",
+     "program:iiith-mtech-vlsi",
+     "program:iitb-msc-asi",
+     "program:iitb-mtech-cse",
+     "program:iitb-mtech-es",
+     "program:iitb-mtech-ics",
+     "program:iitd-mtech-cse"
+    ]
+   },
+   {
+    "hit": 1.0,
+    "recall": 1.0,
+    "mrr": 1.0,
+    "ms": 0.06560003384947777,
+    "id": "c9",
+    "category": "field + country",
+    "question": "Machine learning master's in Ireland",
+    "relevant": [
+     "program:dcu-msc-baai",
+     "program:dcu-msc-computing",
+     "program:galway-msc-cs-ai",
+     "program:tcd-msc-cs-is",
+     "program:ul-msc-aiml"
+    ],
+    "top": [
+     "program:dcu-msc-baai",
+     "program:dcu-msc-computing",
+     "program:galway-msc-cs-ai",
+     "program:tcd-msc-cs-is",
+     "program:ul-msc-aiml",
+     "field:ai-ml",
+     "path:ai-research-scientist",
+     "path:ml-engineer"
+    ]
+   },
+   {
+    "hit": 1.0,
+    "recall": 1.0,
+    "mrr": 1.0,
+    "ms": 0.07060007192194462,
+    "id": "c10",
+    "category": "field + country",
+    "question": "Computer science M.Tech at the IITs",
+    "relevant": [
+     "program:iiith-mtech-cse",
+     "program:iitb-mtech-cse",
+     "program:iitd-mtech-cse",
+     "program:iith-mtech-cse",
+     "program:iitm-mtech-cse"
+    ],
+    "top": [
+     "program:iiith-mtech-cse",
+     "program:iitb-mtech-cse",
+     "program:iitd-mtech-cse",
+     "program:iith-mtech-cse",
+     "program:iitm-mtech-cse",
+     "field:software-engineering",
+     "path:software-engineer-graduate",
+     "path:software-engineer-ms-abroad"
+    ]
+   },
+   {
+    "hit": 1.0,
+    "recall": 1.0,
+    "mrr": 1.0,
+    "ms": 0.06160000339150429,
+    "id": "u1",
+    "category": "named university",
+    "question": "What master's programmes does KTH offer?",
+    "relevant": [
+     "program:kth-msc-cs",
+     "program:kth-msc-cyber",
+     "program:kth-msc-embedded",
+     "program:kth-msc-ml"
+    ],
+    "top": [
+     "program:kth-msc-cs",
+     "program:kth-msc-cyber",
+     "program:kth-msc-embedded",
+     "program:kth-msc-ml"
+    ]
+   },
+   {
+    "hit": 1.0,
+    "recall": 1.0,
+    "mrr": 0.5,
+    "ms": 0.06269989535212517,
+    "id": "u2",
+    "category": "named university",
+    "question": "Tell me about TUM Informatics.",
+    "relevant": [
+     "program:tum-msc-informatics"
+    ],
+    "top": [
+     "program:tum-msc-ai-in-society",
+     "program:tum-msc-informatics"
+    ]
+   },
+   {
+    "hit": 1.0,
+    "recall": 1.0,
+    "mrr": 1.0,
+    "ms": 0.05830009467899799,
+    "id": "u3",
+    "category": "named university",
+    "question": "What does Chalmers offer for AI?",
+    "relevant": [
+     "program:chalmers-msc-ai"
+    ],
+    "top": [
+     "program:chalmers-msc-ai"
+    ]
+   },
+   {
+    "hit": 1.0,
+    "recall": 1.0,
+    "mrr": 1.0,
+    "ms": 0.062400009483098984,
+    "id": "u4",
+    "category": "named university",
+    "question": "Programmes at Dublin City University",
+    "relevant": [
+     "program:dcu-meng-ece",
+     "program:dcu-msc-baai",
+     "program:dcu-msc-computing",
+     "program:dcu-msc-ect"
+    ],
+    "top": [
+     "program:dcu-meng-ece",
+     "program:dcu-msc-baai",
+     "program:dcu-msc-computing",
+     "program:dcu-msc-ect"
+    ]
+   },
+   {
+    "hit": 1.0,
+    "recall": 1.0,
+    "mrr": 1.0,
+    "ms": 0.07489998824894428,
+    "id": "u5",
+    "category": "named university",
+    "question": "What is the fee for the IIIT Hyderabad M.Tech?",
+    "relevant": [
+     "program:iiith-mtech-cse",
+     "program:iiith-mtech-csis",
+     "program:iiith-mtech-vlsi"
+    ],
+    "top": [
+     "program:iiith-mtech-cse",
+     "program:iiith-mtech-csis",
+     "program:iiith-mtech-vlsi",
+     "program:iitb-msc-asi",
+     "program:iitb-mtech-cse",
+     "program:iitb-mtech-es",
+     "program:iitb-mtech-ics",
+     "program:iitd-mtech-cse"
+    ]
+   },
+   {
+    "hit": 1.0,
+    "recall": 1.0,
+    "mrr": 1.0,
+    "ms": 0.0638000201433897,
+    "id": "u6",
+    "category": "named university",
+    "question": "RWTH Aachen data science master's",
+    "relevant": [
+     "program:rwth-msc-ds"
+    ],
+    "top": [
+     "program:rwth-msc-ds"
+    ]
+   },
+   {
+    "hit": 0.0,
+    "recall": 0.0,
+    "mrr": 0.0,
+    "ms": 0.04700012505054474,
+    "id": "x1",
+    "category": "paraphrase",
+    "question": "I like protecting networks from hackers. What could I study?",
+    "relevant": [
+     "field:cybersecurity",
+     "path:security-analyst",
+     "path:security-specialist-ms",
+     "program:dcu-msc-computing",
+     "program:dcu-msc-ect",
+     "program:galway-msc-cs-cyber",
+     "program:iiith-mtech-csis",
+     "program:iitd-mtech-cyber",
+     "program:iith-mtech-nis",
+     "program:kth-msc-cyber",
+     "program:tuda-msc-itsec",
+     "program:tum-msc-informatics",
+     "program:ul-meng-cyber"
+    ],
+    "top": []
+   },
+   {
+    "hit": 0.0,
+    "recall": 0.0,
+    "mrr": 0.0,
+    "ms": 0.04730001091957092,
+    "id": "x2",
+    "category": "paraphrase",
+    "question": "I want to design microchips and electronics.",
+    "relevant": [
+     "field:iot-embedded",
+     "path:embedded-engineer",
+     "path:embedded-systems-ms",
+     "program:dcu-meng-ece",
+     "program:dcu-msc-ect",
+     "program:iiith-mtech-vlsi",
+     "program:iitb-mtech-es",
+     "program:iitb-mtech-ics",
+     "program:iitd-mtech-iec",
+     "program:iith-mtech-vlsi",
+     "program:kit-msc-eeit",
+     "program:kth-msc-embedded",
+     "program:lu-embedded-electronics",
+     "program:tcd-msc-eie",
+     "program:tub-msc-cs",
+     "program:uu-msc-embedded"
+    ],
+    "top": []
+   },
+   {
+    "hit": 0.0,
+    "recall": 0.0,
+    "mrr": 0.0,
+    "ms": 0.040800077840685844,
+    "id": "x3",
+    "category": "paraphrase",
+    "question": "I enjoy statistics and finding patterns in numbers.",
+    "relevant": [
+     "field:data-science",
+     "path:data-analyst-to-scientist",
+     "path:data-scientist-ms",
+     "program:chalmers-msc-msds",
+     "program:dcu-msc-baai",
+     "program:dcu-msc-computing",
+     "program:galway-msc-cs-da",
+     "program:iitb-msc-asi",
+     "program:iitd-mtech-minds",
+     "program:kit-msc-cds",
+     "program:rwth-msc-ds",
+     "program:tcd-msc-cs-ds",
+     "program:tuda-msc-cs",
+     "program:tum-msc-informatics",
+     "program:ul-msc-dssl",
+     "program:ul-msc-se",
+     "program:uu-msc-ds-mls"
+    ],
+    "top": []
+   },
+   {
+    "hit": 0.0,
+    "recall": 0.0,
+    "mrr": 0.0,
+    "ms": 0.0420999713242054,
+    "id": "x4",
+    "category": "paraphrase",
+    "question": "I want to build apps and websites for a living.",
+    "relevant": [
+     "field:software-engineering",
+     "path:software-engineer-graduate",
+     "path:software-engineer-ms-abroad"
+    ],
+    "top": []
+   },
+   {
+    "hit": 0.0,
+    "recall": 0.0,
+    "mrr": 0.0,
+    "ms": 0.040800077840685844,
+    "id": "x5",
+    "category": "paraphrase",
+    "question": "Which careers involve running servers and deploying code automatically?",
+    "relevant": [
+     "field:cloud-devops",
+     "path:cloud-architect-ms",
+     "path:sysadmin-to-cloud-engineer"
+    ],
+    "top": []
+   },
+   {
+    "hit": 0.0,
+    "recall": 0.0,
+    "mrr": 0.0,
+    "ms": 0.04349998198449612,
+    "id": "x6",
+    "category": "paraphrase",
+    "question": "I want to teach computers to recognise images and understand language.",
+    "relevant": [
+     "field:ai-ml",
+     "path:ai-research-scientist",
+     "path:ml-engineer",
+     "program:chalmers-msc-ai",
+     "program:dcu-msc-baai",
+     "program:dcu-msc-computing",
+     "program:galway-msc-cs-ai",
+     "program:iitd-mtech-minds",
+     "program:iith-mtech-ai",
+     "program:kth-msc-ml",
+     "program:lu-ml-systems-control",
+     "program:tcd-msc-cs-is",
+     "program:tuda-msc-aiml",
+     "program:tum-msc-ai-in-society",
+     "program:tum-msc-informatics",
+     "program:ul-msc-aiml",
+     "program:uu-msc-ds-mls"
+    ],
+    "top": []
+   },
+   {
+    "hit": 0.0,
+    "recall": 0.0,
+    "mrr": 0.0,
+    "ms": 0.042400090023875237,
+    "id": "x7",
+    "category": "paraphrase",
+    "question": "Where can I study robots and smart devices?",
+    "relevant": [
+     "field:iot-embedded",
+     "program:dcu-meng-ece",
+     "program:dcu-msc-ect",
+     "program:iiith-mtech-vlsi",
+     "program:iitb-mtech-es",
+     "program:iitb-mtech-ics",
+     "program:iitd-mtech-iec",
+     "program:iith-mtech-vlsi",
+     "program:kit-msc-eeit",
+     "program:kth-msc-embedded",
+     "program:lu-embedded-electronics",
+     "program:tcd-msc-eie",
+     "program:tub-msc-cs",
+     "program:uu-msc-embedded"
+    ],
+    "top": []
+   },
+   {
+    "hit": 1.0,
+    "recall": 0.625,
+    "mrr": 0.25,
+    "ms": 0.06609992124140263,
+    "id": "a1",
+    "category": "comparison",
+    "question": "Which cybersecurity master's has the earliest deadline?",
+    "relevant": [
+     "program:dcu-msc-computing",
+     "program:dcu-msc-ect",
+     "program:galway-msc-cs-cyber",
+     "program:iiith-mtech-csis",
+     "program:iitd-mtech-cyber",
+     "program:iith-mtech-nis",
+     "program:kth-msc-cyber",
+     "program:tuda-msc-itsec",
+     "program:tum-msc-informatics",
+     "program:ul-meng-cyber"
+    ],
+    "top": [
+     "field:cybersecurity",
+     "path:security-analyst",
+     "path:security-specialist-ms",
+     "program:dcu-msc-computing",
+     "program:dcu-msc-ect",
+     "program:galway-msc-cs-cyber",
+     "program:iiith-mtech-csis",
+     "program:iitd-mtech-cyber"
+    ]
+   },
+   {
+    "hit": 1.0,
+    "recall": 0.625,
+    "mrr": 0.25,
+    "ms": 0.06680004298686981,
+    "id": "a2",
+    "category": "comparison",
+    "question": "Which software engineering master's is cheapest?",
+    "relevant": [
+     "program:chalmers-msc-cs",
+     "program:dcu-msc-computing",
+     "program:galway-msc-sdd",
+     "program:iiith-mtech-cse",
+     "program:iitb-mtech-cse",
+     "program:iitd-mtech-cse",
+     "program:iith-mtech-cse",
+     "program:iitm-mtech-cse",
+     "program:kit-msc-cs",
+     "program:kth-msc-cs",
+     "program:rwth-msc-sse",
+     "program:tub-msc-cs",
+     "program:tuda-msc-cs",
+     "program:tum-msc-informatics",
+     "program:ul-msc-se",
+     "program:uu-msc-cs"
+    ],
+    "top": [
+     "field:software-engineering",
+     "path:software-engineer-graduate",
+     "path:software-engineer-ms-abroad",
+     "program:chalmers-msc-cs",
+     "program:dcu-msc-computing",
+     "program:galway-msc-sdd",
+     "program:iiith-mtech-cse",
+     "program:iitb-mtech-cse"
+    ]
+   },
+   {
+    "hit": 1.0,
+    "recall": 1.0,
+    "mrr": 1.0,
+    "ms": 0.07109995931386948,
+    "id": "a3",
+    "category": "comparison",
+    "question": "Compare tuition for AI master's in Sweden and Ireland.",
+    "relevant": [
+     "program:chalmers-msc-ai",
+     "program:dcu-msc-baai",
+     "program:dcu-msc-computing",
+     "program:galway-msc-cs-ai",
+     "program:kth-msc-ml",
+     "program:lu-ml-systems-control",
+     "program:tcd-msc-cs-is",
+     "program:ul-msc-aiml",
+     "program:uu-msc-ds-mls"
+    ],
+    "top": [
+     "program:chalmers-msc-ai",
+     "program:dcu-msc-baai",
+     "program:dcu-msc-computing",
+     "program:galway-msc-cs-ai",
+     "program:kth-msc-ml",
+     "program:lu-ml-systems-control",
+     "program:tcd-msc-cs-is",
+     "program:ul-msc-aiml"
+    ]
+   },
+   {
+    "hit": 1.0,
+    "recall": 0.625,
+    "mrr": 0.25,
+    "ms": 0.06889994256198406,
+    "id": "a4",
+    "category": "comparison",
+    "question": "Which data science programmes accept IELTS 6.5?",
+    "relevant": [
+     "program:chalmers-msc-msds",
+     "program:dcu-msc-baai",
+     "program:dcu-msc-computing",
+     "program:galway-msc-cs-da",
+     "program:iitb-msc-asi",
+     "program:iitd-mtech-minds",
+     "program:kit-msc-cds",
+     "program:rwth-msc-ds",
+     "program:tcd-msc-cs-ds",
+     "program:tuda-msc-cs",
+     "program:tum-msc-informatics",
+     "program:ul-msc-dssl",
+     "program:ul-msc-se",
+     "program:uu-msc-ds-mls"
+    ],
+    "top": [
+     "field:data-science",
+     "path:data-analyst-to-scientist",
+     "path:data-scientist-ms",
+     "program:chalmers-msc-msds",
+     "program:dcu-msc-baai",
+     "program:dcu-msc-computing",
+     "program:galway-msc-cs-da",
+     "program:iitb-msc-asi"
+    ]
+   },
+   {
+    "hit": 1.0,
+    "recall": 0.625,
+    "mrr": 0.25,
+    "ms": 0.0662999227643013,
+    "id": "a5",
+    "category": "comparison",
+    "question": "Which embedded systems master's is the shortest?",
+    "relevant": [
+     "program:dcu-meng-ece",
+     "program:dcu-msc-ect",
+     "program:iiith-mtech-vlsi",
+     "program:iitb-mtech-es",
+     "program:iitb-mtech-ics",
+     "program:iitd-mtech-iec",
+     "program:iith-mtech-vlsi",
+     "program:kit-msc-eeit",
+     "program:kth-msc-embedded",
+     "program:lu-embedded-electronics",
+     "program:tcd-msc-eie",
+     "program:tub-msc-cs",
+     "program:uu-msc-embedded"
+    ],
+    "top": [
+     "field:iot-embedded",
+     "path:embedded-engineer",
+     "path:embedded-systems-ms",
+     "program:dcu-meng-ece",
+     "program:dcu-msc-ect",
+     "program:iiith-mtech-vlsi",
+     "program:iitb-mtech-es",
+     "program:iitb-mtech-ics"
+    ]
+   }
+  ]
+ }
+}

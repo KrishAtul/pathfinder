@@ -1,0 +1,50 @@
+{
+  "about": "Retrieval evaluation set for the Ask advisor. Each question lists the records that should be retrieved, as explicit ids and/or a selector resolved against the data at run time (kind = field / program / path; field = field slug; country; university = university id). A question counts as a hit if any relevant record is in the top k; recall is the share of relevant records found, capped at k. Run: python scripts/eval_retrieval.py",
+  "questions": [
+    {"id": "f1", "category": "field overview", "question": "What does an AI and machine learning career involve?", "relevant": {"ids": ["field:ai-ml"], "select": [{"kind": "path", "field": "ai-ml"}]}},
+    {"id": "f2", "category": "field overview", "question": "Which tools and technologies do data scientists use?", "relevant": {"ids": ["field:data-science"]}},
+    {"id": "f3", "category": "field overview", "question": "How much preparation does cybersecurity need?", "relevant": {"ids": ["field:cybersecurity"]}},
+    {"id": "f4", "category": "field overview", "question": "Is cloud computing and DevOps a growing field?", "relevant": {"ids": ["field:cloud-devops"]}},
+    {"id": "f5", "category": "field overview", "question": "Tell me about IoT and embedded systems as a field.", "relevant": {"ids": ["field:iot-embedded"]}},
+    {"id": "f6", "category": "field overview", "question": "What skills does a software engineer need?", "relevant": {"ids": ["field:software-engineering"]}},
+
+    {"id": "p1", "category": "job vs study", "question": "Should I take a job or do a master's in AI?", "relevant": {"select": [{"kind": "path", "field": "ai-ml"}], "ids": ["field:ai-ml"]}},
+    {"id": "p2", "category": "job vs study", "question": "Can I start working in cybersecurity straight after my bachelor's?", "relevant": {"ids": ["path:security-analyst"]}},
+    {"id": "p3", "category": "job vs study", "question": "What is the career progression for a data analyst?", "relevant": {"ids": ["path:data-analyst-to-scientist"]}},
+    {"id": "p4", "category": "job vs study", "question": "How do I become a cloud architect?", "relevant": {"select": [{"kind": "path", "field": "cloud-devops"}]}},
+    {"id": "p5", "category": "job vs study", "question": "Is a master's worth it for embedded systems or should I just get a job?", "relevant": {"select": [{"kind": "path", "field": "iot-embedded"}]}},
+    {"id": "p6", "category": "job vs study", "question": "What does a graduate software engineer job look like versus doing an MS abroad?", "relevant": {"select": [{"kind": "path", "field": "software-engineering"}]}},
+
+    {"id": "c1", "category": "field + country", "question": "Which cybersecurity master's programmes are there in Germany?", "relevant": {"select": [{"kind": "program", "field": "cybersecurity", "country": "Germany"}]}},
+    {"id": "c2", "category": "field + country", "question": "AI master's programmes in Sweden", "relevant": {"select": [{"kind": "program", "field": "ai-ml", "country": "Sweden"}]}},
+    {"id": "c3", "category": "field + country", "question": "Data science master's in Ireland", "relevant": {"select": [{"kind": "program", "field": "data-science", "country": "Ireland"}]}},
+    {"id": "c4", "category": "field + country", "question": "Embedded systems MSc options in Sweden", "relevant": {"select": [{"kind": "program", "field": "iot-embedded", "country": "Sweden"}]}},
+    {"id": "c5", "category": "field + country", "question": "Which IITs offer an M.Tech in cyber security?", "relevant": {"select": [{"kind": "program", "field": "cybersecurity", "country": "India"}]}},
+    {"id": "c6", "category": "field + country", "question": "Software engineering master's programmes in Ireland", "relevant": {"select": [{"kind": "program", "field": "software-engineering", "country": "Ireland"}]}},
+    {"id": "c7", "category": "field + country", "question": "Cloud computing master's degrees in Germany", "relevant": {"select": [{"kind": "program", "field": "cloud-devops", "country": "Germany"}]}},
+    {"id": "c8", "category": "field + country", "question": "VLSI and chip design M.Tech programmes in India", "relevant": {"select": [{"kind": "program", "field": "iot-embedded", "country": "India"}]}},
+    {"id": "c9", "category": "field + country", "question": "Machine learning master's in Ireland", "relevant": {"select": [{"kind": "program", "field": "ai-ml", "country": "Ireland"}]}},
+    {"id": "c10", "category": "field + country", "question": "Computer science M.Tech at the IITs", "relevant": {"select": [{"kind": "program", "field": "software-engineering", "country": "India"}]}},
+
+    {"id": "u1", "category": "named university", "question": "What master's programmes does KTH offer?", "relevant": {"select": [{"kind": "program", "university": "kth"}]}},
+    {"id": "u2", "category": "named university", "question": "Tell me about TUM Informatics.", "relevant": {"ids": ["program:tum-msc-informatics"]}},
+    {"id": "u3", "category": "named university", "question": "What does Chalmers offer for AI?", "relevant": {"ids": ["program:chalmers-msc-ai"]}},
+    {"id": "u4", "category": "named university", "question": "Programmes at Dublin City University", "relevant": {"select": [{"kind": "program", "university": "dublin-city-university"}]}},
+    {"id": "u5", "category": "named university", "question": "What is the fee for the IIIT Hyderabad M.Tech?", "relevant": {"select": [{"kind": "program", "university": "iiit-hyderabad"}]}},
+    {"id": "u6", "category": "named university", "question": "RWTH Aachen data science master's", "relevant": {"ids": ["program:rwth-msc-ds"]}},
+
+    {"id": "x1", "category": "paraphrase", "question": "I like protecting networks from hackers. What could I study?", "relevant": {"ids": ["field:cybersecurity"], "select": [{"kind": "program", "field": "cybersecurity"}, {"kind": "path", "field": "cybersecurity"}]}},
+    {"id": "x2", "category": "paraphrase", "question": "I want to design microchips and electronics.", "relevant": {"ids": ["field:iot-embedded"], "select": [{"kind": "program", "field": "iot-embedded"}, {"kind": "path", "field": "iot-embedded"}]}},
+    {"id": "x3", "category": "paraphrase", "question": "I enjoy statistics and finding patterns in numbers.", "relevant": {"ids": ["field:data-science"], "select": [{"kind": "program", "field": "data-science"}, {"kind": "path", "field": "data-science"}]}},
+    {"id": "x4", "category": "paraphrase", "question": "I want to build apps and websites for a living.", "relevant": {"ids": ["field:software-engineering"], "select": [{"kind": "path", "field": "software-engineering"}]}},
+    {"id": "x5", "category": "paraphrase", "question": "Which careers involve running servers and deploying code automatically?", "relevant": {"ids": ["field:cloud-devops"], "select": [{"kind": "path", "field": "cloud-devops"}]}},
+    {"id": "x6", "category": "paraphrase", "question": "I want to teach computers to recognise images and understand language.", "relevant": {"ids": ["field:ai-ml"], "select": [{"kind": "program", "field": "ai-ml"}, {"kind": "path", "field": "ai-ml"}]}},
+    {"id": "x7", "category": "paraphrase", "question": "Where can I study robots and smart devices?", "relevant": {"ids": ["field:iot-embedded"], "select": [{"kind": "program", "field": "iot-embedded"}]}},
+
+    {"id": "a1", "category": "comparison", "question": "Which cybersecurity master's has the earliest deadline?", "relevant": {"select": [{"kind": "program", "field": "cybersecurity"}]}},
+    {"id": "a2", "category": "comparison", "question": "Which software engineering master's is cheapest?", "relevant": {"select": [{"kind": "program", "field": "software-engineering"}]}},
+    {"id": "a3", "category": "comparison", "question": "Compare tuition for AI master's in Sweden and Ireland.", "relevant": {"select": [{"kind": "program", "field": "ai-ml", "country": "Sweden"}, {"kind": "program", "field": "ai-ml", "country": "Ireland"}]}},
+    {"id": "a4", "category": "comparison", "question": "Which data science programmes accept IELTS 6.5?", "relevant": {"select": [{"kind": "program", "field": "data-science"}]}},
+    {"id": "a5", "category": "comparison", "question": "Which embedded systems master's is the shortest?", "relevant": {"select": [{"kind": "program", "field": "iot-embedded"}]}}
+  ]
+}
