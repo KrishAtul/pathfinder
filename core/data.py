@@ -39,12 +39,12 @@ marked ``verified = 0``.
                    needs (3 medium, 4 considerable, 5 extensive).
 ``key_skills``     Technologies O*NET lists for the occupation.
 ``roadmap_url``    The matching roadmap.sh roadmap, if one exists.
-``salary_*_lpa``   Only from a published India salary source; blank otherwise.
 
 Units
 -----
-Salaries are early-career annual pay in India, in lakh rupees per annum
-(LPA): ``salary_min_lpa`` / ``salary_max_lpa``. Programme fees (in
+Pay is annual, in lakh rupees per annum (LPA). India fresher pay and outlook
+per field live in data/field_india.json (core.india), not in this database;
+career_paths keeps optional ``salary_min_lpa`` / ``salary_max_lpa``. Programme fees (in
 programmes.json) are stored as published, in their own currency and per
 year, semester or total; they are never converted.
 
@@ -73,7 +73,7 @@ from typing import Any
 
 import pandas as pd
 
-from core import careers, programmes
+from core import careers, india, programmes
 
 # ---------------------------------------------------------------------------
 # Paths
@@ -84,7 +84,7 @@ SEED_DIR = DATA_DIR                     # where the seed CSVs live
 SQLITE_PATH = DATA_DIR / "pathfinder.db"
 CHROMA_DIR = DATA_DIR / "chroma"
 
-SCHEMA_VERSION = 5  # v3: field_demand; v4: optional field figures, roadmap_url; v5: programmes moved to JSON
+SCHEMA_VERSION = 6  # v3: field_demand; v4: optional field figures, roadmap_url; v5: programmes moved to JSON; v6: field salary columns removed (India data in field_india.json)
 
 # ---------------------------------------------------------------------------
 # Schema
@@ -106,13 +106,10 @@ CREATE TABLE IF NOT EXISTS fields (
     slug            TEXT NOT NULL UNIQUE,
     name            TEXT NOT NULL,
     summary         TEXT NOT NULL,
-    salary_min_lpa  REAL CHECK (salary_min_lpa >= 0),          -- NULL: no published source
-    salary_max_lpa  REAL CHECK (salary_max_lpa >= salary_min_lpa),
     demand_trend    TEXT CHECK (demand_trend IN ('rising', 'stable', 'declining')),
     difficulty      INTEGER CHECK (difficulty BETWEEN 1 AND 5),  -- O*NET Job Zone
     roadmap_url     TEXT,
-    source_id       TEXT NOT NULL REFERENCES sources(id),
-    CHECK ((salary_min_lpa IS NULL) = (salary_max_lpa IS NULL))
+    source_id       TEXT NOT NULL REFERENCES sources(id)
 );
 
 CREATE TABLE IF NOT EXISTS field_skills (
@@ -259,7 +256,6 @@ _CSV_SPECS: dict[str, dict[str, Callable[[str], Any]]] = {
     },
     "fields.csv": {
         "slug": _text, "name": _text, "summary": _text, "key_skills": _skills,
-        "salary_min_lpa": _opt_float, "salary_max_lpa": _opt_float,
         "demand_trend": _opt_choice("rising", "stable", "declining"),
         "difficulty": _opt_int, "roadmap_url": _opt_text, "source_id": _text,
     },
@@ -325,11 +321,6 @@ def seed_from_csv(conn: sqlite3.Connection, seed_dir: Path | str = SEED_DIR) -> 
     paths = read_seed_csv("career_paths.csv", seed_dir)
     demand = read_seed_csv("field_demand.csv", seed_dir)
 
-    for i, f in enumerate(fields, start=2):
-        if (f["salary_min_lpa"] is None) != (f["salary_max_lpa"] is None):
-            raise SeedError(f"fields.csv row {i} ('{f['slug']}'): give both salary_min_lpa and "
-                            "salary_max_lpa, or leave both blank")
-
     # Every record must cite a known source; name the offender rather than
     # relying on SQLite's generic "FOREIGN KEY constraint failed".
     source_ids = {s["id"] for s in sources}
@@ -356,9 +347,8 @@ def seed_from_csv(conn: sqlite3.Connection, seed_dir: Path | str = SEED_DIR) -> 
             skill_count = 0
             for f in fields:
                 cur = conn.execute(
-                    "INSERT INTO fields (slug, name, summary, salary_min_lpa, salary_max_lpa, "
-                    "demand_trend, difficulty, roadmap_url, source_id) VALUES (:slug, :name, :summary, "
-                    ":salary_min_lpa, :salary_max_lpa, :demand_trend, :difficulty, :roadmap_url, "
+                    "INSERT INTO fields (slug, name, summary, demand_trend, difficulty, roadmap_url, "
+                    "source_id) VALUES (:slug, :name, :summary, :demand_trend, :difficulty, :roadmap_url, "
                     ":source_id)",
                     f,
                 )
@@ -428,12 +418,18 @@ def build_database(path: Path | str = SQLITE_PATH, seed_dir: Path | str = SEED_D
             careers_doc = careers.load(Path(seed_dir) / "careers.json", field_slugs=slugs)
         except careers.CareerDataError as e:
             raise SeedError(str(e)) from None
+        try:
+            india_doc = india.load(Path(seed_dir) / "field_india.json", field_slugs=slugs)
+        except india.IndiaDataError as e:
+            raise SeedError(str(e)) from None
         tmp.replace(path)  # atomic on the same filesystem
     finally:
         tmp.unlink(missing_ok=True)
     counts["universities"] = len(doc["universities"])
     counts["programmes"] = sum(len(u["programmes"]) for u in doc["universities"])
     counts["career_roles"] = len(careers_doc["roles"])
+    counts["india_pay"] = sum(r["pay"]["min"] is not None for r in india_doc["fields"].values())
+    counts["india_outlook"] = sum(r["outlook"]["level"] is not None for r in india_doc["fields"].values())
     return counts
 
 
@@ -486,10 +482,10 @@ def load_fields(path: Path | str = SQLITE_PATH) -> pd.DataFrame:
     """All career fields, one row each, sorted by name.
 
     Columns: id, slug, name, summary, key_skills (list of str, in order),
-    salary_min_lpa, salary_max_lpa, demand_trend, difficulty (O*NET Job
-    Zone, 1-5), roadmap_url, source_id, source_name, source_url,
-    source_verified (0/1), source_recorded_on, source_notes. Salary, trend,
-    difficulty and roadmap_url may be missing (NaN/None) when unsourced.
+    demand_trend, difficulty (O*NET Job Zone, 1-5), roadmap_url, source_id,
+    source_name, source_url, source_verified (0/1), source_recorded_on,
+    source_notes. Trend, difficulty and roadmap_url may be missing (NaN/None)
+    when unsourced. India pay and outlook: core.india / data/field_india.json.
     """
     df = _query(
         f"SELECT f.*, {_SOURCE_COLS}, s.notes AS source_notes FROM fields f "
@@ -605,3 +601,12 @@ if __name__ == "__main__":
         unverified = c.execute("SELECT COUNT(*) FROM sources WHERE verified = 0").fetchone()[0]
     if unverified:
         print(f"  note: {unverified} source(s) are unverified (estimates, or sourced with figures missing)")
+    # India figures: say what still needs research or a re-check (python -m core.india for details).
+    rows = india.status(india.load())
+    todo = {k: [r["field"] for r in rows if r[k] != "ok"] for k in ("pay", "outlook")}
+    for kind, names in todo.items():
+        if names:
+            print(f"  note: India {kind} missing or stale for {len(names)} field(s): {', '.join(names)}")
+    secondary = [r["field"] for r in rows if r["outlook_secondary"]]
+    if secondary:
+        print(f"  note: India outlook from a secondary report for: {', '.join(secondary)} (confirm on the publisher's page)")

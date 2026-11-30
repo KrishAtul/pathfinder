@@ -13,7 +13,7 @@ its sources and tailors answers to the student's profile.
 |---|---|
 | **Home** | Links to the four tools. |
 | **Explore** | A searchable grid of 6 fields with a preparation-level filter; open one for outlook, preparation, key technologies, a roadmap.sh link, career paths and its source. |
-| **Careers** | For one field: a job now vs higher studies (routes, entry requirements, and each road as a timeline in two tabs). Choosing "Start working" reveals "Roles you could land", one tab per role: what you do, entry-level pay in India where published, skills, typical companies (once sourced) and a day in the role. Old `/compare` links forward here. |
+| **Careers** | For one field: a job now vs higher studies (routes, entry requirements, and each road as a timeline in two tabs). Choosing "Start working" reveals "Roles you could land", one tab per role: what you do, entry-level pay in India where published, skills, typical companies (once sourced) and a day in the role. Old `/compare` links show a "Careers has moved" page with an **Open Careers** button. |
 | **Programmes** | Three steps: pick a field, pick a country (India, Germany, Ireland, Sweden), then browse matching universities as cards with fees, duration and deadline. Details open in a dialog; tick 2–3 to compare side by side. |
 | **Ask** | A three-question profile quiz, then a chat with the AI advisor. |
 | **Design System** | Every UI component on one page, for development. |
@@ -90,6 +90,7 @@ core/
   data.py               SQLite schema, CSV validation and seeding, loaders
   programmes.py         Load and validate data/programmes.json; derived facts (verified, first deadline)
   careers.py            Load and validate data/careers.json (roles for the Careers page)
+  india.py              Load and validate data/field_india.json (India pay and outlook per field)
   catalog.py            Which line icon stands for each field and country
   queries.py            Cached loaders and display formatting for pages
   agent.py              RAG advisor: index, retrieval, prompt, LLM call, citations
@@ -124,7 +125,7 @@ CLAUDE.md               Working rules for Claude Code in this repo (git hygiene)
 - `demand_trend` is O*NET's **US** job outlook ("Bright, will grow rapidly" is stored as `rising`).
 - `difficulty` is the O*NET **Job Zone** (1–5, how much preparation is needed), shown as "Preparation".
 - `key_skills` are technologies O*NET lists for the occupation.
-- **Salaries are blank** for every field: no source covers early-career pay in India by field. The app shows "Not sourced". Fill them only from a published India source, both min and max, and cite it.
+- **Field salaries in `fields.csv` are no longer shown.** The Explore field page reads India pay and outlook from `data/field_india.json` (below).
 - A field with any blank figure stays `verified = 0` and is labelled "Unverified · some figures missing".
 
 Current state:
@@ -132,6 +133,25 @@ Current state:
 - **Programmes:** see below.
 - **Career paths:** a job route and a higher-studies route for all 6 fields. Stages are qualitative early-planning guides (`seed-estimate`); years-to-senior and pay are blank ("Not verified") because no source covers them.
 - **Demand-over-time figures:** illustrative estimates for AI/ML and Cybersecurity. Replace them with published data before relying on them.
+
+### India pay and outlook (`data/field_india.json`)
+
+- One record per field:
+  - `pay`: a fresher range in INR lakh per year for one named `role` (salary sites list job titles, not fields), with `experience` band, `year`, `source_name`, `source_url` and `last_checked`.
+  - `outlook`: `level` Rising / Steady / Declining, a one-line `reason`, `period`, source, `source_kind` (`primary` = the publisher's own page, `secondary` = a report quoting it) and `last_checked`.
+- `null` means not verified: the tile shows "Not verified" with its own badge, and tapping the badge's (i) explains what is missing. Filled-in figures clear their badges automatically.
+- Secondary sources carry a "Secondary report" badge. Figures older than 120 days (outlook) or 365 days (pay) carry a "Check again" badge.
+- **Edit from the command line** (validates before saving; writes today's date):
+  ```
+  python -m core.india                                   # status: missing / stale / secondary, per field
+  python -m core.india set-pay ai-ml --role "Machine Learning Engineer" --min 6 --max 12       --experience "0-1 years" --year 2026 --source-name AmbitionBox --url https://www.ambitionbox.com/...
+  python -m core.india set-outlook ai-ml --level Rising --reason "..." --period "November 2026"       --source-name "Naukri JobSpeak" --url https://... --kind primary
+  python -m core.india clear-pay ai-ml                   # back to Not verified
+  python -m core.data                                    # rebuild; prints what is still missing or stale
+  ```
+- Today: AI/ML outlook is **Rising** (Naukri JobSpeak, October 2026, via Staffing Industry Analysts: secondary). All pay and the other outlooks are null. AmbitionBox, Naukri and Glassdoor block automated reading, so ranges are entered by hand.
+- The advisor (Ask) reads the same file, so its answers give India pay and outlook first and the US outlook second.
+- The old `salary_min_lpa` / `salary_max_lpa` columns were removed from `fields.csv` (database schema v6).
 
 ### Careers roles (`data/careers.json`)
 
@@ -157,9 +177,9 @@ Current state:
 - **Look:** strictly black, white and greys; generous whitespace; 1px borders; no shadows; subtle rounded corners.
 - **Fonts:** Instrument Serif for headings, Inter for body text, JetBrains Mono for numbers only. A stat whose value is a word, like "Rising", uses the serif.
 - **Components** (import from `core.theme`):
-  - Layout: `section_title`, `card`, `card_grid` (responsive grid of `card_html(..., clamp=True)`), `choice_card` (a whole card that acts as a button, no page reload), `stat`, `badges`, `breadcrumb`
+  - Layout: `section_title`, `card`, `card_grid` (`with card_grid(key):` a responsive 3/2/1-column grid of `choice_card`s), `choice_card` (a whole card that acts as a button, no page reload; the only card with a hover state), `page_header` (Back to Home, optional in-page Back / Start over, and a text breadcrumb), `stat`, `badges`, `breadcrumb`
   - Facts: `fact_html` / `facts` (icon, label, value; a `None` value shows "Check official site" with a "Not verified" badge)
-  - Text: `chips`, `steps`, `back_link`, `note`
+  - Text: `chips`, `steps`, `note` (none of these react to hover or clicks)
   - Data: `range_bars`, `plotly_chart`
   - Icons: `icon(name)`, which inlines a Lucide line icon
   - See them all on the **Design System** page.
@@ -247,7 +267,7 @@ likelihood.
    - CPU becomes the limit as users grow.
    - A restart wipes every session.
    - Running several servers needs a load balancer with sticky sessions.
-3. **Links reload the page and reset the session.** Cards on Home and Explore are plain links (`?field=…`), so opening one starts a new session. A student who leaves Ask through a card loses their chat and profile. The Programmes page avoids this with `choice_card` buttons; the other pages could switch to it too.
+3. **Navigation is deliberately narrow.** Only the sidebar, the four Home cards and labelled buttons (Back to Home, Back, Start over, Open Careers) change what you see; nothing redirects on its own. Choices live in session state, not the URL, so a field or country can't be bookmarked or shared. `app.py` clears each page's flow (`explore_*`, `careers_*`, `prog_*`, `cmp-*`) when the user switches page, so every page starts fresh; Ask keeps its chat and profile on purpose.
 4. **Streaming answers hold a worker per question.** Long answers at medium thinking keep the server busy for several seconds each.
 
 **Data and search**

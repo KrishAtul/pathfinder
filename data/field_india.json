@@ -1,0 +1,144 @@
+{
+  "schema_version": 2,
+  "about": "India figures for the Explore field page and the advisor. pay: fresher range in INR lakh per year for one named role, from a published source (AmbitionBox, Naukri, Glassdoor or a campus placement report), with experience band, year, source_name, source_url and last_checked. outlook: India demand level (Rising / Steady / Declining) with a one-line reason, period, source and source_kind (primary or secondary). null = 'Not verified'; never estimate. Edit with: python -m core.india --help. Rebuild: python -m core.data",
+  "fields": {
+    "ai-ml": {
+      "pay": {
+        "role": null,
+        "min": null,
+        "max": null,
+        "currency": "INR",
+        "unit": "lakh per year",
+        "experience": null,
+        "year": null,
+        "source_name": null,
+        "source_url": null,
+        "last_checked": null
+      },
+      "outlook": {
+        "level": "Rising",
+        "reason": "Naukri JobSpeak reported AI/ML hiring in India up 32% year on year.",
+        "period": "October 2026",
+        "source_name": "Naukri JobSpeak, via Staffing Industry Analysts",
+        "source_url": "https://www.staffingindustry.com/news/global-daily-news/indias-white-collar-hiring-jumps-14-in-october-auto-sector-leads",
+        "source_kind": "secondary",
+        "last_checked": "2026-11-30"
+      }
+    },
+    "data-science": {
+      "pay": {
+        "role": null,
+        "min": null,
+        "max": null,
+        "currency": "INR",
+        "unit": "lakh per year",
+        "experience": null,
+        "year": null,
+        "source_name": null,
+        "source_url": null,
+        "last_checked": null
+      },
+      "outlook": {
+        "level": null,
+        "reason": null,
+        "period": null,
+        "source_name": null,
+        "source_url": null,
+        "source_kind": null,
+        "last_checked": null
+      }
+    },
+    "cybersecurity": {
+      "pay": {
+        "role": null,
+        "min": null,
+        "max": null,
+        "currency": "INR",
+        "unit": "lakh per year",
+        "experience": null,
+        "year": null,
+        "source_name": null,
+        "source_url": null,
+        "last_checked": null
+      },
+      "outlook": {
+        "level": null,
+        "reason": null,
+        "period": null,
+        "source_name": null,
+        "source_url": null,
+        "source_kind": null,
+        "last_checked": null
+      }
+    },
+    "cloud-devops": {
+      "pay": {
+        "role": null,
+        "min": null,
+        "max": null,
+        "currency": "INR",
+        "unit": "lakh per year",
+        "experience": null,
+        "year": null,
+        "source_name": null,
+        "source_url": null,
+        "last_checked": null
+      },
+      "outlook": {
+        "level": null,
+        "reason": null,
+        "period": null,
+        "source_name": null,
+        "source_url": null,
+        "source_kind": null,
+        "last_checked": null
+      }
+    },
+    "iot-embedded": {
+      "pay": {
+        "role": null,
+        "min": null,
+        "max": null,
+        "currency": "INR",
+        "unit": "lakh per year",
+        "experience": null,
+        "year": null,
+        "source_name": null,
+        "source_url": null,
+        "last_checked": null
+      },
+      "outlook": {
+        "level": null,
+        "reason": null,
+        "period": null,
+        "source_name": null,
+        "source_url": null,
+        "source_kind": null,
+        "last_checked": null
+      }
+    },
+    "software-engineering": {
+      "pay": {
+        "role": null,
+        "min": null,
+        "max": null,
+        "currency": "INR",
+        "unit": "lakh per year",
+        "experience": null,
+        "year": null,
+        "source_name": null,
+        "source_url": null,
+        "last_checked": null
+      },
+      "outlook": {
+        "level": null,
+        "reason": null,
+        "period": null,
+        "source_name": null,
+        "source_url": null,
+        "source_kind": null,
+        "last_checked": null
+      }
+    }
+  }
+}

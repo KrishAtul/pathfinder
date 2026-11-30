@@ -6,7 +6,7 @@ import streamlit as st
 
 from core import agent
 from core import queries as q
-from core.theme import badge_html, badges, icon, note, section_title, source_badge_html
+from core.theme import badge_html, badges, icon, note, page_header, section_title, source_badge_html
 
 SUGGESTIONS = [
     "Should I take a job or do a master's in AI?",
@@ -117,6 +117,7 @@ def answer(question: str) -> None:
 
 
 # -- Page ------------------------------------------------------------------
+page_header(["Home", "Ask"], key="ask")
 section_title(
     "Ask Pathfinder",
     eyebrow="Advisor",

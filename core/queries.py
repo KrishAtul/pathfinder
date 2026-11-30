@@ -13,14 +13,14 @@ import math
 import pandas as pd
 import streamlit as st
 
-from core import careers, data, programmes
+from core import careers, data, india, programmes
 
 
 def _db_version() -> float:
-    """Changes when the database is rebuilt or programmes.json / careers.json is edited."""
+    """Changes when the database is rebuilt or a JSON source (programmes, careers, field_india) is edited."""
     data.ensure_database()
     return max(data.SQLITE_PATH.stat().st_mtime, programmes.PROGRAMMES_PATH.stat().st_mtime,
-               careers.CAREERS_PATH.stat().st_mtime)
+               careers.CAREERS_PATH.stat().st_mtime, india.INDIA_PATH.stat().st_mtime)
 
 
 def db_version() -> float:
@@ -80,6 +80,16 @@ def _careers_doc(version: float) -> dict:
 def careers_doc() -> dict:
     """The validated careers.json document (roles per field). Cached."""
     return _careers_doc(_db_version())
+
+
+@st.cache_data(show_spinner=False)
+def _india_doc(version: float) -> dict:
+    return india.load(field_slugs=set(data.load_fields()["slug"]))
+
+
+def india_for(slug: str) -> dict | None:
+    """India pay and outlook for one field (data/field_india.json), or None. Cached."""
+    return india.for_field(_india_doc(_db_version()), slug)
 
 
 def programmes_doc() -> dict:

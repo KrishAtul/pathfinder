@@ -262,14 +262,14 @@ button:focus-visible {{ outline: 2px solid var(--pf-ink) !important; outline-off
   text-decoration: none !important;
   transition: border-color var(--pf-ease), background var(--pf-ease), transform var(--pf-ease);
 }}
-.pf-card:hover {{ border-color: var(--pf-ink); background: var(--pf-surface-2); }}
-a.pf-card:hover {{ opacity: 1; transform: translateY(-1px); }}
+/* Hover only on cards that do something: link cards and click cards (choice_card). */
+a.pf-card:hover {{ opacity: 1; border-color: var(--pf-ink); background: var(--pf-surface-2); transform: translateY(-2px); }}
 .pf-card-icon {{
   display: inline-flex; align-items: center; justify-content: center; align-self: flex-start;
   width: 40px; height: 40px; border: 1px solid var(--pf-border); border-radius: var(--pf-radius);
   transition: border-color var(--pf-ease);
 }}
-.pf-card:hover .pf-card-icon {{ border-color: var(--pf-ink); }}
+a.pf-card:hover .pf-card-icon {{ border-color: var(--pf-ink); }}
 .pf-card-eyebrow {{ display: block; font: 500 .7rem/1 var(--pf-body); letter-spacing: .14em; text-transform: uppercase; color: var(--pf-muted); }}
 .pf-card-title {{ display: block; margin: 0; font: 400 1.6rem/1.15 var(--pf-heading); color: var(--pf-ink); }}
 .pf-card-body {{ display: block; margin: 0; color: var(--pf-ink-2); font-size: .95rem; line-height: 1.6; }}
@@ -282,12 +282,39 @@ a.pf-card:hover {{ opacity: 1; transform: translateY(-1px); }}
 .pf-card-body.pf-clamp {{
   display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 3; overflow: hidden;
 }}
-.pf-grid {{
-  display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
-  gap: 1rem; align-items: stretch;
+/* Card grid: a keyed st.container (card_grid) whose children are choice_card()s.
+   3 equal columns, 2 when the grid is under 960px wide, 1 under 640px. Container queries
+   measure the space the grid really has (the open sidebar counts); browsers without them
+   fall back to window-width media queries. grid-auto-rows: 1fr gives every card the same
+   height, and fixed columns keep a short last row left-aligned at the same width. */
+[class*="st-key-pfgridwrap-"] {{ container-type: inline-size; }}
+[class*="st-key-pfgrid-"] {{
+  display: grid !important; grid-template-columns: repeat(3, minmax(0, 1fr)); grid-auto-rows: 1fr;
+  gap: 1.5rem !important; align-items: stretch;
 }}
-.pf-grid .pf-card {{ padding: 1.25rem 1.35rem; gap: .6rem; }}
-.pf-grid .pf-card-title {{ font-size: 1.35rem; }}
+@container (max-width: 960px) {{ [class*="st-key-pfgrid-"] {{ grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.25rem !important; }} }}
+@container (max-width: 640px) {{ [class*="st-key-pfgrid-"] {{ grid-template-columns: minmax(0, 1fr); gap: 1rem !important; }} }}
+@supports not (container-type: inline-size) {{
+  @media (max-width: 1200px) {{ [class*="st-key-pfgrid-"] {{ grid-template-columns: repeat(2, minmax(0, 1fr)); }} }}
+  @media (max-width: 640px) {{ [class*="st-key-pfgrid-"] {{ grid-template-columns: minmax(0, 1fr); }} }}
+}}
+[class*="st-key-pfgrid-"] > * {{ width: auto !important; min-width: 0; height: 100%; }}
+[class*="st-key-pfgrid-"] [class*="st-key-pfpick-"] {{ height: 100%; }}
+[class*="st-key-pfgrid-"] [class*="st-key-pfpick-"] > [data-testid="stElementContainer"]:first-child,
+[class*="st-key-pfgrid-"] [class*="st-key-pfpick-"] > [data-testid="stElementContainer"]:first-child > *,
+[class*="st-key-pfgrid-"] [class*="st-key-pfpick-"] [data-testid="stMarkdownContainer"],
+[class*="st-key-pfgrid-"] [class*="st-key-pfpick-"] [data-testid="stMarkdownContainer"] > * {{ height: 100%; }}
+[class*="st-key-pfgrid-"] .pf-card {{ padding: 1.75rem; gap: .85rem; }}
+[class*="st-key-pfgrid-"] .pf-card-title {{ font-size: 1.4rem; }}
+[class*="st-key-pfgrid-"] .pf-card-body.pf-clamp {{ min-height: calc(3 * 1.6em); }}  /* reserve 3 lines */
+[class*="st-key-pfgrid-"] .pf-card-footer > span:first-child {{ min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }}
+.pf-grid-count {{ margin: 0 0 1rem; font: .85rem/1.4 var(--pf-body); color: var(--pf-muted); }}
+
+/* ---- Page header: back controls + breadcrumb (page_header) ---- */
+[class*="st-key-pfhead-"] {{ gap: .75rem !important; margin-bottom: .5rem; }}
+[class*="st-key-pfhead-"] [data-testid="stHorizontalBlock"] {{ gap: .5rem !important; flex-wrap: wrap; }}
+[class*="st-key-pfhead-"] [data-testid="stColumn"] {{ width: auto !important; flex: 0 0 auto !important; min-width: 0; }}
+[class*="st-key-pfback"] button {{ min-height: 2.5rem; padding: .45rem 1rem !important; }}
 
 /* ---- Clickable cards: a card with an invisible Streamlit button over it ---- */
 [class*="st-key-pfpick-"] {{ position: relative; gap: 0 !important; }}
@@ -298,7 +325,9 @@ a.pf-card:hover {{ opacity: 1; transform: translateY(-1px); }}
 [class*="st-key-pfpick-"] [data-testid="stButton"] button {{
   width: 100%; height: 100%; min-height: 100%; opacity: 0; cursor: pointer;
 }}
-[class*="st-key-pfpick-"]:hover .pf-card {{ border-color: var(--pf-ink); background: var(--pf-surface-2); }}
+[class*="st-key-pfpick-"] .pf-card {{ transition: border-color var(--pf-ease), background var(--pf-ease), transform var(--pf-ease); }}
+[class*="st-key-pfpick-"]:hover .pf-card {{ border-color: var(--pf-ink); background: var(--pf-surface-2); transform: translateY(-2px); }}
+@media (prefers-reduced-motion: reduce) {{ [class*="st-key-pfpick-"]:hover .pf-card, a.pf-card:hover {{ transform: none; }} }}
 [class*="st-key-pfpick-"]:hover .pf-card-icon {{ border-color: var(--pf-ink); }}
 [class*="st-key-pfpick-"]:hover .pf-card-arrow {{ transform: translateX(3px); color: var(--pf-ink); }}
 [class*="st-key-pfpick-"]:has(button:focus-visible) .pf-card {{ outline: 2px solid var(--pf-ink); outline-offset: 2px; }}
@@ -329,14 +358,12 @@ a.pf-card:hover {{ opacity: 1; transform: translateY(-1px); }}
 .pf-group .pf-chips {{ gap: .4rem; }}
 .pf-day-item::before {{ content: ""; flex: none; width: 5px; height: 5px; margin-top: .55em;
   border-radius: 50%; background: var(--pf-ink); }}
-.pf-card:hover .pf-card-arrow {{ transform: translateX(3px); color: var(--pf-ink); }}
+a.pf-card:hover .pf-card-arrow {{ transform: translateX(3px); color: var(--pf-ink); }}
 
 .pf-stat {{
   padding: 1.25rem 1.5rem; background: var(--pf-surface);
   border: 1px solid var(--pf-border); border-radius: var(--pf-radius-lg);
-  transition: border-color var(--pf-ease);
 }}
-.pf-stat:hover {{ border-color: var(--pf-border-strong); }}
 .pf-stat-label {{
   display: flex; align-items: center; gap: .45rem;
   font-size: .82rem; color: var(--pf-muted); font-weight: 500;
@@ -366,9 +393,7 @@ a.pf-card:hover {{ opacity: 1; transform: translateY(-1px); }}
 .pf-chip {{
   padding: .4rem .85rem; border: 1px solid var(--pf-border); border-radius: 999px;
   font-size: .9rem; color: var(--pf-ink); background: var(--pf-surface);
-  transition: border-color var(--pf-ease);
 }}
-.pf-chip:hover {{ border-color: var(--pf-ink); }}
 
 .pf-steps {{ list-style: none; margin: 0; padding: 0; }}
 .pf-steps-title {{ display: flex; align-items: center; gap: .5rem; margin-bottom: 1rem;
@@ -387,13 +412,18 @@ a.pf-card:hover {{ opacity: 1; transform: translateY(-1px); }}
 .pf-step:last-child .pf-step-num {{ background: var(--pf-ink); color: var(--pf-surface); }}
 .pf-step-label {{ padding-top: .2rem; font-size: .95rem; color: var(--pf-ink); }}
 
-.pf-back {{
-  display: inline-flex; align-items: center; gap: .4rem; font-size: .88rem;
-  color: var(--pf-muted) !important; text-decoration: none !important; transition: color var(--pf-ease);
-}}
-.pf-back:hover {{ color: var(--pf-ink) !important; opacity: 1; }}
-.pf-back .pf-icon {{ transition: transform var(--pf-ease); }}
-.pf-back:hover .pf-icon {{ transform: translateX(-3px); }}
+/* ---- Info badge: dashed badge + (i) that opens a short note (info_badge_html) ---- */
+.pf-info {{ margin-top: .75rem; }}
+.pf-info summary {{ display: inline-flex; align-items: center; gap: .35rem; list-style: none; cursor: pointer;
+  min-height: 2rem; border-radius: 999px; }}
+.pf-info summary::-webkit-details-marker {{ display: none; }}
+.pf-info-icon {{ display: inline-flex; color: var(--pf-muted); transition: color var(--pf-ease); }}
+.pf-info summary:hover .pf-info-icon, .pf-info[open] .pf-info-icon {{ color: var(--pf-ink); }}
+.pf-info summary:hover .pf-badge {{ border-color: var(--pf-ink); color: var(--pf-ink); }}
+.pf-info summary:focus-visible {{ outline: 2px solid var(--pf-ink); outline-offset: 2px; }}
+.pf-info-note {{ margin: .5rem 0 0; padding: .6rem .75rem; border: 1px solid var(--pf-border); border-radius: var(--pf-radius);
+  background: var(--pf-surface-2); font-size: .8rem; line-height: 1.5; color: var(--pf-ink-2); }}
+.pf-stat-line {{ margin-top: .45rem; font-size: .78rem; color: var(--pf-muted); }}
 
 .pf-note {{ font-size: .82rem; color: var(--pf-muted); line-height: 1.6; }}
 .pf-stat-word {{ font-family: var(--pf-heading) !important; font-weight: 400; font-size: 2.1rem; letter-spacing: -0.01em; }}
@@ -560,15 +590,42 @@ def card_html(
     return f'<span class="pf-card">{inner}</span>'
 
 
-def card_grid(cards: list[str]) -> None:
-    """Lay out card_html() strings in a responsive grid.
+def card_grid(key: str):
+    """A responsive grid for choice_card()s. Use as ``with card_grid("explore"): ...``.
 
-    Columns fill the width at a minimum of 260px each, so the grid goes from
-    one column on phones to three or four on desktop with no breakpoints,
-    and every card in a row has the same height. Pass ``clamp=True`` to
-    card_html() to cut long bodies to three lines.
+    Three equal columns, two when the grid is under 960px wide and one under
+    640px (container queries, so the open sidebar counts). Every card is the
+    same height, and a short last row stays left-aligned at the same width.
+    Pass ``clamp=True`` to choice_card() to cut bodies to three lines.
     """
-    _render(f'<div class="pf-grid">{"".join(cards)}</div>')
+    outer = st.container(key=f"pfgridwrap-{key}")
+    return outer.container(key=f"pfgrid-{key}")
+
+
+def page_header(trail: list[str], back: str | None = None, key: str = "page",
+                actions: tuple[str, ...] = ()) -> str | None:
+    """Back controls and a breadcrumb at the top of a sub-page.
+
+    Always offers Home (switches to the Home page). ``back`` (e.g. "Back to
+    Explore") and ``actions`` (e.g. "Start over") add in-page buttons; the
+    function returns the label clicked on this run, or None, so the page
+    decides what each one does. The breadcrumb is plain text, not links.
+    """
+    labels = ([back] if back else []) + list(actions)
+    clicked = None
+    with st.container(key=f"pfhead-{key}"):
+        cols = st.columns(len(labels) + 1, gap="small")
+        for i, (col, label) in enumerate(zip(cols, labels)):
+            with col:
+                arrow = "← " if i == 0 and back else ""
+                if st.button(f"{arrow}{label}", key=f"pfback-{key}-{i}"):
+                    clicked = label
+        with cols[-1]:
+            if st.button("← Back to Home" if not labels else "Home", key=f"pfbackhome-{key}",
+                         type="tertiary" if labels else "secondary"):
+                st.switch_page("views/home.py")
+        breadcrumb(trail)
+    return clicked
 
 
 def choice_card(
@@ -577,6 +634,7 @@ def choice_card(
     body: str = "",
     icon_name: str | None = None,
     footer: str | None = None,
+    clamp: bool = False,
 ) -> bool:
     """A whole card that acts as a button. Returns True on the run it was clicked.
 
@@ -586,7 +644,7 @@ def choice_card(
     focus shows as an outline. ``key`` must be unique on the page.
     """
     with st.container(key=f"pfpick-{key}"):
-        _render(card_html(title, body, icon_name=icon_name, footer=footer, arrow=True))
+        _render(card_html(title, body, icon_name=icon_name, footer=footer, arrow=True, clamp=clamp))
         return st.button(title, key=f"pfpick-btn-{key}", width="stretch")
 
 
@@ -659,6 +717,7 @@ def stat_html(
     caption: str | None = None,
     icon_name: str | None = None,
     direction: Literal["auto", "up", "down", "flat"] = "auto",
+    extra_html: str = "",
 ) -> str:
     e = _esc
     if direction == "auto" and delta:
@@ -678,7 +737,7 @@ def stat_html(
     meta_html = f'<div class="pf-stat-meta">{"".join(meta)}</div>' if meta else ""
     return (
         f'<div class="pf-stat"><div class="pf-stat-label">{label_icon}{e(label)}</div>'
-        f'<div class="{value_cls}">{e(str(value))}</div>{meta_html}</div>'
+        f'<div class="{value_cls}">{e(str(value))}</div>{meta_html}{extra_html}</div>'
     )
 
 
@@ -689,14 +748,18 @@ def stat(
     caption: str | None = None,
     icon_name: str | None = None,
     direction: Literal["auto", "up", "down", "flat"] = "auto",
+    extra_html: str = "",
 ) -> None:
     """A KPI tile: label, big monospace value, optional delta pill and caption.
+
+    ``extra_html`` (trusted markup built from escaped parts, e.g. info_badge_html())
+    is added at the bottom of the tile.
 
     No red/green: direction is shown by the arrow icon (and a dashed pill for
     decreases), so it reads without colour. `direction="auto"` infers it from
     the delta's sign.
     """
-    _render(stat_html(label, value, delta, caption, icon_name, direction))
+    _render(stat_html(label, value, delta, caption, icon_name, direction, extra_html))
 
 
 def badge_html(
@@ -719,6 +782,29 @@ def source_badge_html(verified: bool | int, unverified_label: str = "Estimate ·
     if verified:
         return badge_html("Verified source", "outline", "badge-check")
     return badge_html(unverified_label, "muted", "circle-alert")
+
+
+def info_badge_html(label: str, note_text: str) -> str:
+    """A dashed badge with an info icon; tapping it opens ``note_text`` below.
+
+    Plain HTML <details>, so it opens without a page rerun and works by
+    keyboard (Tab, then Enter). Use it for "what is missing and why".
+    """
+    return (f'<details class="pf-info"><summary>{badge_html(label, "muted", "circle-alert")}'
+            f'<span class="pf-info-icon" aria-label="More about this">{icon("info", 14)}</span></summary>'
+            f'<p class="pf-info-note">{_esc(note_text)}</p></details>')
+
+
+def stat_line_html(text: str, url: str | None = None, suffix: str = "") -> str:
+    """A small secondary line inside a stat tile, e.g. 'United States: Rising'.
+
+    With ``url`` the text becomes an external link (new tab); ``suffix`` is plain text after it.
+    """
+    body = _esc(text)
+    if url:
+        body = (f'<a href="{_esc(url, quote=True)}" target="_blank" rel="noopener noreferrer">{body} '
+                f'{icon("external-link", 11)}</a>')
+    return f'<div class="pf-stat-line">{body}{_esc(suffix)}</div>'
 
 
 def badges(*badge_markup: str) -> None:
@@ -747,14 +833,6 @@ def steps_html(stages: list[str], title: str | None = None, icon_name: str | Non
 def steps(stages: list[str], title: str | None = None, icon_name: str | None = None) -> None:
     """A numbered vertical roadmap. The last stage (the goal) is filled in."""
     _render(steps_html(stages, title, icon_name))
-
-
-def back_link(href: str, label: str = "Back") -> None:
-    """A quiet 'back' link with an arrow that nudges left on hover."""
-    _render(
-        f'<a class="pf-back" href="{_esc(href, quote=True)}" target="_self">'
-        f'{icon("arrow-left", 15)}{_esc(label)}</a>'
-    )
 
 
 def note(text: str) -> None:

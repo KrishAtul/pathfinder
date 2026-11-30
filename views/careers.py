@@ -1,7 +1,7 @@
 """Careers: for one field, a job now vs higher studies, and the roles a job could be.
 
 Top to bottom:
-  1. Field picker (?field=<slug>).
+  1. Field picker (session state only; app.py resets it when the user leaves).
   2. "Job or higher studies?": the two routes, what each takes, and the road to
      each as a vertical timeline in two tabs.
   3. "Which way are you leaning?": choosing "Start working" reveals
@@ -21,7 +21,7 @@ from core import careers as cr
 from core import queries as q
 from core.catalog import field_icon
 from core.theme import (
-    badge_html, badges, card, chip_groups, day_list_html, icon, note, section_title, stat, steps,
+    badge_html, badges, card, chip_groups, day_list_html, icon, note, page_header, section_title, stat, steps,
 )
 
 NOT_VERIFIED = "Not verified"
@@ -30,6 +30,7 @@ SKILL_LABELS = {"core": "Core knowledge", "tools": "Tools", "soft": "Soft skills
 COMPANY_LABELS = {"product": "Product", "service": "Service", "startup": "Startup", "government": "Government"}
 PAY_LABELS = {"entry": "Entry level", "mid": "Mid level", "senior": "Senior level"}
 
+page_header(["Home", "Careers"], key="careers")
 section_title(
     "Careers",
     eyebrow="Careers",
@@ -37,18 +38,16 @@ section_title(
     subtitle="Pick a field. See how a job now compares with studying further, then the roles a job could be.",
 )
 
-# -- Field picker (one row, defaults to ?field=) ----------------------------
+# -- Field picker: updates this page only -----------------------------------
 fields = q.fields()
 careers_doc = q.careers_doc()
 names = dict(zip(fields["slug"], fields["name"]))
-default = st.query_params.get("field")
-default = default if default in names else next(iter(names))
+default = next(iter(names))
 selected_field = st.segmented_control(
     "Field", options=list(names), format_func=names.get, default=default,
     label_visibility="collapsed", key="careers_field",
 )
 selected_field = selected_field or default  # segmented_control returns None if the user deselects
-st.query_params["field"] = selected_field
 field_name = names[selected_field]
 
 job_path, study_path = q.path_for(selected_field, "job"), q.path_for(selected_field, "higher_studies")

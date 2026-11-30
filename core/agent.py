@@ -55,7 +55,7 @@ from google import genai
 from google.genai import errors as genai_errors
 from google.genai import types as genai_types
 
-from core import data, programmes
+from core import data, india, programmes
 from core.queries import format_lpa_range, format_tuition, job_zone_label, trend_label
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -186,8 +186,10 @@ def build_documents() -> list[Doc]:
     docs: list[Doc] = []
 
     fields = data.load_fields()
+    india_doc = india.load(field_slugs=set(fields["slug"]))
     for f in fields.to_dict("records"):
-        pay = format_lpa_range(f["salary_min_lpa"], f["salary_max_lpa"], missing="")
+        rec = india.for_field(india_doc, f["slug"]) or {"pay": {"min": None}, "outlook": {"level": None}}
+        pay, out = rec["pay"], rec["outlook"]
         trend, zone = trend_label(f["demand_trend"]), job_zone_label(f["difficulty"])
         docs.append(Doc(
             id=f"field:{f['slug']}", title=f"Field: {f['name']}",
@@ -197,10 +199,16 @@ def build_documents() -> list[Doc]:
                 f"Field: {f['name']}.",
                 f"Summary: {f['summary']}",
                 f"Technologies used on the job: {', '.join(f['key_skills'])}.",
-                (f"Early-career pay in India: {pay} (lakh rupees per year)." if pay else
-                 "Early-career pay in India: not in Pathfinder's data (no published source yet)."),
-                (f"Job outlook (O*NET, United States): {trend.lower()}." if trend else
-                 "Job outlook: not in Pathfinder's data."),
+                (f"Fresher pay in India ({pay['role']}, {pay['experience']}): "
+                 f"{format_lpa_range(pay['min'], pay['max'])} (lakh rupees per year), "
+                 f"{pay['source_name']}, {pay['year']}." if pay["min"] is not None else
+                 "Fresher pay in India: not verified (no published source in Pathfinder's data yet)."),
+                (f"Job outlook in India: {out['level'].lower()}. {out['reason']} "
+                 f"({out['source_name']}, {out['period']}"
+                 f"{'; secondary report' if out['source_kind'] == 'secondary' else ''})." if out["level"] else
+                 "Job outlook in India: not verified (no published source in Pathfinder's data yet)."),
+                (f"Job outlook in the United States (O*NET): {trend.lower()}." if trend else
+                 "Job outlook in the United States: not in Pathfinder's data."),
                 (f"Preparation needed: {zone.lower()} (O*NET Job Zone {int(f['difficulty'])} of 5)." if zone else
                  "Preparation needed: not in Pathfinder's data."),
                 f"Learning roadmap: {f['roadmap_url'] or 'none listed'}.",

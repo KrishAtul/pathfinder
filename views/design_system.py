@@ -5,11 +5,12 @@ import plotly.graph_objects as go
 import streamlit as st
 
 from core.theme import (
-    COLORS, FONTS, available_icons, back_link, badge_html, badges, card, chips, icon, note,
+    COLORS, FONTS, available_icons, badge_html, badges, card, chips, icon, note, page_header,
     plotly_chart, section_title, source_badge_html, stat, steps,
 )
 
 # ---- Hero --------------------------------------------------------------
+page_header(["Home", "Design System"], key="design")
 section_title(
     "Design System",
     eyebrow="Pathfinder · v0.1",
@@ -76,14 +77,14 @@ with st.container(border=True):
     section_title("With an icon", eyebrow="Careers", icon_name="briefcase")
 
 # ---- Cards -------------------------------------------------------------
-section_title("Cards", eyebrow="Component", subtitle="card(title, body, icon_name, eyebrow, footer, href)", divider=True)
+section_title("Cards", eyebrow="Component", subtitle="card(): information only, never clickable. choice_card() is the clickable version.", divider=True)
 c1, c2, c3 = st.columns(3, gap="medium")
 with c1:
     card("Higher studies", "Master's, PhD or a professional degree. Compare cost, duration and outcomes.",
-         icon_name="graduation-cap", eyebrow="Path A", footer="12 fields", href="#cards")
+         icon_name="graduation-cap", eyebrow="Path A", footer="12 fields")
 with c2:
     card("Get a job", "Enter the workforce now. See starting salaries, demand and growth by role.",
-         icon_name="briefcase", eyebrow="Path B", footer="40 roles", href="#cards")
+         icon_name="briefcase", eyebrow="Path B", footer="40 roles")
 with c3:
     card("Plain card", "No icon, eyebrow or link. Just a title and body text.")
 
@@ -101,7 +102,7 @@ with s4:
 
 # ---- Badges, chips, steps, back link -----------------------------------
 section_title("Badges, chips and steps", eyebrow="Component",
-              subtitle="badge_html() + badges(), source_badge_html(), chips(), steps(), back_link(), note()", divider=True)
+              subtitle="badge_html() + badges(), source_badge_html(), chips(), steps(), note(). None of these react to hover or clicks.", divider=True)
 badges(badge_html("Rising demand", "solid"), badge_html("Difficulty 3 / 5"),
        source_badge_html(True), source_badge_html(False))
 chips(["Python", "Linear algebra", "SQL", "Deep learning", "Git"])
@@ -110,7 +111,6 @@ with s1:
     steps(["Junior Developer", "Software Engineer", "Senior Engineer", "Tech Lead"],
           title="Start working", icon_name="briefcase")
 with s2:
-    back_link("#", "Back link")
     note("note(): small muted text for sources and caveats.")
 
 # ---- Charts ------------------------------------------------------------

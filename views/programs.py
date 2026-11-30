@@ -6,8 +6,9 @@ One step at a time, without page reloads:
   3. Universities matching both  -> cards with fees, duration and deadline;
                                     "Details" opens a dialog, ticking 2-3 opens a comparison.
 
-State lives in st.session_state and is mirrored to ?field=&country= so a
-refresh, or a link from Explore (programs?field=ai-ml), lands on the same step.
+State lives in st.session_state only (no URL parameters). Every step has Back
+(one step), Start over (step 1) and Home; app.py clears prog_* and cmp-* keys
+when the user leaves the page, so it always starts at step 1.
 All programme data comes from data/programmes.json via core.queries.
 """
 
@@ -19,7 +20,7 @@ from core import programmes as pg
 from core import queries as q
 from core.catalog import COUNTRY_ICONS, country_icon, field_icon
 from core.theme import (
-    badge_html, badges, breadcrumb, card_html, choice_card, fact_html, facts, icon, note, section_title,
+    badge_html, badges, card_html, choice_card, fact_html, facts, icon, note, page_header, section_title,
 )
 
 MAX_COMPARE = 3
@@ -32,22 +33,16 @@ COUNTRIES = [c for c in COUNTRY_ICONS if c in doc["countries"]]
 
 
 # ---------------------------------------------------------------------------
-# State: session first, URL as a mirror (deep links and refresh)
+# State (session only)
 # ---------------------------------------------------------------------------
 
 st.session_state.setdefault("prog_field", None)
 st.session_state.setdefault("prog_country", None)
 st.session_state.setdefault("prog_compare", [])
 
-url_field, url_country = st.query_params.get("field"), st.query_params.get("country")
-if url_field in FIELD_NAMES and url_field != st.session_state.prog_field:
-    st.session_state.prog_field = url_field
-if url_country in COUNTRIES and url_country != st.session_state.prog_country:
-    st.session_state.prog_country = url_country
-
 
 def set_choice(field: str | None = ..., country: str | None = ...) -> None:
-    """Change the field and/or country (``...`` = leave as is), sync the URL, clear the comparison."""
+    """Change the field and/or country (``...`` = leave as is) and clear the comparison."""
     if field is not ...:
         st.session_state.prog_field = field
     if country is not ...:
@@ -55,11 +50,6 @@ def set_choice(field: str | None = ..., country: str | None = ...) -> None:
     st.session_state.prog_compare = []
     for k in [k for k in st.session_state if str(k).startswith("cmp-")]:
         del st.session_state[k]
-    for name, value in (("field", st.session_state.prog_field), ("country", st.session_state.prog_country)):
-        if value:
-            st.query_params[name] = value
-        elif name in st.query_params:
-            del st.query_params[name]
 
 
 # ---------------------------------------------------------------------------
@@ -192,6 +182,7 @@ def compare_dialog(unis: list[dict], field_name: str) -> None:
 # ---------------------------------------------------------------------------
 
 def step_field() -> None:
+    page_header(["Home", "Programmes"], key="prog")
     section_title("What do you want to study?", eyebrow="Programmes · Step 1 of 3", icon_name="graduation-cap",
                   subtitle="Choose a field. Next you'll pick a country, then see the universities that offer it.")
     per_field = counts_by("field")
@@ -206,7 +197,9 @@ def step_field() -> None:
 
 
 def step_country(field: str) -> None:
-    breadcrumb(["Programmes", FIELD_NAMES[field]])
+    if page_header(["Home", "Programmes", FIELD_NAMES[field]], back="Back", key="prog"):
+        set_choice(field=None)
+        st.rerun()
     section_title("Where?", eyebrow="Step 2 of 3", icon_name="map",
                   subtitle=f"Choose a country for {FIELD_NAMES[field]}.")
     per_country = counts_by("country", field)
@@ -218,23 +211,18 @@ def step_country(field: str) -> None:
                            footer=plural(n, "university") if n else "None listed yet"):
                 set_choice(country=c)
                 st.rerun()
-    if st.button("Change field", type="tertiary", key="back_to_field"):
-        set_choice(field=None)
-        st.rerun()
 
 
 def step_results(field: str, country: str) -> None:
     field_name = FIELD_NAMES[field]
-    breadcrumb(["Programmes", field_name, country])
-    a, b, _ = st.columns([1, 1, 4], gap="small")
-    with a:
-        if st.button("Change field", type="tertiary", key="change_field"):
-            set_choice(field=None)
-            st.rerun()
-    with b:
-        if st.button("Change country", type="tertiary", key="change_country"):
-            set_choice(country=None)
-            st.rerun()
+    clicked = page_header(["Home", "Programmes", field_name, country], back="Back", key="prog",
+                          actions=("Start over",))
+    if clicked == "Back":
+        set_choice(country=None)
+        st.rerun()
+    if clicked == "Start over":
+        set_choice(field=None, country=None)
+        st.rerun()
 
     unis = pg.universities_for(doc, field, country)
     section_title(f"{field_name} in {country}", eyebrow="Step 3 of 3", icon_name=country_icon(country),
