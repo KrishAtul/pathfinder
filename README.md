@@ -174,8 +174,15 @@ core/
   india.py        Load, validate and edit data/field_india.json (India pay and outlook per field)
   catalog.py      Which line icon stands for each field and country
   queries.py      Cached loaders and display formatting for pages
-  agent.py        RAG advisor: index, retrieval, prompt, LLM call, citations
-  theme.py        Design system: tokens, CSS, components, icons, chart template
+  agent.py        RAG advisor: index, hybrid retrieval, prompt, LLM call, citations
+  search.py       Keyword (BM25) ranking and rank fusion, shared by the advisor and the evaluation
+  theme.py        Design system: light and dark tokens, CSS, components, icons, chart templates
+scripts/
+  take_screenshots.py  Retakes the README screenshots (desktop, --mobile, --dark)
+  eval_retrieval.py    Scores retrieval on tests/eval/*.json and writes docs/eval/
+tests/eval/
+  questions.json  41 questions with the records each should retrieve (used for tuning)
+  holdout.json    10 questions written after tuning, run once
 .streamlit/config.toml  Streamlit theme: shared fonts and shape, light and dark colours, server settings
 .env.example            Template for .env (API key, optional PATHFINDER_DEV)
 ```
@@ -260,23 +267,27 @@ Each choice below is what the code does today, with the trade-offs it brings.
   - Each server instance builds its own copy.
   - Replacing the file can fail on Windows while another process holds it open.
 
-### ChromaDB for the advisor's retrieval (RAG)
-- **Why:** `core/agent.py` turns every field, programme and career path into a text record. It stores them in an embedded ChromaDB collection in `data/chroma/`, using Chroma's default local embedding model, all-MiniLM-L6-v2.
+### ChromaDB plus keyword search for the advisor's retrieval (RAG)
+- **Why:** `core/agent.py` turns every field, programme and career path into a text record and stores them in an embedded ChromaDB collection in `data/chroma/`, using Chroma's default local embedding model, all-MiniLM-L6-v2.
   - The collection carries a hash of its content and rebuilds itself only when the data changes.
   - It runs inside the app process: no extra service and no second API key.
+  - The embedding ranking is merged with a keyword ranking (BM25, `core/search.py`) at half weight, then adjusted for the field, country and university the question names (see Evaluation).
 - **Why not the alternatives:**
-  - A hosted vector database adds an account, a key and network calls for about 74 records.
-  - Keyword search misses questions phrased differently from the data.
-  - Sending all the data with every question would make prompts large and slow.
+  - **Embeddings alone** missed exact names like "KTH".
+  - **Keywords alone** found only 48% of the right records for paraphrased questions, against 85% now.
+  - **A hosted vector database** adds an account, a key and network calls for about 74 records.
+  - **Sending all the data** with every question would make prompts large and slow.
+  - **A reranker** has little to reorder when 8 of 74 records are sent.
 - **Advantages:**
-  - Self-contained.
-  - Rebuilds automatically.
+  - Self-contained; rebuilds automatically.
   - Retrieval works offline once the model has been downloaded.
+  - Measured: 97% recall on the main question set and on 10 held-out questions.
 - **Disadvantages:**
   - The 80 MB model downloads on first use, which is slow on a fresh server.
   - Loading it is the app's biggest memory cost, and it restarted the free Render instance in testing.
   - The model is English-only.
   - ChromaDB pins the project to Python 3.12.
+  - The field, country and university word lists in `core/agent.py` are hand-written and need updating when data is added.
 
 ### Gemini API for answers
 - **Why:** the advisor uses `google-genai` with `gemini-3.5-flash-lite` (the `MODEL` constant): a fast model on the free tier, with adjustable thinking (`THINKING_LEVEL`) and streaming, so answers appear as they're written. All provider code sits in one function, `stream_llm()`.
@@ -310,6 +321,23 @@ Each choice below is what the code does today, with the trade-offs it brings.
 - **Disadvantages:**
   - Edited by hand, so keeping fees, deadlines and pay current is manual.
   - Two storage styles in one project: CSV built into SQLite, and JSON read directly.
+
+### Roboto Mono and a device-following dark mode
+- **Why:**
+  - One monospace family (Roboto Mono, the font Major League Hacking uses) gives a precise, technical look, and numbers line up without a separate number font.
+  - Dark mode uses Streamlit's own `[theme.light]` / `[theme.dark]` config, so Streamlit's widgets switch too.
+  - The app's CSS follows the same device setting with a `prefers-color-scheme` media query, and charts pick their template from `st.context.theme`.
+- **Why not the alternatives:**
+  - **An in-app light/dark switch:** Streamlit can't change its theme from app code. A switch would only recolour the custom parts, leaving inputs, tabs and dialogs in the wrong mode, or would need browser-storage hacks.
+  - **Keeping the serif headings:** Instrument Serif read as decorative rather than precise.
+- **Advantages:**
+  - One font file instead of three.
+  - Visitors get the mode they already use, with no setting to find.
+  - Light and dark share one set of token names, so components need no changes.
+- **Disadvantages:**
+  - Monospace text is wider, so pages hold fewer words per line.
+  - Without a switch, someone who wants dark only for this site has to change their browser or system setting.
+  - The CSS and Streamlit could disagree if Streamlit's hidden settings menu were used to override the theme.
 
 ### `render.yaml` for deployment
 - **Why:** the Render Blueprint keeps the whole deployment in the repo:
@@ -445,7 +473,8 @@ Each field cites its closest O*NET occupation in `sources.csv`. The Explore page
     - `info_badge_html`: a badge with a tap-to-open note;
     - `stat_line_html`: a small second line inside a stat.
   - **Text:** `chips`, `steps`, `note`.
-  - **Charts:** `plotly_chart`, `range_bars`.
+  - **Charts:** `plotly_chart` (picks the `pathfinder` or `pathfinder-dark` template), `range_bars`.
+  - **Theme:** `COLORS` / `COLORS_DARK` tokens; `is_dark()` and `palette()` give the current mode for anything drawn in Python.
   - **Icons:** `icon(name)`, which inlines a Lucide line icon.
   - See them all on the Design System page, at `/design_system` (local only).
 - **Charts:**
@@ -466,6 +495,10 @@ Settings are constants at the top of `core/agent.py`:
 | `THINKING_LEVEL` | `"medium"` | How much the model reasons first: `minimal`, `low`, `medium`, `high`. |
 | `TOP_K` | `8` | Records sent per question. |
 | `MAX_OUTPUT_TOKENS` | `8192` | Includes thinking tokens. |
+| `MAX_COMPARE_K` | `16` | Records sent when a question compares programmes ("cheapest", "earliest deadline"): the field's whole list. |
+| `KEYWORD_WEIGHT` | `0.5` | Weight of the keyword (BM25) ranking against embeddings when the two are merged. |
+| `FOCUS_FROM_TOP` | `3` | If the question names no field, the fields of the top 3 results count as the ones asked about. |
+| `FIELD_WORDS`, `COUNTRY_WORDS` | word lists | How a question names a field ("cyber", "devops") or a country ("IITs" counts as India). Update them when fields or countries are added. |
 
 - **Grounded answers:** the system prompt tells the model to answer only from the retrieved records and to cite every fact with `[n]`. For a decision, it gives a recommendation, the reasons, a job-vs-studies comparison and a next step.
 - **Swapping the LLM:** all provider code is in `stream_llm(system, turns)`. Rewrite that one function to use another provider.
@@ -578,7 +611,7 @@ likelihood.
 
 **Maintenance**
 
-13. **The styling depends on Streamlit's internals.** The CSS targets Streamlit's `data-testid` attributes, which change between versions. Pin the version and check the Design System page after every upgrade.
+13. **The styling depends on Streamlit's internals.** The CSS targets Streamlit's `data-testid` attributes, which change between versions. Pin the version and check the Design System page in light and dark mode after every upgrade; `python scripts/take_screenshots.py --dark` makes that quick.
 14. **No automated test suite in the repo.** There's a retrieval evaluation (see Evaluation), but the page and data checks used during development ran from a scratch folder. Moving them into `tests/` with CI would catch regressions.
 
 ## License
