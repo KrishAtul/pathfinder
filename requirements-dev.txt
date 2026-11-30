@@ -1,0 +1,5 @@
+# Development-only tools. Not installed on Render (render.yaml installs requirements.txt only).
+#   pip install -r requirements-dev.txt
+#   python -m playwright install chromium
+-r requirements.txt
+playwright>=1.65,<2

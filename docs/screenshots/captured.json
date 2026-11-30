@@ -1,0 +1,29 @@
+{
+  "captured_at": "2026-11-30T18:02:48+00:00",
+  "git_commit": "0dff5e9+uncommitted changes",
+  "base_url": "http://localhost:8501",
+  "viewports": {
+    "desktop": {
+      "width": 1440,
+      "height": 900
+    },
+    "mobile": {
+      "width": 390,
+      "height": 844
+    }
+  },
+  "files": [
+    "ask-mobile.png",
+    "ask.png",
+    "careers-mobile.png",
+    "careers.png",
+    "explore-mobile.png",
+    "explore.png",
+    "field-mobile.png",
+    "field.png",
+    "home-mobile.png",
+    "home.png",
+    "programmes-mobile.png",
+    "programmes.png"
+  ]
+}
