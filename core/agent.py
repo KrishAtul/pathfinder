@@ -1,4 +1,4 @@
-"""Pathfinder RAG chat agent: retrieve from ChromaDB, answer with Claude, cite sources.
+"""Pathfinder RAG chat agent: retrieve from ChromaDB, answer with an LLM, cite sources.
 
 How a question is answered
 --------------------------
@@ -8,22 +8,27 @@ How a question is answered
    once on first use). The index rebuilds itself whenever the data changes.
 2. **Retrieve.** The question, plus the student's interests, is embedded and
    the ``TOP_K`` closest documents are fetched.
-3. **Answer.** The documents go to Claude as ``search_result`` blocks with
-   citations enabled, next to the student's profile and the question. The
-   system prompt tells Claude to answer only from those results. Claude's
-   citations point back at specific lines of specific records, which the UI
-   shows as sources under each answer.
+3. **Answer.** The documents are numbered [1]..[k] in the prompt, next to the
+   student's profile and the question. The system prompt tells the model to
+   answer only from those documents and to cite them by number. The numbers
+   in the answer are mapped back to the documents and shown as sources.
+
+LLM provider
+------------
+All provider-specific code is in :func:`stream_llm` (currently Google Gemini,
+via the official ``google-genai`` SDK, model ``MODEL``). To switch providers,
+rewrite that one function; retrieval, prompting and citations stay the same.
 
 Configuration
 -------------
-Put ``ANTHROPIC_API_KEY=...`` in a ``.env`` file in the project root (see
+Put ``GEMINI_API_KEY=...`` in a ``.env`` file in the project root (see
 ``.env.example``). The key is read from the environment; it is never logged.
 
 Usage
 -----
     from core import agent
 
-    profile = agent.Profile(interests=["AI / Machine Learning"], cgpa=8.1, goal="Study further")
+    profile = agent.Profile(interests=["AI / Machine Learning"], cgpa=8.1, goal="Study further (master's)")
     stream = agent.ask("Which AI master's could I apply to?", history=[], profile=profile)
     for chunk in stream:          # text as it arrives
         print(chunk, end="")
@@ -34,41 +39,47 @@ from __future__ import annotations
 
 import hashlib
 import os
+import re
 from collections.abc import Iterator
 from dataclasses import dataclass, field
 from functools import lru_cache
 from pathlib import Path
 
-import anthropic
 import chromadb
+import httpx
 from dotenv import load_dotenv
+from google import genai
+from google.genai import errors as genai_errors
+from google.genai import types as genai_types
 
 from core import data
 from core.queries import format_duration, format_fee, format_lpa_range
 
 ROOT = Path(__file__).resolve().parent.parent
-load_dotenv(ROOT / ".env")  # makes ANTHROPIC_API_KEY available; does not override a real env var
+load_dotenv(ROOT / ".env")  # makes GEMINI_API_KEY available; does not override a real env var
 
 # ---------------------------------------------------------------------------
 # Settings
 # ---------------------------------------------------------------------------
 
-MODEL = "claude-opus-5-5"
-EFFORT = "low"            # chat over a handful of records: low effort keeps replies quick
-MAX_TOKENS = 16000
+MODEL = "gemini-3.5-flash-lite"  # stable, fast, on the Gemini API free tier (checked 2026-11-30)
+API_KEY_ENV = "GEMINI_API_KEY"
+MAX_OUTPUT_TOKENS = 4096
 TOP_K = 5                 # documents retrieved per question
 HISTORY_TURNS = 6         # earlier question/answer pairs sent for context
 COLLECTION = "pathfinder"
 
 SYSTEM_PROMPT = """You are Pathfinder, an advisor that helps students in India choose between starting a job and continuing to higher studies.
 
-Each question arrives with search results from Pathfinder's database (career fields, master's programmes, career paths) and the student's profile.
+Each question arrives with numbered search results from Pathfinder's database (career fields, master's programmes, career paths) and the student's profile.
 
 Answer only from those search results. If they don't contain what the student asks for, say that Pathfinder doesn't have that information yet and suggest what they could look up, rather than answering from general knowledge. Earlier turns are context for what the student means; facts must come from the current search results.
 
-Some records are marked as unverified estimates. When an answer relies on one, say that the figure is an estimate. Give fees in the currency and period the record states, with the year the fee applies to; don't convert currencies.
+Cite every fact with the number of the search result it came from, in square brackets right after the sentence or bullet, like [2] or [1][3]. Use only numbers that appear in the current search results, and don't add a list of references at the end.
 
-Use the profile to make the answer personal: relate the student's CGPA to stated eligibility, weigh options against their goal, and favour their interests. Don't invent eligibility rules or cut-offs that the records don't state, and don't treat a CGPA as a guarantee of admission.
+Some results are marked as unverified estimates. When an answer relies on one, say that the figure is an estimate. Give fees in the currency and period the result states, with the year the fee applies to; don't convert currencies.
+
+Use the profile to make the answer personal: relate the student's CGPA to stated eligibility, weigh options against their goal, and favour their interests. Don't invent eligibility rules or cut-offs that the results don't state, and don't treat a CGPA as a guarantee of admission.
 
 Keep answers short and plain: lead with the direct answer, then at most a few bullet points. Write for a student, not an expert."""
 
@@ -77,8 +88,8 @@ class AgentError(RuntimeError):
     """A problem the chat page should show to the student in plain words."""
 
 
-_NO_KEY_MESSAGE = ("No Claude API key found. Copy .env.example to .env, add your key after "
-                   "ANTHROPIC_API_KEY=, then restart the app.")
+_NO_KEY_MESSAGE = (f"No Gemini API key found. Copy .env.example to .env, add your key after "
+                   f"{API_KEY_ENV}=, then restart the app.")
 
 
 # ---------------------------------------------------------------------------
@@ -122,26 +133,20 @@ class Doc:
     """One retrievable record: a field, a programme, or a career path."""
 
     id: str             # e.g. "program:cmu-msml"
-    title: str          # shown in citations
+    title: str          # shown in the source list
     source: str         # URL, or pathfinder://... for internal estimates
     source_name: str
     verified: bool
-    lines: list[str]    # one fact per line: each becomes a citable block
+    lines: list[str]    # one fact per line
     distance: float | None = None  # set by retrieve(); lower is closer
 
     @property
     def text(self) -> str:
         return "\n".join(self.lines)
 
-    def to_search_result(self) -> dict:
-        """As a Claude ``search_result`` content block, citations on."""
-        return {
-            "type": "search_result",
-            "source": self.source,
-            "title": self.title,
-            "content": [{"type": "text", "text": line} for line in self.lines],
-            "citations": {"enabled": True},
-        }
+    def to_prompt(self, number: int) -> str:
+        """As a numbered search result for the prompt."""
+        return f"[{number}] {self.title}\n{self.text}"
 
 
 def _source_line(name: str, verified: int) -> str:
@@ -269,18 +274,76 @@ def retrieve(
 
 
 # ---------------------------------------------------------------------------
-# Answering (Claude)
+# LLM call: the only provider-specific code
+# ---------------------------------------------------------------------------
+
+def has_api_key() -> bool:
+    """True if the LLM API key is set (in the environment or .env)."""
+    return bool(os.environ.get(API_KEY_ENV))
+
+
+@lru_cache(maxsize=1)
+def _gemini_client(api_key: str) -> genai.Client:
+    return genai.Client(api_key=api_key)
+
+
+def stream_llm(system: str, turns: list[dict]) -> Iterator[str]:
+    """Stream a reply from the LLM, as text chunks.
+
+    ``turns`` is the conversation as plain text,
+    ``[{"role": "user" | "assistant", "content": str}, ...]``, ending with
+    the user's turn. Failures are raised as :class:`AgentError` with a
+    message fit to show the student.
+
+    This is the only function that knows which provider is used (Google
+    Gemini). To switch providers, reimplement it with the same contract.
+    """
+    api_key = os.environ.get(API_KEY_ENV)
+    if not api_key:
+        raise AgentError(_NO_KEY_MESSAGE)
+    contents = [
+        genai_types.Content(
+            role="model" if t["role"] == "assistant" else "user",
+            parts=[genai_types.Part.from_text(text=t["content"])],
+        )
+        for t in turns
+    ]
+    config = genai_types.GenerateContentConfig(system_instruction=system, max_output_tokens=MAX_OUTPUT_TOKENS)
+    try:
+        for chunk in _gemini_client(api_key).models.generate_content_stream(
+            model=MODEL, contents=contents, config=config,
+        ):
+            if chunk.text:
+                yield chunk.text
+    except genai_errors.ClientError as e:
+        if e.code in (401, 403) or "api key" in str(e.message or "").lower():
+            raise AgentError(f"The Gemini API key was rejected. Check {API_KEY_ENV} in your .env file.") from None
+        if e.code == 429:
+            raise AgentError("The free Gemini quota is used up for now. Wait a minute and try again.") from None
+        if e.code == 404:
+            raise AgentError(f"The model {MODEL} wasn't found. It may have been retired; update MODEL in core/agent.py.") from None
+        raise AgentError(f"The Gemini API rejected the request ({e.code}). Try rephrasing the question.") from None
+    except genai_errors.ServerError as e:
+        raise AgentError(f"The Gemini API is having trouble ({e.code}). Try again shortly.") from None
+    except genai_errors.APIError:
+        raise AgentError("Something went wrong talking to the Gemini API. Try again shortly.") from None
+    except httpx.TransportError:
+        raise AgentError("Couldn't reach the Gemini API. Check your internet connection.") from None
+
+
+# ---------------------------------------------------------------------------
+# Answering
 # ---------------------------------------------------------------------------
 
 @dataclass
 class Source:
-    """A document Claude actually cited in its answer."""
+    """A document the model cited in its answer."""
 
+    number: int         # the [n] used in the answer text
     title: str
     source: str
     source_name: str
     verified: bool
-    quotes: list[str] = field(default_factory=list)  # the cited lines
 
     @property
     def url(self) -> str | None:
@@ -290,107 +353,67 @@ class Source:
 @dataclass
 class Answer:
     text: str = ""
-    sources: list[Source] = field(default_factory=list)   # cited, in first-cited order
+    sources: list[Source] = field(default_factory=list)   # cited, in number order
     retrieved: list[Doc] = field(default_factory=list)    # everything that was sent
-    refused: bool = False
 
 
-def has_api_key() -> bool:
-    """True if ANTHROPIC_API_KEY is set (in the environment or .env)."""
-    return bool(os.environ.get("ANTHROPIC_API_KEY"))
+_CITATION = re.compile(r"\[(\d+(?:\s*[,;]\s*\d+)*)\]")
 
 
-@lru_cache(maxsize=1)
-def _client() -> anthropic.Anthropic:
-    return anthropic.Anthropic()  # reads ANTHROPIC_API_KEY
+def collect_sources(text: str, docs: list[Doc]) -> list[Source]:
+    """Map the [n] markers in an answer back to the numbered documents.
 
-
-def build_messages(question: str, history: list[dict], profile: Profile, docs: list[Doc]) -> list[dict]:
-    """Earlier turns as plain text, then this turn: search results, profile, question.
-
-    Search results appear only in the latest turn, so each citation's
-    ``search_result_index`` is a position in ``docs``.
+    Numbers outside 1..len(docs) are ignored (the model invented them).
     """
-    messages = [{"role": m["role"], "content": m["content"]} for m in history[-2 * HISTORY_TURNS:]]
-    content: list[dict] = [d.to_search_result() for d in docs]
-    content.append({"type": "text", "text": profile.to_prompt()})
-    content.append({"type": "text", "text": f"Question: {question}"})
-    messages.append({"role": "user", "content": content})
-    return messages
+    cited: set[int] = set()
+    for group in _CITATION.findall(text):
+        cited.update(int(n) for n in re.split(r"[,;]", group))
+    return [
+        Source(n, d.title, d.source, d.source_name, d.verified)
+        for n, d in enumerate(docs, start=1) if n in cited
+    ]
 
 
-def _collect_sources(final_message, docs: list[Doc]) -> list[Source]:
-    by_index: dict[int, Source] = {}
-    for block in final_message.content:
-        if block.type != "text":
-            continue
-        for cit in getattr(block, "citations", None) or []:
-            if getattr(cit, "type", None) != "search_result_location":
-                continue
-            i = cit.search_result_index
-            if not 0 <= i < len(docs):
-                continue
-            d = docs[i]
-            src = by_index.setdefault(i, Source(d.title, d.source, d.source_name, d.verified))
-            quote = cit.cited_text.strip()
-            if quote and quote not in src.quotes:
-                src.quotes.append(quote)
-    return list(by_index.values())
+def build_turns(question: str, history: list[dict], profile: Profile, docs: list[Doc]) -> list[dict]:
+    """Earlier turns as plain text, then this turn: numbered results, profile, question.
+
+    Citation markers are stripped from earlier answers, because their
+    numbers referred to that turn's search results, not this one's.
+    """
+    turns = [
+        {"role": m["role"],
+         "content": re.sub(r"[ \t]*" + _CITATION.pattern, "", m["content"]) if m["role"] == "assistant" else m["content"]}
+        for m in history[-2 * HISTORY_TURNS:]
+    ]
+    results = "\n\n".join(d.to_prompt(n) for n, d in enumerate(docs, start=1)) or "(no results)"
+    turns.append({
+        "role": "user",
+        "content": f"Search results:\n\n{results}\n\n{profile.to_prompt()}\n\nQuestion: {question}",
+    })
+    return turns
 
 
 class AnswerStream:
-    """Iterate for text chunks as Claude writes; read ``.answer`` afterwards.
+    """Iterate for text chunks as the model writes; read ``.answer`` afterwards.
 
-    Works directly with ``st.write_stream``. API failures are raised as
+    Works directly with ``st.write_stream``. Failures are raised as
     :class:`AgentError` with a message fit to show the student.
     """
 
     def __init__(self, question: str, history: list[dict], profile: Profile, docs: list[Doc]):
         self.answer = Answer(retrieved=docs)
-        self._messages = build_messages(question, history, profile, docs)
+        self._turns = build_turns(question, history, profile, docs)
         self._docs = docs
 
     def __iter__(self) -> Iterator[str]:
-        try:
-            with _client().beta.messages.stream(
-                model=MODEL,
-                max_tokens=MAX_TOKENS,
-                system=SYSTEM_PROMPT,
-                messages=self._messages,
-                output_config={"effort": EFFORT},
-                # If a safety filter declines, the API retries on a fallback model.
-                betas=["server-side-fallback-2026-07-01"],
-                fallbacks="default",
-            ) as stream:
-                for text in stream.text_stream:
-                    self.answer.text += text
-                    yield text
-                final = stream.get_final_message()
-        except anthropic.AuthenticationError:
-            raise AgentError("The API key was rejected. Check ANTHROPIC_API_KEY in your .env file.") from None
-        except anthropic.PermissionDeniedError:
-            raise AgentError("This API key isn't allowed to use the model. Check your Anthropic Console settings.") from None
-        except anthropic.RateLimitError:
-            raise AgentError("Too many requests right now. Wait a moment and try again.") from None
-        except anthropic.APIConnectionError:
-            raise AgentError("Couldn't reach the Claude API. Check your internet connection.") from None
-        except anthropic.APIStatusError as e:
-            raise AgentError(f"The Claude API returned an error ({e.status_code}). Try again shortly.") from None
-        except anthropic.AnthropicError:
-            raise AgentError("Something went wrong talking to the Claude API. Try again shortly.") from None
-        except TypeError as e:
-            # The SDK raises TypeError when it finds no API key or other credentials.
-            if "authentication" not in str(e).lower():
-                raise
-            raise AgentError(_NO_KEY_MESSAGE) from None
-
-        if final.stop_reason == "refusal":
-            self.answer.refused = True
-            if not self.answer.text:
-                msg = "I can't help with that one. Try asking about fields, programmes or career paths."
-                self.answer.text = msg
-                yield msg
-        self.answer.sources = _collect_sources(final, self._docs)
+        for text in stream_llm(SYSTEM_PROMPT, self._turns):
+            self.answer.text += text
+            yield text
+        if not self.answer.text.strip():  # e.g. the provider blocked the reply
+            msg = "I couldn't answer that one. Try asking about fields, programmes or career paths."
+            self.answer.text = msg
+            yield msg
+        self.answer.sources = collect_sources(self.answer.text, self._docs)
 
 
 def ask(

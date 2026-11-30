@@ -57,17 +57,30 @@ in pale grey.
 
 ## AI advisor (Ask page)
 
-The Ask page answers questions with Claude, using only Pathfinder's data, and
-cites its sources.
+The Ask page answers questions with Google Gemini, using only Pathfinder's
+data, and cites its sources.
 
-1. Copy `.env.example` to `.env` and put your Claude API key after
-   `ANTHROPIC_API_KEY=`. `.env` is git-ignored; never commit it.
-2. Restart the app.
+1. Get a free API key at https://aistudio.google.com/apikey.
+2. Copy `.env.example` to `.env` and put the key after `GEMINI_API_KEY=`.
+   `.env` is git-ignored; never commit it.
+3. Restart the app.
 
-How it works (`core/agent.py`): every field, programme and career path is
-embedded into ChromaDB (`data/chroma/`, rebuilt automatically when the data
-changes). Each question retrieves the 5 closest records, which are sent to
-Claude as `search_result` blocks with citations enabled, together with the
-student's quiz answers (interests, CGPA, goal). The system prompt limits
-answers to those records. The first run downloads Chroma's small embedding
-model (about 80 MB) to your user cache.
+The model is set by `MODEL` in `core/agent.py` (currently
+`gemini-3.5-flash-lite`, a fast, stable model on the free tier). On the free
+tier, Google may use prompts and answers to improve its products, and
+requests per minute are limited; a paid key removes both.
+
+How it works (`core/agent.py`):
+
+- **Index.** Every field, programme and career path is embedded into ChromaDB
+  (`data/chroma/`, rebuilt automatically when the data changes). The first
+  run downloads Chroma's small embedding model (about 80 MB) to your user cache.
+- **Retrieve.** Each question, plus the student's interests, fetches the 5
+  closest records.
+- **Answer.** The records are numbered [1]–[5] in the prompt, next to the
+  student's quiz answers (interests, CGPA, goal). The system prompt limits the
+  answer to those records and asks for a [n] citation after each fact; the
+  page lists the cited records as sources.
+- **Swapping the LLM.** All provider code is in one function, `stream_llm()`.
+  To use another provider, rewrite that function (same inputs and output);
+  retrieval, prompting and citations don't change.

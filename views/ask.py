@@ -76,11 +76,11 @@ def sources_block(sources: list) -> None:
     if not sources:
         return
     rows = []
-    for n, s in enumerate(sources, start=1):
+    for s in sources:  # numbered as cited in the answer, e.g. [3]
         title = html.escape(s.title)
         link = (f'<a href="{html.escape(s.url, quote=True)}" target="_blank" rel="noopener noreferrer">{title}</a>'
                 if s.url else title)
-        rows.append(f'<div class="pf-source"><span class="pf-source-num">{n}</span>{link}'
+        rows.append(f'<div class="pf-source"><span class="pf-source-num">[{s.number}]</span>{link}'
                     f'{source_badge_html(s.verified)}</div>')
     st.markdown(
         f'<div class="pf-sources"><div class="pf-sources-title">Sources</div>{"".join(rows)}</div>',
@@ -125,8 +125,8 @@ section_title(
 
 if not agent.has_api_key():
     st.info(
-        "The advisor needs a Claude API key. Copy `.env.example` to `.env` in the project folder, "
-        "put your key after `ANTHROPIC_API_KEY=`, then restart the app.",
+        "The advisor needs a Gemini API key. Copy `.env.example` to `.env` in the project folder, "
+        f"put your key after `{agent.API_KEY_ENV}=`, then restart the app.",
         icon=":material/key:",
     )
 
