@@ -1,0 +1,22 @@
+# Render Blueprint: deploys Pathfinder as one Python web service.
+# In Render: New > Blueprint > pick this repo. Render reads this file.
+#
+# The Gemini key is NOT stored here. Render asks for GEMINI_API_KEY when the
+# Blueprint is created (sync: false) and keeps it as a secret env var.
+# Without it the app still runs; only the Ask page says the advisor is off.
+
+services:
+  - type: web
+    name: pathfinder
+    runtime: python
+    plan: free            # 512 MB RAM; sleeps after 15 min idle. Use "starter" if Ask runs out of memory.
+    branch: main
+    autoDeploy: true      # redeploy on every push to main
+    buildCommand: pip install -r requirements.txt && python -m core.data
+    startCommand: streamlit run app.py --server.port $PORT --server.address 0.0.0.0 --server.headless true
+    healthCheckPath: /_stcore/health
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.12.10    # ChromaDB has no wheels for newer Pythons; matches the local .venv
+      - key: GEMINI_API_KEY
+        sync: false       # entered in the Render dashboard, never committed

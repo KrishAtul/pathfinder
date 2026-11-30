@@ -127,8 +127,9 @@ section_title(
 
 if not agent.has_api_key():
     st.info(
-        "The advisor needs a Gemini API key. Copy `.env.example` to `.env` in the project folder, "
-        f"put your key after `{agent.API_KEY_ENV}=`, then restart the app.",
+        "The advisor is off: no Gemini API key is set. Running locally, copy `.env.example` to `.env`, "
+        f"put your key after `{agent.API_KEY_ENV}=` and restart. On a hosted copy (e.g. Render), add "
+        f"`{agent.API_KEY_ENV}` as an environment variable in the host's dashboard. The other pages work without it.",
         icon=":material/key:",
     )
 

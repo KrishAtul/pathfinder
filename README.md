@@ -37,6 +37,21 @@ Open http://localhost:8501. Everything except the Ask page works without an API 
 - **After editing a CSV in `data/`:** run `python -m core.data`. The app picks up the new database on the next page load, and the search index rebuilds itself.
 - **After editing `core/` files:** if a change doesn't show up after a reload, restart `streamlit run`. Streamlit sometimes keeps an old copy of a shared module.
 
+## Deploy (Render)
+
+`render.yaml` describes the whole service, so Render can set it up from the repo:
+
+1. Sign in at [render.com](https://render.com) with GitHub.
+2. **New > Blueprint**, pick this repository, and confirm.
+3. When asked for `GEMINI_API_KEY`, paste your key. It is stored as a secret in Render and never committed. Leave it empty to run without the advisor (the other pages still work).
+4. Render installs `requirements.txt`, builds the database (`python -m core.data`) and starts Streamlit on its port. Every push to `main` redeploys.
+
+Notes:
+- **Free plan:** 512 MB of memory and the service sleeps after 15 minutes without visitors, so the first visit after a pause takes about a minute. The advisor's local embedding model is the largest memory user; if Ask fails with an out-of-memory error, change `plan: free` to `plan: starter` in `render.yaml`.
+- **Python 3.12** is pinned (`PYTHON_VERSION`), because ChromaDB has no wheels for newer versions.
+- The database and search index are rebuilt on each deploy and live only on the instance's temporary disk; nothing needs to persist.
+- **Why not Vercel or GitHub Pages:** Pages only serves static files, and Vercel runs short-lived functions. Streamlit needs a long-running server that holds a live connection to each visitor.
+
 ## Architecture
 
 ```
