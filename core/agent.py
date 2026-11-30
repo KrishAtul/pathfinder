@@ -61,7 +61,7 @@ from google.genai import types as genai_types
 
 from core import data, india, programmes
 from core.search import BM25, rrf
-from core.queries import format_lpa_range, format_tuition, job_zone_label, trend_label
+from core.queries import format_lpa_range, format_tuition, trend_label
 
 ROOT = Path(__file__).resolve().parent.parent
 load_dotenv(ROOT / ".env")  # makes GEMINI_API_KEY available; does not override a real env var
@@ -199,7 +199,7 @@ def build_documents() -> list[Doc]:
     for f in fields.to_dict("records"):
         rec = india.for_field(india_doc, f["slug"]) or {"pay": {"min": None}, "outlook": {"level": None}}
         pay, out = rec["pay"], rec["outlook"]
-        trend, zone = trend_label(f["demand_trend"]), job_zone_label(f["difficulty"])
+        trend = trend_label(f["demand_trend"])
         docs.append(Doc(
             id=f"field:{f['slug']}", title=f"Field: {f['name']}",
             source=f.get("source_url") or f"pathfinder://fields/{f['slug']}",
@@ -219,8 +219,6 @@ def build_documents() -> list[Doc]:
                  "Job outlook in India: not verified (no published source in Pathfinder's data yet)."),
                 (f"Job outlook in the United States (O*NET): {trend.lower()}." if trend else
                  "Job outlook in the United States: not in Pathfinder's data."),
-                (f"Preparation needed: {zone.lower()} (O*NET Job Zone {int(f['difficulty'])} of 5)." if zone else
-                 "Preparation needed: not in Pathfinder's data."),
                 f"Learning roadmap: {f['roadmap_url'] or 'none listed'}.",
                 _source_line(f["source_name"], f["source_verified"]),
             ],

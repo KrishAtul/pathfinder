@@ -48,56 +48,43 @@ def matches(f: dict, text: str) -> bool:
 
 
 def grid() -> None:
-    """All fields as minimal cards, with search and a preparation filter."""
+    """All fields as minimal cards, with a search box."""
     page_header(["Home", "Explore"], key="explore")
     section_title(
         "Explore fields",
         eyebrow="Explore",
         icon_name="compass",
-        subtitle="Pick a field to see the technologies it uses, how much preparation it needs, and how to get there.",
+        subtitle="Pick a field to see what the work involves, the technologies it uses, and how to get there.",
     )
     fields = q.fields().to_dict("records")
     n_prog = q.programs()["field_slug"].value_counts()
 
-    # -- Search and filter: one row -----------------------------------------
-    levels = [q.JOB_ZONES[z] for z in sorted({int(f["difficulty"]) for f in fields if q.job_zone_label(f["difficulty"])})]
+    # -- Search ----------------------------------------------------------------
     # Streamlit drops a widget's value on runs where it isn't drawn (the detail view), so
-    # keep copies in plain keys and restore them, so "Back to Explore" keeps search and filter.
-    for widget, saved in (("explore_search", "explore_saved_search"), ("explore_prep", "explore_saved_prep")):
-        if widget not in st.session_state and saved in st.session_state:
-            st.session_state[widget] = st.session_state[saved]
-    left, right = st.columns([3, 2], gap="large", vertical_alignment="bottom")
-    with left:
-        text = st.text_input("Search fields", placeholder="Search by name or skill, e.g. Python, Docker",
-                             key="explore_search")
-    with right:
-        chosen = st.pills("Preparation needed", levels, selection_mode="multi", key="explore_prep")
-    st.session_state.explore_saved_search, st.session_state.explore_saved_prep = text, chosen
+    # keep a copy in a plain key and restore it, so "Back to Explore" keeps the search.
+    if "explore_search" not in st.session_state and "explore_saved_search" in st.session_state:
+        st.session_state.explore_search = st.session_state.explore_saved_search
+    text = st.text_input("Search fields", placeholder="Search by name or skill, e.g. Python, Docker",
+                         key="explore_search")
+    st.session_state.explore_saved_search = text
 
-    shown = [f for f in fields
-             if (not text.strip() or matches(f, text))
-             and (not chosen or q.job_zone_label(f["difficulty"]) in chosen)]
+    shown = [f for f in fields if not text.strip() or matches(f, text)]
 
     st.markdown(f'<p class="pf-grid-count" aria-live="polite">Showing {len(shown)} of {len(fields)} fields</p>',
                 unsafe_allow_html=True)
     if not shown:
-        st.info("No fields match. Try a shorter search or clear the filter.")
+        st.info("No fields match. Try a shorter search.")
         return
 
     with card_grid("explore"):
         for f in shown:
-            prep = q.job_zone_label(f["difficulty"])
             n = int(n_prog.get(f["slug"], 0))
-            footer = " · ".join(x for x in (
-                f"{prep} prep" if prep else None,
-                f"{n} programme{'s' if n != 1 else ''}" if n else None,
-            ) if x)
+            footer = f"{n} programme{'s' if n != 1 else ''}" if n else "No programmes yet"
             if choice_card(f"field-{f['slug']}", f["name"], f["summary"], icon_name=field_icon(f["slug"]),
                            footer=footer, clamp=True):
                 st.session_state.explore_field = f["slug"]
                 st.rerun()
-    note("Preparation needed is the education and experience the work usually takes, on a 5-level scale. "
-         "Open a field for India pay and outlook, shown only where a published source exists.")
+    note("Open a field for India pay and outlook, shown only where a published source exists.")
 
 
 def detail(f: dict) -> None:
@@ -114,8 +101,8 @@ def detail(f: dict) -> None:
                   divider=True)
     india = q.india_for(f["slug"])
     pay, out = (india or {}).get("pay"), (india or {}).get("outlook")
-    trend, prep = q.trend_label(f["demand_trend"]), q.job_zone_label(f["difficulty"])
-    c1, c2, c3 = st.columns(3, gap="medium")
+    trend = q.trend_label(f["demand_trend"])
+    c1, c2 = st.columns(2, gap="medium")
     with c1:
         if pay and pay["min"] is not None:
             stat("Fresher pay in India", q.format_lpa_range(pay["min"], pay["max"]), icon_name="wallet",
@@ -137,9 +124,6 @@ def detail(f: dict) -> None:
         else:
             stat("Job outlook in India", NOT_VERIFIED, icon_name="chart-line", caption="Rising, Steady or Declining",
                  extra_html=us_line + info_badge_html(UNVERIFIED, OUTLOOK_NOTE))
-    with c3:
-        stat("Preparation", prep or NOT_SOURCED, icon_name="target",
-             caption=f"Level {int(f['difficulty'])} of 5" if prep else "5-level scale")
 
     # -- Skills -----------------------------------------------------------
     section_title("Key skills", subtitle="Technologies commonly used in this kind of work.", divider=True)
@@ -195,7 +179,7 @@ def detail(f: dict) -> None:
         india_bits.append(f'{label}{extra}: <a href="{html.escape(block["source_url"], quote=True)}" target="_blank" '
                           f'rel="noopener noreferrer">{html.escape(block["source_name"])}</a>, checked '
                           f'{html.escape(block["last_checked"])}')
-    st.markdown(f'<p class="pf-note">Summary, key skills, US outlook and preparation level: compiled from public '
+    st.markdown(f'<p class="pf-note">Summary, key skills and US outlook: compiled from public '
                 f'career data, last checked {html.escape(str(f["source_recorded_on"]))}.<br>{"<br>".join(india_bits)}.</p>',
                 unsafe_allow_html=True)
 

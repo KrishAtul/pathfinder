@@ -12,7 +12,7 @@ SUGGESTIONS = [
     "Should I take a job or do a master's in AI?",
     "Which cybersecurity master's has the earliest deadline?",
     "Which software engineering master's is cheapest?",
-    "How much preparation does cybersecurity need compared with cloud and DevOps?",
+    "What skills do cybersecurity and cloud DevOps have in common?",
 ]
 
 st.session_state.setdefault("chat", [])        # [{"role", "content", "sources": [Source]}]

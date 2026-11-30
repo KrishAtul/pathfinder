@@ -146,8 +146,23 @@ def icon(
 # Global CSS
 # ---------------------------------------------------------------------------
 
-def _css() -> str:
+def _css(mode: str | None = None) -> str:
+    """Global CSS. ``mode`` is Streamlit's active theme ("light" / "dark"); when it isn't
+    known yet, the dark tokens follow the device setting via a media query."""
     c, d, f, r = COLORS, COLORS_DARK, FONTS, RADIUS
+    dark_vars = (
+        f"--pf-ink: {d['ink']}; --pf-ink-2: {d['ink_2']}; --pf-muted: {d['muted']}; "
+        f"--pf-subtle: {d['subtle']}; --pf-border: {d['border']}; "
+        f"--pf-border-strong: {d['border_strong']}; --pf-surface: {d['surface']}; "
+        f"--pf-surface-2: {d['surface_2']}; --pf-surface-3: {d['surface_3']}; color-scheme: dark;"
+    )
+    if mode == "dark":
+        dark_block = ":root {{ " + dark_vars + " }}"
+    elif mode == "light":
+        dark_block = ""
+    else:
+        dark_block = "@media (prefers-color-scheme: dark) {{ :root {{ " + dark_vars + " }} }}"
+    dark_block = dark_block.replace("{{", "{").replace("}}", "}")
     return f"""
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -162,15 +177,7 @@ def _css() -> str:
   --pf-radius-sm: {r['sm']}; --pf-radius: {r['md']}; --pf-radius-lg: {r['lg']};
   --pf-ease: {TRANSITION};
 }}
-@media (prefers-color-scheme: dark) {{
-  :root {{
-    --pf-ink: {d['ink']}; --pf-ink-2: {d['ink_2']}; --pf-muted: {d['muted']};
-    --pf-subtle: {d['subtle']}; --pf-border: {d['border']};
-    --pf-border-strong: {d['border_strong']}; --pf-surface: {d['surface']};
-    --pf-surface-2: {d['surface_2']}; --pf-surface-3: {d['surface_3']};
-    color-scheme: dark;
-  }}
-}}
+{dark_block}
 
 /* ---- Hide Streamlit chrome ---- */
 #MainMenu, footer, [data-testid="stToolbar"], [data-testid="stDecoration"],
@@ -330,6 +337,11 @@ a.pf-card:hover .pf-card-icon {{ border-color: var(--pf-ink); }}
 [class*="st-key-pfgrid-"] .pf-card-body.pf-clamp {{ min-height: calc(3 * 1.6em); }}  /* reserve 3 lines */
 [class*="st-key-pfgrid-"] .pf-card-footer > span:first-child {{ min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }}
 .pf-grid-count {{ margin: 0 0 1rem; font: .85rem/1.4 var(--pf-body); color: var(--pf-muted); }}
+
+/* ---- Light/dark toggle (theme_toggle): fixed top-right on every page ---- */
+.st-key-pf-theme-toggle {{ position: fixed; top: .9rem; right: 1.25rem; z-index: 999990; width: auto !important; }}
+.st-key-pf-theme-toggle button {{ min-height: 2.25rem; padding: .35rem .85rem !important; font-size: .8rem; }}
+.st-key-pf-theme-toggle + div iframe, iframe[height="0"] {{ display: none; }}
 
 /* ---- Page header: back controls + breadcrumb (page_header) ---- */
 [class*="st-key-pfhead-"] {{ gap: .75rem !important; margin-bottom: .5rem; }}
@@ -500,7 +512,45 @@ a.pf-card:hover .pf-card-arrow {{ transform: translateX(3px); color: var(--pf-in
 
 def apply_theme() -> None:
     """Inject the global CSS. Call once near the top of every page."""
-    st.html(_css())
+    st.html(_css(_theme_type()))
+
+
+def _theme_type() -> str | None:
+    """Streamlit's active theme for this visitor: "light", "dark", or None if not reported yet."""
+    try:
+        t = getattr(st.context.theme, "type", None)
+    except Exception:  # outside a Streamlit run
+        return None
+    return t if t in ("light", "dark") else None
+
+
+def theme_toggle(page_paths: list[str]) -> None:
+    """A small fixed button that switches between light and dark mode.
+
+    Streamlit can't change its theme from Python, but it remembers a visitor's
+    choice in the browser (localStorage key ``stActiveTheme-<path>-v2``, one per
+    URL path) and applies it on load. The button stores the opposite of the
+    current mode for every page path and reloads, so Streamlit's own widgets
+    switch too. The reload starts a fresh session, like opening the page anew.
+    """
+    dark = _theme_type() == "dark"
+    target = "Light" if dark else "Dark"
+    with st.container(key="pf-theme-toggle"):
+        clicked = st.button("Light mode" if dark else "Dark mode", key="pf-theme-btn")
+    if clicked:
+        import json
+
+        import streamlit.components.v1 as components
+        paths = json.dumps(sorted({"/" + p.strip("/") for p in page_paths} | {"/"}))
+        components.html(
+            "<script>"
+            "const w = window.parent;"
+            f"const paths = new Set({paths}); paths.add(w.location.pathname);"
+            f"for (const p of paths) w.localStorage.setItem('stActiveTheme-' + p + '-v2', JSON.stringify('{target}'));"
+            "w.location.reload();"
+            "</script>",
+            height=0,
+        )
 
 
 def setup_page(

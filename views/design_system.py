@@ -106,7 +106,7 @@ with s4:
 # ---- Badges, chips, steps, back link -----------------------------------
 section_title("Badges, chips and steps", eyebrow="Component",
               subtitle="badge_html() + badges(), source_badge_html(), chips(), steps(), note(). None of these react to hover or clicks.", divider=True)
-badges(badge_html("Rising demand", "solid"), badge_html("Difficulty 3 / 5"),
+badges(badge_html("Rising demand", "solid"), badge_html("Verified"),
        source_badge_html(True), source_badge_html(False))
 chips(["Python", "Linear algebra", "SQL", "Deep learning", "Git"])
 s1, s2 = st.columns(2, gap="large")

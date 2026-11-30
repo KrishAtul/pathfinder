@@ -23,7 +23,7 @@ from pathlib import Path
 import streamlit as st
 from dotenv import load_dotenv
 
-from core.theme import section_title, setup_page
+from core.theme import section_title, setup_page, theme_toggle
 
 load_dotenv(Path(__file__).parent / ".env")  # local settings; never overrides a real env var
 setup_page()
@@ -71,5 +71,8 @@ if st.session_state.get("_pf_page") != nav.url_path:
             del st.session_state[k]
     st.query_params.clear()
     st.session_state["_pf_page"] = nav.url_path
+
+# Light/dark toggle, top-right on every page. It stores the choice for every page path.
+theme_toggle([pg.url_path for group in pages.values() for pg in group])
 
 nav.run()

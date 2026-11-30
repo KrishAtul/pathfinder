@@ -14,13 +14,13 @@ after a quiet spell takes about a minute to wake up).
 - **Home.** Four cards, one per tool. Home is the hub: there is no sidebar menu,
   and every other page has a "Back to Home" button and a breadcrumb at the top.
 - **Explore.** A grid of 6 fields (AI/ML, Data Science, Cybersecurity, Cloud &
-  DevOps, IoT & Embedded, Software Engineering) with search and a
-  preparation-level filter. Open a field for:
+  DevOps, IoT & Embedded, Software Engineering) with search and each field's
+  programme count. Open a field for:
   - India fresher pay and India job outlook first, with the US outlook as a small
     second line. Any figure without a published source shows "Not verified" with
     a badge you can tap for what's missing.
-  - Preparation level, key technologies, a roadmap.sh link, job and study routes,
-    and a demand-over-time chart where data exists.
+  - Key technologies, a roadmap.sh link, job and study routes, and a
+    demand-over-time chart where data exists.
 - **Careers.** For one field: a job now vs higher studies (routes, entry
   requirements, and each road as a timeline in two tabs). Choosing "Start
   working" reveals "Roles you could land", one tab per role: what you do,
@@ -37,8 +37,9 @@ after a quiet spell takes about a minute to wake up).
   "Check official site". Nothing is estimated to fill a gap.
 - **Black-and-white design system** that works on phones, with line icons and no
   colour, set entirely in Roboto Mono.
-- **Dark mode.** The whole app, charts and dialogs included, switches to a dark
-  version when the visitor's device or browser is set to dark.
+- **Dark mode.** A "Dark mode" / "Light mode" button in the top-right corner of
+  every page switches the whole app, charts and dialogs included. Until someone
+  picks, it follows the device or browser setting.
 - **Design System page** listing every component, at `/design_system`. It exists
   only when running locally; the live site doesn't have it.
 
@@ -96,7 +97,7 @@ key is never used.
 | LLM | Google Gemini via `google-genai` | Writes the advisor's answers, streamed |
 | Config | python-dotenv | Reads `GEMINI_API_KEY` from a git-ignored `.env` locally |
 | Fonts and icons | Roboto Mono; Lucide SVG | One monospace family for headings, body and numbers; line icons inlined as SVG |
-| Light and dark | `[theme.light]` / `[theme.dark]` in `.streamlit/config.toml`, matching CSS tokens | Follows the visitor's device setting |
+| Light and dark | `[theme.light]` / `[theme.dark]` in `.streamlit/config.toml`, matching CSS tokens, `theme_toggle()` | A button switches modes; the device setting is the default |
 | Hosting | Render (`render.yaml` Blueprint) | Runs the Streamlit server; redeploys on every push to `main` |
 | Screenshots (dev only) | Playwright, with Edge, Chrome or Chromium (`requirements-dev.txt`) | Retakes the README screenshots, desktop and phone; not installed on Render |
 
@@ -274,7 +275,7 @@ Each choice below is what the code does today, with the trade-offs it brings.
   - The embedding ranking is merged with a keyword ranking (BM25, `core/search.py`) at half weight, then adjusted for the field, country and university the question names (see Evaluation).
 - **Why not the alternatives:**
   - **Embeddings alone** missed exact names like "KTH".
-  - **Keywords alone** found only 48% of the right records for paraphrased questions, against 85% now.
+  - **Keywords alone** found only 50% of the right records for paraphrased questions, against 85% now.
   - **A hosted vector database** adds an account, a key and network calls for about 74 records.
   - **Sending all the data** with every question would make prompts large and slow.
   - **A reranker** has little to reorder when 8 of 74 records are sent.
@@ -322,22 +323,25 @@ Each choice below is what the code does today, with the trade-offs it brings.
   - Edited by hand, so keeping fees, deadlines and pay current is manual.
   - Two storage styles in one project: CSV built into SQLite, and JSON read directly.
 
-### Roboto Mono and a device-following dark mode
+### Roboto Mono and a light/dark toggle
 - **Why:**
   - One monospace family (Roboto Mono, the font Major League Hacking uses) gives a precise, technical look, and numbers line up without a separate number font.
-  - Dark mode uses Streamlit's own `[theme.light]` / `[theme.dark]` config, so Streamlit's widgets switch too.
-  - The app's CSS follows the same device setting with a `prefers-color-scheme` media query, and charts pick their template from `st.context.theme`.
+  - Dark mode uses Streamlit's own `[theme.light]` / `[theme.dark]` config, so Streamlit's widgets switch too, not just the custom parts.
+  - Streamlit can't change its theme from Python, but it remembers a visitor's choice in the browser and applies it when a page loads. The toggle (`theme_toggle()` in `core/theme.py`) saves the opposite mode for every page path and reloads.
+  - The app's CSS and charts read the active theme from `st.context.theme`, so everything matches. Before Streamlit reports a theme, the CSS follows the device setting with a `prefers-color-scheme` media query.
 - **Why not the alternatives:**
-  - **An in-app light/dark switch:** Streamlit can't change its theme from app code. A switch would only recolour the custom parts, leaving inputs, tabs and dialogs in the wrong mode, or would need browser-storage hacks.
+  - **Recolouring only the app's own CSS** from a session-state switch: Streamlit's inputs, tabs, checkboxes and dialogs would stay in the old mode.
+  - **Showing Streamlit's settings menu,** which has a theme picker: it also exposes developer options, and a menu is less obvious than a button.
   - **Keeping the serif headings:** Instrument Serif read as decorative rather than precise.
 - **Advantages:**
   - One font file instead of three.
-  - Visitors get the mode they already use, with no setting to find.
+  - Visitors start in the mode their device already uses, and one click switches it.
+  - The choice is remembered on every page and on later visits in the same browser.
   - Light and dark share one set of token names, so components need no changes.
 - **Disadvantages:**
   - Monospace text is wider, so pages hold fewer words per line.
-  - Without a switch, someone who wants dark only for this site has to change their browser or system setting.
-  - The CSS and Streamlit could disagree if Streamlit's hidden settings menu were used to override the theme.
+  - Switching reloads the page, which starts a fresh session. An open Ask chat is cleared, as happens anyway when leaving the page.
+  - The toggle writes Streamlit's own browser-storage key (`stActiveTheme-<path>-v2`). A Streamlit upgrade could rename it; the toggle would then stop working until updated, but nothing else breaks.
 
 ### `render.yaml` for deployment
 - **Why:** the Render Blueprint keeps the whole deployment in the repo:
@@ -373,7 +377,7 @@ Where the data comes from:
 
 | Data | Source |
 |---|---|
-| Field summaries, key technologies, US job outlook, preparation level | O*NET (US Department of Labor), via each field's closest occupation |
+| Field summaries, key technologies, US job outlook | O*NET (US Department of Labor), via each field's closest occupation |
 | Learning roadmaps | roadmap.sh |
 | Role descriptions and daily tasks | My Next Move (US Department of Labor), paraphrased |
 | Role skills and tools | O*NET OnLine (Knowledge, "In Demand" technologies, Essential Skills) |
@@ -401,7 +405,7 @@ Each field cites its closest O*NET occupation in `sources.csv`. The Explore page
 | Software Engineering | 15-1252.00 Software Developers | /software-design-architecture |
 
 - `demand_trend` is O*NET's **US** job outlook ("Bright, will grow rapidly" is stored as `rising`), shown as the small "United States" line.
-- `difficulty` is the O*NET **Job Zone** (1–5, how much preparation is needed), shown as "Preparation".
+- `difficulty` is the O*NET **Job Zone** (1–5, how much preparation is needed). It's kept in the data but no longer shown in the app or given to the advisor.
 - Three fields map to an imperfect O*NET match (AI/ML, Cloud & DevOps, IoT & Embedded); the source notes say how.
 - **Career paths** (`career_paths.csv`): a job route and a higher-studies route for all 6 fields. Stages are qualitative early-planning guides; years-to-senior and pay are blank ("Not verified").
 - **Demand over time** (`field_demand.csv`): illustrative estimates for AI/ML and Cybersecurity only. Replace them with published data before relying on them.
@@ -456,11 +460,11 @@ Each field cites its closest O*NET occupation in `sources.csv`. The Explore page
 - **Look:** strictly black, white and greys; generous whitespace; 1px borders; no shadows; subtle rounded corners.
 - **Font:** Roboto Mono for everything (headings at weight 600, body at 400), the same family Major League Hacking uses: precise, even letter widths, numbers that line up.
 - **Dark mode:**
-  - Streamlit chooses `[theme.light]` or `[theme.dark]` from `.streamlit/config.toml` to match the visitor's device.
-  - The app's own CSS switches to `COLORS_DARK` with a `prefers-color-scheme: dark` media query.
+  - Streamlit applies `[theme.light]` or `[theme.dark]` from `.streamlit/config.toml`: the visitor's choice if they've used the toggle, otherwise their device setting.
+  - The app's own CSS uses `COLORS_DARK` when Streamlit reports a dark theme, or falls back to a `prefers-color-scheme: dark` media query.
   - Charts use the `pathfinder-dark` Plotly template when Streamlit reports a dark theme.
   - The dark palette is the light greys inverted: page `#0E0E0E`, text `#EDEDED`, borders `#2A2A2A`.
-  - There's no in-app switch: change the device or browser setting to see it.
+  - The **Dark mode / Light mode** button is fixed in the top-right corner of every page (`theme_toggle()`, called from `app.py`).
 - **Interaction:** only things that do something react to hover: click cards, buttons and links. Stats, chips, badges and info cards stay still.
 - **Components** (import from `core.theme`):
   - **Layout:**
@@ -528,12 +532,12 @@ The first evaluation found four weaknesses in the app's retrieval. The fix in
 
 | System (41 questions) | Hit | Recall | MRR | Records sent |
 |---|---|---|---|---|
-| Embeddings only | 100% | 85% | 0.81 | 8 |
-| **App before** (embeddings + field fill) | 100% | 88% | 0.81 | 8 |
-| Keyword (BM25) only | 100% | 82% | 0.78 | 8 |
-| Hybrid only | 100% | 86% | 0.87 | 8 |
+| Embeddings only | 100% | 84% | 0.80 | 8 |
+| **App before** (embeddings + field fill) | 100% | 87% | 0.80 | 8 |
+| Keyword (BM25) only | 100% | 82% | 0.80 | 8 |
+| Hybrid only | 100% | 85% | 0.87 | 8 |
 | Rule filter (field, country and university names) | 83% | 78% | 0.67 | 5.7 |
-| **App now** | 100% | **97%** | **0.91** | 8.5 |
+| **App now** | 100% | **97%** | **0.92** | 8.5 |
 
 *Hit: at least one right record sent. Recall: share of the right records sent, out of
 min(records sent, records relevant). MRR: how high the first right one ranks (1.0 = first).*
@@ -543,7 +547,7 @@ min(records sent, records relevant). MRR: how high the first right one ranks (1.
 | Field overview (7), job vs study (6) | 100% | 100% |
 | Field + country (10) | 84% | 98% |
 | Named university (6) | 92% | 100% |
-| Paraphrase, no field named (7) | 81% | 85% |
+| Paraphrase, no field named (7) | 79% | 85% |
 | Comparison (5) | 68% | 100% |
 
 **Held-out check.** The keyword weight and the word lists for fields, countries and
@@ -553,15 +557,15 @@ tuning and run once, with no changes afterwards:
 
 | System (10 held-out questions) | Recall | MRR |
 |---|---|---|
-| App before | 86% | 0.79 |
+| App before | 84% | 0.79 |
 | **App now** | **97%** | **0.82** |
 
 That's only 10 questions, so treat it as a sanity check, not a precise figure.
 
 **What helped and what didn't:**
 - **The structural fixes did most of the work.** Sending a whole field for comparisons and respecting the country took those question types from 68% and 84% to 100% and 98%.
-- **Hybrid search alone helps ranking (MRR 0.87 vs 0.81) but not recall** (86% vs 85%). Keyword matching on its own hurt paraphrases (48%), which is why it gets half weight.
-- **Embeddings earn their place on paraphrases.** "I like protecting networks from hackers" never names a field: keyword search finds 48% of the right records, the rule filter nothing.
+- **Hybrid search alone helps ranking (MRR 0.87 vs 0.80) but barely helps recall** (85% vs 84%). Keyword matching on its own did badly on paraphrases (50%), which is why it gets half weight.
+- **Embeddings earn their place on paraphrases.** For questions like "I like protecting networks from hackers", which never name a field, keyword search finds 50% of the right records, the rule filter nothing, and the app 85%.
 - **On this small dataset, plain keyword search is close behind** (82%) and takes 0.1 ms instead of 0.2–0.5 s per question. With 74 records, most of the work is knowing which field, country and university is meant.
 
 **Still failing** (4 of 41, plus 1 of the 10 held-out):

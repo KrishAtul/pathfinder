@@ -6,12 +6,12 @@ Run 2026-12-01 on 10 questions (`tests/eval/holdout.json`) against 74 records. E
 
 | System | Hit | Recall | MRR | Records sent (avg) | ms / question |
 |---|---|---|---|---|---|
-| embeddings | 100% | 88% | 0.79 | 8.0 | 187.1 |
-| previous app (embeddings + fill) | 100% | 86% | 0.79 | 8.0 | 193.3 |
+| embeddings | 100% | 88% | 0.79 | 8.0 | 179.7 |
+| previous app (embeddings + fill) | 100% | 84% | 0.79 | 8.0 | 171.9 |
 | keyword (BM25) | 90% | 77% | 0.75 | 8.0 | 0.1 |
-| hybrid (BM25 + embeddings) | 100% | 86% | 0.73 | 8.0 | 224.2 |
+| hybrid (BM25 + embeddings) | 100% | 86% | 0.73 | 8.0 | 265.1 |
 | rule filter | 80% | 80% | 0.68 | 5.6 | 0.1 |
-| app now (hybrid + country-aware fill + comparisons) | 100% | 97% | 0.82 | 7.3 | 188.4 |
+| app now (hybrid + country-aware fill + comparisons) | 100% | 97% | 0.82 | 7.3 | 184.1 |
 
 ## Recall by question type
 
@@ -22,7 +22,7 @@ Run 2026-12-01 on 10 questions (`tests/eval/holdout.json`) against 74 records. E
 | job vs study (1) | 100% | 100% | 100% | 100% | 100% | 100% |
 | field overview (1) | 100% | 100% | 0% | 100% | 100% | 100% |
 | paraphrase (2) | 83% | 100% | 33% | 50% | 0% | 83% |
-| comparison (1) | 60% | 80% | 100% | 80% | 100% | 100% |
+| comparison (1) | 60% | 60% | 100% | 80% | 100% | 100% |
 
 ## Where the current app still falls short (1 of 10 questions below 100% recall)
 

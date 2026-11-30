@@ -3,11 +3,11 @@
   "questions": [
     {"id": "f1", "category": "field overview", "question": "What does an AI and machine learning career involve?", "relevant": {"ids": ["field:ai-ml"], "select": [{"kind": "path", "field": "ai-ml"}]}},
     {"id": "f2", "category": "field overview", "question": "Which tools and technologies do data scientists use?", "relevant": {"ids": ["field:data-science"]}},
-    {"id": "f3", "category": "field overview", "question": "How much preparation does cybersecurity need?", "relevant": {"ids": ["field:cybersecurity"]}},
+    {"id": "f3", "category": "field overview", "question": "What does a cybersecurity job involve day to day?", "relevant": {"ids": ["field:cybersecurity"]}},
     {"id": "f4", "category": "field overview", "question": "Is cloud computing and DevOps a growing field?", "relevant": {"ids": ["field:cloud-devops"]}},
     {"id": "f5", "category": "field overview", "question": "Tell me about IoT and embedded systems as a field.", "relevant": {"ids": ["field:iot-embedded"]}},
     {"id": "f6", "category": "field overview", "question": "What skills does a software engineer need?", "relevant": {"ids": ["field:software-engineering"]}},
-    {"id": "f7", "category": "field overview", "question": "How much preparation does cybersecurity need compared with cloud and DevOps?", "relevant": {"ids": ["field:cybersecurity", "field:cloud-devops"]}},
+    {"id": "f7", "category": "field overview", "question": "How does cybersecurity compare with cloud and DevOps as a field?", "relevant": {"ids": ["field:cybersecurity", "field:cloud-devops"]}},
 
     {"id": "p1", "category": "job vs study", "question": "Should I take a job or do a master's in AI?", "relevant": {"select": [{"kind": "path", "field": "ai-ml"}], "ids": ["field:ai-ml"]}},
     {"id": "p2", "category": "job vs study", "question": "Can I start working in cybersecurity straight after my bachelor's?", "relevant": {"ids": ["path:security-analyst"]}},
