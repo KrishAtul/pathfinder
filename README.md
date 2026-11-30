@@ -31,8 +31,9 @@ after a quiet spell takes about a minute to wake up).
   open in a dialog; tick 2–3 universities to compare them side by side. Back and
   Start over move between steps.
 - **Ask.** An optional three-question profile (interests, CGPA, goal), then a
-  chat with the advisor. Answers come from retrieved Pathfinder records, with
-  numbered citations and a source list.
+  chat with the advisor. Answers are short and pointwise: a bold one-line answer,
+  bullets with exact figures, a table when comparing programmes, and a next step.
+  Every fact cites a numbered Pathfinder record, listed with links below the answer.
 - **Honest data.** Unknown values are left empty and shown as "Not verified" or
   "Check official site". Nothing is estimated to fill a gap.
 - **Black-and-white design system** that works on phones, with line icons and no
@@ -93,7 +94,7 @@ key is never used.
 | Data handling | pandas | Loading and filtering tables between the database and pages |
 | Structured data | SQLite (Python's `sqlite3`) | Fields, career paths, demand and sources, built from the CSVs |
 | Content files | JSON (`programmes.json`, `careers.json`, `field_india.json`) | Universities, roles, India pay and outlook, with validation |
-| Retrieval | ChromaDB (all-MiniLM-L6-v2 embeddings) + BM25 keyword ranking (`core/search.py`) | Finds the records most relevant to an Ask question |
+| Retrieval | ChromaDB storing Gemini embeddings (`gemini-embedding-001`) | Finds the records most relevant to an Ask question; no model runs on the server |
 | LLM | Google Gemini via `google-genai` | Writes the advisor's answers, streamed |
 | Config | python-dotenv | Reads `GEMINI_API_KEY` from a git-ignored `.env` locally |
 | Fonts and icons | Roboto Mono; Lucide SVG | One monospace family for headings, body and numbers; line icons inlined as SVG |
@@ -119,7 +120,7 @@ Open http://localhost:8501. Everything except the Ask page works without an API 
 - **Environment variables:**
   - `GEMINI_API_KEY`: the advisor's key.
   - `PATHFINDER_DEV`: optional. `1` enables the Design System page (`/design_system`) and `0` removes it. By default it exists locally and not on Render.
-- **First run:** the database is built from the CSVs automatically. ChromaDB downloads its embedding model (about 80 MB) to your user cache the first time someone uses Ask.
+- **First run:** the database is built from the CSVs automatically. The first Ask question builds the search index with one Gemini embedding call for all records (a few seconds).
 - **After editing a data file in `data/`:** run `python -m core.data`. It validates everything, rebuilds the database, and lists the India figures still missing or stale. The search index rebuilds itself.
 - **After editing `core/` files:** if a change doesn't show after a reload, restart `streamlit run`. Streamlit sometimes keeps an old copy of a shared module.
 
@@ -144,7 +145,8 @@ What the Blueprint sets:
 
 **Free-plan limits:**
 - **Memory:** 512 MB, and the service sleeps after 15 minutes without visitors.
-- **Ask:** during testing on the free plan, the first Ask question restarted the server while it loaded the embedding model, most likely because it ran out of memory. The other pages are unaffected. Render's Starter plan has the same memory, so it won't fix this. Options are a plan with more memory, or switching Ask to Gemini's hosted embeddings so no model runs on the server.
+- **Ask:** earlier versions ran a local embedding model, and on the free plan the first Ask question restarted the server before it could answer. Embeddings now come from the Gemini API, so no model is downloaded or run on the server.
+- **Gemini free tier:** building the search index embeds all 74 records at once, which uses most of a minute's embedding allowance; each question then needs one embedding and one answer call.
 - **Disk:** the database and search index are rebuilt on each deploy and live only on the instance's temporary disk. Nothing needs to persist.
 
 ## Project structure
@@ -175,8 +177,8 @@ core/
   india.py        Load, validate and edit data/field_india.json (India pay and outlook per field)
   catalog.py      Which line icon stands for each field and country
   queries.py      Cached loaders and display formatting for pages
-  agent.py        RAG advisor: index, hybrid retrieval, prompt, LLM call, citations
-  search.py       Keyword (BM25) ranking and rank fusion, shared by the advisor and the evaluation
+  agent.py        RAG advisor: Gemini embeddings, index, retrieval, prompt, LLM call, citations
+  search.py       Keyword (BM25) ranking and rank fusion, used by the evaluation baselines
   theme.py        Design system: light and dark tokens, CSS, components, icons, chart templates
 scripts/
   take_screenshots.py  Retakes the README screenshots (desktop, --mobile, --dark)
@@ -209,7 +211,7 @@ tests/eval/
 │     │                                            + data/*.json           │
 │     └── views/ask.py ──► core/agent.py                                   │
 │           (quiz, chat)     ├─ retrieve() ──► ChromaDB  data/chroma/      │
-│                            │                 (MiniLM embeddings, local)  │
+│                            │                 (Gemini embeddings)         │
 │                            └─ stream_llm() ─────────────────────────┐    │
 │                                                                     │    │
 │  core/theme.py ─ tokens, CSS, components, icons, Plotly template    │    │
@@ -222,7 +224,7 @@ tests/eval/
 **How an Ask question is answered**
 
 ```
-question + profile ─► rank all records: embeddings (ChromaDB) merged with keywords (BM25)
+question + profile ─► Gemini embedding ─► rank all records by similarity (ChromaDB)
                      ─► 8 records: the top ranked, with the asked-about field's overview, and
                         off-topic records swapped for programmes in the right field and country
                         (a question comparing programmes gets the field's whole list, up to 16)
@@ -268,25 +270,23 @@ Each choice below is what the code does today, with the trade-offs it brings.
   - Each server instance builds its own copy.
   - Replacing the file can fail on Windows while another process holds it open.
 
-### ChromaDB plus keyword search for the advisor's retrieval (RAG)
-- **Why:** `core/agent.py` turns every field, programme and career path into a text record and stores them in an embedded ChromaDB collection in `data/chroma/`, using Chroma's default local embedding model, all-MiniLM-L6-v2.
-  - The collection carries a hash of its content and rebuilds itself only when the data changes.
-  - It runs inside the app process: no extra service and no second API key.
-  - The embedding ranking is merged with a keyword ranking (BM25, `core/search.py`) at half weight, then adjusted for the field, country and university the question names (see Evaluation).
+### ChromaDB with Gemini embeddings for the advisor's retrieval (RAG)
+- **Why:**
+  - `core/agent.py` turns every field, programme and career path into a text record, embeds them with the Gemini API (`gemini-embedding-001`, 768 dimensions), and stores the vectors in an embedded ChromaDB collection in `data/chroma/`.
+  - The collection carries a hash of its content and the embedding model, and rebuilds itself only when either changes.
+  - Ranking is then adjusted for the field, country and university the question names (see Evaluation).
 - **Why not the alternatives:**
-  - **Embeddings alone** missed exact names like "KTH".
-  - **Keywords alone** found only 50% of the right records for paraphrased questions, against 85% now.
-  - **A hosted vector database** adds an account, a key and network calls for about 74 records.
-  - **Sending all the data** with every question would make prompts large and slow.
-  - **A reranker** has little to reorder when 8 of 74 records are sent.
+  - **A local embedding model** (the original all-MiniLM-L6-v2): an 80 MB download and slow on a small CPU. On Render's free plan the first question restarted the server before answering. It also found fewer of the right records (87% recall, against 96% with Gemini embeddings and the same logic).
+  - **Keyword search (BM25):** finds only 50% of the right records for paraphrased questions. Blending it in at half weight helped the old local model with exact names, but with Gemini embeddings it lowered recall (92% vs 97%), so its weight is now 0 (`KEYWORD_WEIGHT`).
+  - **A hosted vector database:** adds an account, a key and network calls for 74 records.
+  - **Sending all the data with every question:** prompts would be large and slow.
 - **Advantages:**
-  - Self-contained; rebuilds automatically.
-  - Retrieval works offline once the model has been downloaded.
-  - Measured: 97% recall on the main question set and on 10 held-out questions.
+  - No model on the server: nothing to download, little memory or CPU.
+  - Uses the same key as the answers.
+  - Measured: 100% recall on the main question set and on 10 held-out questions.
 - **Disadvantages:**
-  - The 80 MB model downloads on first use, which is slow on a fresh server.
-  - Loading it is the app's biggest memory cost, and it restarted the free Render instance in testing.
-  - The model is English-only.
+  - Every question needs one extra API call (an embedding) before the answer, and the free tier limits embeddings per minute.
+  - Retrieval needs the API key and internet; without a key the advisor is off (the rest of the app works).
   - ChromaDB pins the project to Python 3.12.
   - The field, country and university word lists in `core/agent.py` are hand-written and need updating when data is added.
 
@@ -362,7 +362,6 @@ Each choice below is what the code does today, with the trade-offs it brings.
   - Developer-only pages and error details are hidden from visitors automatically.
 - **Disadvantages:**
   - The free plan sleeps after 15 minutes idle.
-  - 512 MB is too little for Ask's local embedding model.
   - The disk is temporary, so data is rebuilt on every deploy.
 
 ## Data sources and disclaimer
@@ -500,11 +499,13 @@ Settings are constants at the top of `core/agent.py`:
 | `TOP_K` | `8` | Records sent per question. |
 | `MAX_OUTPUT_TOKENS` | `8192` | Includes thinking tokens. |
 | `MAX_COMPARE_K` | `16` | Records sent when a question compares programmes ("cheapest", "earliest deadline"): the field's whole list. |
-| `KEYWORD_WEIGHT` | `0.5` | Weight of the keyword (BM25) ranking against embeddings when the two are merged. |
+| `EMBED_MODEL` | `gemini-embedding-001` | Embeds records and questions for search (768 dimensions, `EMBED_DIM`). |
+| `KEYWORD_WEIGHT` | `0.0` | Weight of a keyword (BM25) ranking merged with the embedding ranking. Off: it lowered recall with Gemini embeddings. |
 | `FOCUS_FROM_TOP` | `3` | If the question names no field, the fields of the top 3 results count as the ones asked about. |
 | `FIELD_WORDS`, `COUNTRY_WORDS` | word lists | How a question names a field ("cyber", "devops") or a country ("IITs" counts as India). Update them when fields or countries are added. |
 
-- **Grounded answers:** the system prompt tells the model to answer only from the retrieved records and to cite every fact with `[n]`. For a decision, it gives a recommendation, the reasons, a job-vs-studies comparison and a next step.
+- **Grounded answers:** the system prompt tells the model to answer only from the retrieved records and to cite every fact with `[n]`.
+- **Pointwise format:** a bold one-line answer, then bullets of one fact each with exact figures, a Markdown table for programme comparisons, and about 200 words at most. For a decision it adds Recommendation, Why, Job vs higher studies and Next step. Questions outside Pathfinder's data get a one-line "not covered" and where to look, with no citations.
 - **Swapping the LLM:** all provider code is in `stream_llm(system, turns)`. Rewrite that one function to use another provider.
 - **Free-tier caveats:** Google may use prompts and answers, including the student's quiz answers, to improve its products, and requests per minute are capped. Use a paid key before real students do.
 
@@ -518,65 +519,50 @@ each on the records it actually sends. No LLM and no API key are involved: this
 measures only what reaches the prompt. Full reports, with every question:
 [docs/eval/retrieval.md](docs/eval/retrieval.md) and [docs/eval/holdout.md](docs/eval/holdout.md).
 
-### Before and after
-
-The first evaluation found four weaknesses in the app's retrieval. The fix in
-`core/agent.py` addresses each one:
+### Three stages
 
 | Weakness found | Fix |
 |---|---|
 | Comparisons ("cheapest", "earliest deadline") need a field's whole list, which didn't fit in 8 slots | A question that compares programmes gets that field's programmes, up to 16, filtered by any country named |
 | The fill step ignored the country, swapping in programmes from elsewhere | Fill only adds programmes from the named country; each programme now knows all its fields, not just its main one |
-| Embedding search missed exact names ("KTH") | Hybrid ranking: embeddings merged with a keyword (BM25) ranking at half weight |
+| The local embedding model missed exact names ("KTH") and paraphrases, and crashed the free host | Gemini embeddings; fields and universities named in the question are spotted directly |
 | A field named in a "compare two fields" question could drop out | Fields named in the question become the focus, and their overview is always sent |
 
-| System (41 questions) | Hit | Recall | MRR | Records sent |
+| App version | Main set (41): recall | MRR | Held-out (10): recall | MRR |
 |---|---|---|---|---|
-| Embeddings only | 100% | 84% | 0.80 | 8 |
-| **App before** (embeddings + field fill) | 100% | 87% | 0.80 | 8 |
-| Keyword (BM25) only | 100% | 82% | 0.80 | 8 |
-| Hybrid only | 100% | 85% | 0.87 | 8 |
-| Rule filter (field, country and university names) | 83% | 78% | 0.67 | 5.7 |
-| **App now** | 100% | **97%** | **0.92** | 8.5 |
+| 1. Original: local MiniLM embeddings + field fill | 87% | 0.80 | 84% | 0.79 |
+| 2. Structural fixes + keyword blend, still MiniLM | 97% | 0.92 | 97% | 0.82 |
+| **3. Now: Gemini embeddings + structural fixes** | **100%** | **1.00** | **100%** | **1.00** |
 
-*Hit: at least one right record sent. Recall: share of the right records sent, out of
-min(records sent, records relevant). MRR: how high the first right one ranks (1.0 = first).*
+*Recall: share of the right records sent, out of min(records sent, records relevant).
+MRR: how high the first right one ranks (1.0 = first). The app sends 8 records,
+or a field's whole list (up to 16) for comparisons: 8.5 on average.*
 
-| Question type | Before | Now |
+Baselines on the main set, all with Gemini embeddings where used:
+
+| System | Recall | MRR |
 |---|---|---|
-| Field overview (7), job vs study (6) | 100% | 100% |
-| Field + country (10) | 84% | 98% |
-| Named university (6) | 92% | 100% |
-| Paraphrase, no field named (7) | 79% | 85% |
-| Comparison (5) | 68% | 100% |
-
-**Held-out check.** The keyword weight and the word lists for fields, countries and
-universities were chosen while looking at the 41 questions above, so those numbers
-flatter the fix. Ten new questions (`tests/eval/holdout.json`) were written after the
-tuning and run once, with no changes afterwards:
-
-| System (10 held-out questions) | Recall | MRR |
-|---|---|---|
-| App before | 84% | 0.79 |
-| **App now** | **97%** | **0.82** |
-
-That's only 10 questions, so treat it as a sanity check, not a precise figure.
+| Embeddings only | 97% | 1.00 |
+| Embeddings + the original field fill | 96% | 1.00 |
+| Keyword (BM25) only | 82% | 0.80 |
+| Hybrid (embeddings + BM25) | 92% | 0.99 |
+| Rule filter (field, country and university names) | 78% | 0.67 |
+| **App now** | **100%** | **1.00** |
 
 **What helped and what didn't:**
-- **The structural fixes did most of the work.** Sending a whole field for comparisons and respecting the country took those question types from 68% and 84% to 100% and 98%.
-- **Hybrid search alone helps ranking (MRR 0.87 vs 0.80) but barely helps recall** (85% vs 84%). Keyword matching on its own did badly on paraphrases (50%), which is why it gets half weight.
-- **Embeddings earn their place on paraphrases.** For questions like "I like protecting networks from hackers", which never name a field, keyword search finds 50% of the right records, the rule filter nothing, and the app 85%.
-- **On this small dataset, plain keyword search is close behind** (82%) and takes 0.1 ms instead of 0.2–0.5 s per question. With 74 records, most of the work is knowing which field, country and university is meant.
+- **Better embeddings mattered most.** Switching from the local model to Gemini embeddings took plain embedding search from 84% to 97%, and fixed paraphrases ("robots and smart devices") that the local model got wrong.
+- **The structural fixes close the rest.** A whole field for comparisons, respecting the country, and spotting named fields and universities take 97% to 100%. Comparison questions go from 95% to 100%.
+- **Keyword search stopped helping.** With the local model, blending in BM25 rescued exact names. With Gemini embeddings, the blend lowered recall (92% vs 97%), so it's switched off. That was decided on the main set; the held-out set agreed.
 
-**Still failing** (4 of 41, plus 1 of the 10 held-out):
-- **Vocabulary gaps.** "Robots and smart devices" pulls AI records ahead of embedded systems (38%). "Keep companies safe from **data** breaches" pulls in data-science paths.
-- **Paraphrases without field words.** "Build apps and websites" misses one software career path, and "protecting networks from hackers" lets one cloud record in ahead of a cybersecurity programme (88%).
-- **Records with several fields.** "Computer science M.Tech at the IITs" misses one of five IIT programmes, which loses its slot to IIT programmes in other fields.
+**Caveats:**
+- **Small sets:** 41 + 10 questions, written by the developer, not real student questions. 100% here means these questions work, not that every question will.
+- **Held-out set no longer blind:** it had been seen before the keyword weight was set to 0.
+- **Retrieval only:** these numbers say nothing about the answer's wording.
 
 **Not yet measured:** whether answers stay faithful to the records they cite (needs the Gemini API), and the cost and latency of whole answers.
 
 ```powershell
-python scripts/eval_retrieval.py --write                                              # main set -> docs/eval/retrieval.md
+python scripts/eval_retrieval.py --write                                              # main set -> docs/eval/retrieval.md (uses the Gemini key)
 python scripts/eval_retrieval.py --questions tests/eval/holdout.json --name holdout --write   # held-out -> docs/eval/holdout.md
 ```
 
@@ -593,7 +579,7 @@ likelihood.
    - CPU becomes the limit as users grow.
    - A restart wipes every session.
    - Several servers would need a load balancer with sticky sessions.
-3. **Memory on small hosts.** Ask's local embedding model doesn't fit comfortably in 512 MB; see Deploy.
+3. **Embedding quota.** Each question needs a Gemini embedding call, and the free tier caps them per minute (building the index uses most of a minute's allowance).
 4. **Streaming answers hold a worker per question.** Long answers at medium thinking keep the server busy for several seconds each.
 
 **Data and search**
@@ -602,8 +588,8 @@ likelihood.
 6. **Retrieval assumes a tiny dataset.** Sending 8 of 74 records, or a whole field's list for comparisons (up to 16), works now.
    - With hundreds of programmes per field, comparisons would need real filters (fee, deadline) before ranking, instead of sending the whole field.
    - The field, country and university word lists in `core/agent.py` are hand-written and need updating when data is added.
-   - Records are embedded whole, with no chunking, and the embedding model is English-only.
-7. **The first Ask request downloads the 80 MB embedding model.** That's slow on a fresh deploy, and it fails without internet access.
+   - Records are embedded whole, with no chunking.
+7. **Search needs the Gemini API.** Without a key or internet, the advisor is off; the rest of the app works.
 8. **The data goes stale.** Fees, deadlines and pay change every year and are updated by hand. `python -m core.india` flags stale India figures; the rest has no automatic reminder.
 
 **Answer quality and safety**
