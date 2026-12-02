@@ -626,6 +626,6 @@ likelihood.
 13. **The styling depends on Streamlit's internals.** The CSS targets Streamlit's `data-testid` attributes, which change between versions. Pin the version and check the Design System page in light and dark mode after every upgrade; `python scripts/take_screenshots.py --dark` makes that quick.
 14. **Checks run by hand, not on every push.** `scripts/check_e2e.py` (every feature, in a browser) and the retrieval evaluation are in the repo, but nothing runs them automatically. Running them in CI on each push would catch regressions before Render deploys.
 
-## License
+## Author
 
-MIT. See [LICENSE](LICENSE).
+© 2026 Atul Krishna R. All rights reserved. Built by Atul Krishna R.
